@@ -21,6 +21,8 @@ Pipeline version 0.1.0. Python ≥ 3.11 (tested with 3.11.9).
    - an explicit status: **retained**, **excluded** (with a machine-readable reason) or **folded** (a confirmed form attached to its lemma).
 5. Writes deterministic CSV and JSON, a quality report, an attribution file and a run manifest.
 6. From a redistributable run, proposes a stratified selection for the enrichment pilot (§7).
+7. Screens a pilot review package for an app pack, giving every candidate a decision and a reason (§12).
+8. Builds an app pack from hand-written, reviewed content, checks it and writes it into the app (§12).
 
 ## 2. Two profiles
 
@@ -42,7 +44,7 @@ How the separation is enforced:
 
 ## 3. What it deliberately does not do
 
-- It does **not** produce translations, definitions, example sentences, accepted answers, topics or CEFR levels. These fields exist only as explicit `null`s with `"status": "not_started"`, and `validate` fails if anything fills them.
+- It does **not** produce translations, definitions, example sentences, accepted answers, topics or CEFR levels. These fields exist only as explicit `null`s with `"status": "not_started"`, and `validate` fails if anything fills them. Pack content is written by hand in `content/` (§12); the tool only checks and exports it.
 - It does **not** set a lemma from suffix rules. A suffix rule only ever produces a `possible_regular_inflection` flag.
 - It does **not** merge British and American spellings, accented and unaccented spellings, or different parts of speech. It links and flags them.
 - It does **not** fold an ambiguous word.
@@ -273,15 +275,40 @@ Everything else follows these rules:
 - **Spelling-variant links are deliberately strict:** plough/plow is missed. They can be sense-specific; see `shared_synsets`.
 - **ESDB relations are about spelling, not meaning:** sense notes are rare ("media" → "medium" only in the communication sense).
 
-## 12. From candidates to app packs (later; nothing in the app changes now)
+## 12. From candidates to app packs
 
-A reviewed pilot entry maps onto the app's pack contract (`packages/shared/src/contracts/vocabulary-pack.ts`):
-- `id` comes from the reviewed lemma and part of speech;
-- `forms` from folded and confirmed forms;
-- `variants` from spelling variants checked per sense;
-- `frequency` from a redistributable rank only.
+The whole path, for one pack (Core English B1–B2, `en-core-b1-b2`):
 
-CEFR, topics, senses, translations, definitions, contexts and accepted answers come from the enrichment pilot, with provenance.
+| Step | Command or file | Output |
+| --- | --- | --- |
+| Collect and normalise | `fetch`, `run` (redistributable profile) | `output/redistributable/final-c/` (60,055 candidates) |
+| Deduplicate, rank, sample | `propose-pilot`, `review-package` | `output/redistributable/pilot-v3-review/` (400 candidates) |
+| Screen for the pack | `screen-pilot --out core-b1-b2-screening` with `content/pilot-v3-screening.json` | `screening.csv` and `screening.md`: one decision and reason per candidate |
+| Write and review content | `content/core-b1-b2.json` (tracked, hand-written) | — |
+| Export | `build-pack --run final-c` | `apps/client/public/content/vocabulary/en/core-b1-b2.json` and its `index.json` entry |
+
+```bash
+cd tools/vocabulary-data
+python -X utf8 -m vocabulary_data screen-pilot --out core-b1-b2-screening
+python -X utf8 -m vocabulary_data build-pack --run final-c
+```
+
+**Screening.** A candidate whose lemma is an entry of the pack source is `selected`; one already in another shipped pack (the demonstration pack by default) is `in_other_pack`. Every other candidate needs a decision in the screening file, by lemma or by inclusion group: `too_basic`, `name_or_acronym`, `form_not_lemma`, `spelling_variant`, `rare_or_specialist`, `transparent_cognate` or `deferred` (useful, kept for a later set). An undecided candidate, a decision for a lemma that is not in the package, or a source entry marked `"origin": "pilot"` that the package does not contain stops the command.
+
+**The pack source** (`content/*.json`) is compact: per entry `lemma`, `pos`, optional `kind`, `verb` (third person, past, -ing, optional past participle) or `forms`, `variants`, `level`, `difficulty`, `topics`, and the bookkeeping fields `group` (false-friend, confusable, phrasal-verb…) and `origin` (`v0.1`, `pilot`, `author`); per sense `pt` (pt-PT translations, most natural first), `def`, optional `accepted` and `register`, and `ctx` (sentence, answer, optional accepted answers). Translations, definitions and sentences are original; nothing is copied from dictionaries. CEFR levels are written as the author's estimates (`certainty: "estimated"`).
+
+**`build-pack`** expands the source (entry id `en:<lemma>:<pos>`, sense ids `s1…`, context ids `<lemma>-<pos>-<n>`, the same scheme as the first draft), adds the Google Books rank of single-word lemmas from a **redistributable** run (a restricted run is refused) with the source and CC BY 3.0 attribution, and refuses to write if any of these fail:
+- app limits (lengths, counts, ids, topics, one `___` per sentence);
+- every context answer is the lemma, a listed form or a variant, and is not repeated in its own alternatives;
+- no accepted answer is the word itself;
+- no definition contains the lemma, a form, a variant or an accepted answer (Definition mode shows the definition as the prompt);
+- translations can be typed as written: no brackets, slashes or ellipses (Recognition mode compares them literally);
+- no common Brazilian Portuguese forms (`ônibus`, `contato`, `brigar`…), a guard rather than a proof;
+- no two senses share a first translation;
+- levels, groups and origins are among those the source declares;
+- every entry and sense of the pack already in the app is still there and the version is higher, because learners' progress points at those ids (`--allow-removals` overrides this; don't use it lightly).
+
+The same rules run in `tests/test_pack.py` against the tracked source, and the app's `pack-files.test.ts` re-checks the shipped file.
 
 Recommended format additions (not made):
 - a per-sense review status and provenance;

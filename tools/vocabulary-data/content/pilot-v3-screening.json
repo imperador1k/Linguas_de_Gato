@@ -1,0 +1,53 @@
+{
+  "format": "linguas-de-gato-pilot-screening",
+  "formatVersion": 1,
+  "pilot": "output/redistributable/pilot-v3-review/review-all.csv",
+  "purpose": "Decides, with a reason, what happens to each of the 400 frequency-stratified pilot candidates when building Core English B1–B2. A candidate whose lemma is in the pack is 'selected' and one already in another shipped pack is 'in_other_pack'; both are worked out by the screen-pilot command, not listed here.",
+  "reasons": {
+    "selected": "Chosen for the pack (computed: the lemma is a pack entry).",
+    "in_other_pack": "Already taught by another shipped pack (computed).",
+    "too_basic": "A1–A2 word, number, ordinal or function word: nothing new to learn at B1–B2.",
+    "name_or_acronym": "Proper noun, nationality, month, title or acronym.",
+    "form_not_lemma": "Inflected or ambiguous form, or a fragment; the lemma would be the entry.",
+    "spelling_variant": "British/American spelling pair; a pack lists the variant on the entry instead.",
+    "rare_or_specialist": "Rare, technical, archaic or above B2 for everyday use.",
+    "transparent_cognate": "Same word and meaning in Portuguese (for example 'reality' / 'realidade'): little to practise.",
+    "deferred": "Useful B1–B2 word, but not a priority for this first set; a candidate for the next one."
+  },
+  "groupDefaults": {
+    "review:ambiguous_explicit": "form_not_lemma",
+    "review:capitalization_ambiguous": "name_or_acronym",
+    "review:capitalized_ordinary_word": "name_or_acronym",
+    "review:acronym_likely": "name_or_acronym",
+    "spelling_variant_pair": "spelling_variant",
+    "irregular_lemma": "rare_or_specialist",
+    "core:6001-12000": "rare_or_specialist",
+    "core:12001-25000": "rare_or_specialist",
+    "core:25001-60000": "rare_or_specialist"
+  },
+  "decisions": {
+    "too_basic": [
+      "by", "no", "two", "even", "same", "part", "here", "take", "old", "again", "possible", "think", "four", "above", "whole", "true", "church", "half", "personal", "test", "hard", "simple", "red", "front", "alone", "music", "clearly", "step", "oil", "hold", "talk",
+      "heat", "rich", "sign", "adult", "wave", "garden", "wait", "minute", "nineteenth", "ball", "internet", "theatre", "coffee", "moon",
+      "gun", "pull", "friendship", "hat", "arrive", "bath", "dictionary", "geography", "seventy", "pack", "cousin", "dirty", "throat",
+      "honey", "tenth", "singer", "twelfth", "elephant", "salad", "tomato",
+      "level", "gas", "fight", "drink", "stadium"
+    ],
+    "name_or_acronym": ["june", "april", "mrs.", "greek", "massachusetts", "hebrew", "cs", "hawaiian", "filipino", "corp", "b.c.e."],
+    "form_not_lemma": ["non"],
+    "rare_or_specialist": ["acid", "index", "net", "corporate", "membrane", "grain", "senate", "marine", "ideology", "gospel", "occurrence", "ideological", "patent", "arc", "foster", "asset", "treasury", "reproduction", "organism", "flux", "rod", "cavity", "mercury", "oak"],
+    "transparent_cognate": [
+      "section", "action", "position", "central", "influence", "administration", "economy", "traditional", "principle",
+      "construction", "constant", "reality", "experimental", "relevant", "minimum", "identify", "republic", "aspect", "instruction", "logic", "temple", "exception", "perception", "transformation", "anxiety", "interior",
+      "incident", "successfully", "technological", "participate", "routine", "suffer", "voluntary", "guarantee", "modification", "competent", "impressive", "documentation", "historically", "elastic", "autonomous",
+      "meditation", "comprehension", "metallic", "understandable"
+    ],
+    "deferred": [
+      "figure", "mind", "term", "range", "western", "lead", "manner", "cause",
+      "employment", "regard", "credit", "officer", "previously", "scheme", "fund", "branch", "commonly", "household", "heaven", "estimate", "recovery", "peak", "guard", "strain", "string",
+      "physician", "rough", "log", "polish", "divorce", "award", "tank", "mature", "lifetime", "walker", "dawn", "clerk", "grief", "certainty", "motive",
+      "tomb", "mainstream", "recruitment", "fairy", "terrace", "dip", "swear", "overly", "velvet",
+      "stem", "momentum", "undergo", "penny", "scrap", "snag"
+    ]
+  }
+}

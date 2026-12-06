@@ -11,6 +11,8 @@ configuration decides the profile; outputs always land under output/<profile>/.
     python -m vocabulary_data crosscheck-pilot --pilot pilot-1 --run run-1 --out crosscheck-1
     python -m vocabulary_data validate output/restricted/run-1
     python -m vocabulary_data compare output/restricted/run-1 output/restricted/run-2
+    python -m vocabulary_data screen-pilot --out screening-1             # -> output/redistributable/screening-1
+    python -m vocabulary_data build-pack --run final-c                   # content/core-b1-b2.json -> app pack
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from .crosscheck import write_crosscheck
 from .fetch import SourceError, fetch_source, verify_source
 from .manifest import TOOL_ROOT, ManifestError, enabled_sources, load_config, load_register
 from .outputs import OutputError, compare_runs, portable_path, profile_root, validate_run, write_run
+from .pack import pack_summary, write_pack, write_screening
 from .pilot import write_pilot
 from .review import validate_review, write_review
 from .pipeline import run_pipeline
@@ -148,6 +151,40 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+APP_VOCABULARY = TOOL_ROOT.parent.parent / "apps" / "client" / "public" / "content" / "vocabulary"
+DEFAULT_PACK_SOURCE = TOOL_ROOT / "content" / "core-b1-b2.json"
+
+
+def cmd_screen_pilot(args: argparse.Namespace) -> int:
+    out_dir = _folder(args.out, "redistributable")
+    rows, problems = write_screening(Path(args.review), Path(args.screening), Path(args.source), [Path(p) for p in args.other_pack], out_dir)
+    for problem in problems:
+        print(f"- {problem}")
+    if problems:
+        return 1
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row["decision"]] = counts.get(row["decision"], 0) + 1
+    print(f"Screened {len(rows)} candidates: " + ", ".join(f"{code} {count}" for code, count in sorted(counts.items(), key=lambda item: -item[1])))
+    print(f"Wrote {portable_path(out_dir)}/screening.csv and screening.md.")
+    return 0
+
+
+def cmd_build_pack(args: argparse.Namespace) -> int:
+    run_dir = _folder(args.run, "redistributable") if args.run else None
+    index = None if args.no_index else Path(args.index)
+    pack, problems = write_pack(Path(args.source), Path(args.out), index, run_dir, allow_removals=args.allow_removals)
+    for problem in problems:
+        print(f"- {problem}")
+    if problems:
+        print(f"{len(problems)} problem(s); nothing written.")
+        return 1
+    from .pack import _read_json  # the summary needs the source's groups and origins
+    print(pack_summary(pack, _read_json(Path(args.source))))
+    print(f"Wrote {portable_path(Path(args.out))}" + ("" if index is None else " and updated the index") + ".")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vocabulary_data", description="Vocabulary candidate pipeline (offline tooling).")
     parser.add_argument("--sources", default=str(DEFAULT_REGISTER), help="Source register (default: sources/manifest.json).")
@@ -190,6 +227,21 @@ def build_parser() -> argparse.ArgumentParser:
     compare.add_argument("first")
     compare.add_argument("second")
     compare.set_defaults(handler=cmd_compare)
+    screen = commands.add_parser("screen-pilot", help="Give every pilot review candidate a decision and reason for the pack.")
+    screen.add_argument("--review", default=str(TOOL_ROOT / "output" / "redistributable" / "pilot-v3-review" / "review-all.csv"), help="review-all.csv of a review package.")
+    screen.add_argument("--screening", default=str(TOOL_ROOT / "content" / "pilot-v3-screening.json"), help="Tracked screening decisions.")
+    screen.add_argument("--source", default=str(DEFAULT_PACK_SOURCE), help="Pack source; its lemmas are the selected candidates.")
+    screen.add_argument("--other-pack", action="append", default=[str(APP_VOCABULARY / "en" / "demo-everyday.json")], help="Shipped pack whose lemmas count as already taught (repeatable).")
+    screen.add_argument("--out", required=True, help="New folder name under output/redistributable/.")
+    screen.set_defaults(handler=cmd_screen_pilot)
+    build = commands.add_parser("build-pack", help="Expand a reviewed pack source into the app pack format, validate it and write it.")
+    build.add_argument("--source", default=str(DEFAULT_PACK_SOURCE), help="Pack source (default: content/core-b1-b2.json).")
+    build.add_argument("--run", help="Redistributable run for Google Books ranks (e.g. final-c). Without it entries get no frequency rank.")
+    build.add_argument("--out", default=str(APP_VOCABULARY / "en" / "core-b1-b2.json"), help="Pack file to write; an existing one is the previous version for compatibility checks.")
+    build.add_argument("--index", default=str(APP_VOCABULARY / "index.json"), help="Catalogue to update.")
+    build.add_argument("--no-index", action="store_true", help="Do not touch the catalogue.")
+    build.add_argument("--allow-removals", action="store_true", help="Allow dropping entries or senses that a previous version shipped (breaks learners' progress links).")
+    build.set_defaults(handler=cmd_build_pack)
     return parser
 
 
