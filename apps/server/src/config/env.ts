@@ -90,6 +90,16 @@ export interface AppConfig {
   readonly version: string;
   /** Absolute path to the built client; when set, the server also serves the SPA. */
   readonly clientDistDir: string | null;
+  /**
+   * Whether state-changing requests must carry a loopback `Host` header (the
+   * DNS-rebinding defence in plugins/request-guards.ts). Omitted, it is on
+   * whenever the server is bound to loopback, which is what the local server
+   * relies on. Only the serverless entrypoint turns it off: there the platform
+   * routes by the public domain and there is no loopback socket to rebind to.
+   * Deliberately not an environment variable, so it can't be disabled by a
+   * misconfigured `.env`.
+   */
+  readonly enforceLoopbackHost?: boolean;
   readonly groqApiKey: string | null;
   readonly groqBaseUrl: string;
   readonly transcription: {

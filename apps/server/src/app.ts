@@ -66,7 +66,7 @@ export async function buildApp(config: AppConfig, dependencies: AppDependencies 
 
   registerErrorHandling(app, { spaFallback: config.clientDistDir !== null });
   // CSRF and DNS-rebinding protection for state-changing API calls (see the plugin for details).
-  registerRequestGuards(app, { enforceLoopbackHost: isLoopbackHost(config.host) });
+  registerRequestGuards(app, { enforceLoopbackHost: config.enforceLoopbackHost ?? isLoopbackHost(config.host) });
 
   // Multipart parsing is only used by the transcription route; limits are enforced per request there too.
   await app.register(multipart, {
