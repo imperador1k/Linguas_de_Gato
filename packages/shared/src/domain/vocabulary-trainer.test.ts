@@ -10,6 +10,7 @@ import {
   entryModes,
   filterPackEntries,
   hintMask,
+  holdsPackEntry,
   isDifficult,
   matchLocalAnswer,
   nextHint,
@@ -237,5 +238,14 @@ describe('adoptPackSense', () => {
     expect(merged.outcome).toBe('added_sense');
     expect(merged.entry.id).toBe(created.id);
     expect(merged.entry.senses).toHaveLength(2);
+  });
+
+  // Packs are versioned, and learners' words keep pointing at the version they came from.
+  it('recognises a sense saved from an older version of the same pack', () => {
+    const { entry: created } = adoptPackSense(null, pack, apple, sense, NOW, ids);
+    const older = { ...created, senses: created.senses.map((item) => (item.source.kind === 'library' ? { ...item, source: { ...item.source, packVersion: '0.1.0' } } : item)) };
+    const newer = vocabularyPackSchema.parse({ ...pack, version: '2.0.0' });
+    expect(adoptPackSense(older, newer, apple, sense, NOW + 1, { entryId: 'x', senseId: 'y' }).outcome).toBe('already_saved');
+    expect(holdsPackEntry(older, newer.id, apple.id)).toBe(true);
   });
 });

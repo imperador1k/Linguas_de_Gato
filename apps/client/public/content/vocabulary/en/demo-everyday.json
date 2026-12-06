@@ -2,7 +2,7 @@
   "format": "linguas-de-gato-vocabulary-pack",
   "schemaVersion": 1,
   "id": "en-demo-everyday",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "en",
   "title": "Everyday English (demonstration)",
   "description": "A small, original demonstration pack for developing and testing the Vocabulary Trainer. It is not a curated production word list.",
@@ -117,7 +117,7 @@
       "id": "en:cafe:noun", "lemma": "café", "partOfSpeech": "noun", "kind": "word",
       "forms": { "plural": "cafés" }, "variants": ["cafe"], "topics": ["food", "everyday"],
       "cefr": { "level": "A2", "source": "demo-author", "certainty": "estimated" }, "difficulty": 2,
-      "senses": [{ "id": "s1", "translations": { "pt-PT": ["café (estabelecimento)", "pastelaria"] }, "definition": "a small restaurant that serves drinks and simple meals", "register": "neutral",
+      "senses": [{ "id": "s1", "translations": { "pt-PT": ["café", "pastelaria"] }, "definition": "a small restaurant that serves drinks and simple meals", "register": "neutral",
         "contexts": [{ "id": "cafe-n-1", "sentence": "Let's meet at the ___ opposite the station.", "answer": "café", "accepted": ["cafe"] }] }]
     },
     {
@@ -201,7 +201,7 @@
       "id": "en:colleague:noun", "lemma": "colleague", "partOfSpeech": "noun", "kind": "word",
       "forms": { "plural": "colleagues" }, "topics": ["work"],
       "cefr": { "level": "B1", "source": "demo-author", "certainty": "estimated" }, "difficulty": 4,
-      "senses": [{ "id": "s1", "translations": { "pt-PT": ["colega (de trabalho)"] }, "definition": "a person you work with", "register": "neutral",
+      "senses": [{ "id": "s1", "translations": { "pt-PT": ["colega", "colega de trabalho"] }, "definition": "a person you work with", "register": "neutral",
         "contexts": [{ "id": "colleague-n-1", "sentence": "I had lunch with a ___ from the marketing team.", "answer": "colleague", "accepted": ["co-worker"] }] }]
     },
     {
@@ -305,7 +305,7 @@
       "id": "en:weather:noun", "lemma": "weather", "partOfSpeech": "noun", "kind": "word",
       "forms": {}, "topics": ["nature", "everyday"],
       "cefr": { "level": "A1", "source": "demo-author", "certainty": "estimated" }, "difficulty": 2,
-      "senses": [{ "id": "s1", "translations": { "pt-PT": ["tempo (meteorológico)"] }, "definition": "the conditions in the air, such as temperature, rain and wind, at a particular time", "register": "neutral",
+      "senses": [{ "id": "s1", "translations": { "pt-PT": ["tempo", "estado do tempo"] }, "definition": "the conditions in the air, such as temperature, rain and wind, at a particular time", "register": "neutral",
         "contexts": [{ "id": "weather-n-1", "sentence": "The ___ was perfect for a picnic.", "answer": "weather" }] }]
     },
     {

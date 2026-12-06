@@ -7,7 +7,7 @@ Static, versioned vocabulary content for the Vocabulary Trainer. The contract is
 ```
 apps/client/public/content/vocabulary/
   index.json                 catalogue: id, version, language, title, entryCount, path
-  en/core-b1-b2.json         Core English B1–B2 (draft): 49 original entries, pending the owner's review
+  en/core-b1-b2.json         Core English B1–B2 1.0.0: 195 reviewed, original entries
   en/demo-everyday.json      the demonstration pack (47 entries, mostly A1–B1)
 ```
 
@@ -60,10 +60,39 @@ Entries without the data for a mode are simply not used for it.
 - **Right word, wrong form:** typing another listed form of the word is recognised and explained, but not accepted.
 - **When a correct answer is rejected,** add it to the list; don't rely on the matcher to guess.
 
+- **Translations are answers too:** in Recognition mode the first pt-PT translation is the expected answer and the others are accepted, compared as written. Write each alternative separately, without brackets or slashes ("colega", "colega de trabalho", not "colega (de trabalho)").
+- **Definitions are prompts:** in Definition mode the learner sees the definition, so it must not contain the word, its forms or an accepted synonym.
+
+## Core English B1–B2
+
+The main pack: 195 entries, 201 senses and 308 context sentences for a Portuguese speaker working from B1–B2 towards C1.
+
+| Group | Entries | Examples |
+| --- | ---: | --- |
+| False friends | 29 | actually, eventually, pretend, college, lecture, novel, sympathetic, retire, assume |
+| Commonly confused | 19 | borrow / lend, raise / rise, steal / rob, affect / effect, advice / advise, miss |
+| Phrasal verbs | 27 | carry out, find out, turn out, bring up, get over, keep up with, sort out |
+| Collocations and expressions | 19 | make a decision, take part in, pay attention to, take for granted, get rid of |
+| Linking words | 19 | although, whereas, despite, therefore, moreover, otherwise, as long as, in case |
+| Verbs | 27 | achieve, require, persuade, manage, deserve, deny, owe, ensure, prevent |
+| Nouns | 27 | issue, approach, research, behaviour, purpose, lack, shortage, survey, trend |
+| Adjectives | 22 | aware, worth, affordable, suitable, familiar, upset, anxious, willing, accurate |
+| Adverbs | 6 | apparently, definitely, gradually, slightly, rather, properly |
+
+- **Levels:** 96 entries B1, 99 B2. These are the author's pedagogical estimates (`certainty: "estimated"`), not taken from an official CEFR list.
+- **Frequency:** 142 single-word entries carry their Google Books rank (printed books, 1950–2008), useful for ordering but not a measure of everyday or spoken use. Multiword entries have none.
+- **Where the words come from:** 49 entries of the 0.1.0 draft, reviewed; 14 chosen from the 400-candidate pipeline pilot; 132 chosen by the author for the groups above. The pilot was screened candidate by candidate (`tools/vocabulary-data`, `screen-pilot`): most of its words are too basic, names, rare or transparent cognates for this level.
+- **How it is built:** the content lives in `tools/vocabulary-data/content/core-b1-b2.json` and is exported with `build-pack`, which checks the rules above and refuses to drop an entry or sense an earlier version shipped. Edit the source and rebuild; don't edit the shipped JSON by hand (a test compares them).
+- **Senses learners already trained** keep the text of the version they were added from (the collection stores its own copy); pack rounds always use the current version.
+
 ## Licensing
 
-Before importing any external list, check its licence: many well-known CEFR and frequency lists can't be redistributed. Record the source and licence in `sources` and the pack `licence`. Both shipped packs are original content written for this project, and their CEFR levels are the author's estimates.
+Before importing any external list, check its licence: many well-known CEFR and frequency lists can't be redistributed. Record the source and licence in `sources` and the pack `licence`.
+
+- Translations, definitions and example sentences in both packs are original content written for this project, not copied from dictionaries, and their CEFR levels are the author's estimates.
+- Frequency ranks in Core English B1–B2 come from the Google Books Ngram dataset (English, version 20120701, Google, CC BY 3.0) via [top-english-wordlists](https://github.com/david47k/top-english-wordlists) by David Atkinson (CC BY 3.0, commit b7585f3), through the pipeline's redistributable profile: years 1950–2008 summed, ranks only. The pack names the source and carries the attribution. The repository's automatic part-of-speech lists are not used.
+- Restricted research sources (wordfreq, ESDB) never reach a pack: the export refuses restricted runs and any mention of them.
 
 ## Growing the content
 
-Content grows in small, reviewed sets, never by bulk import (a test caps the shipped total at 150 entries). A pack that is neither demonstration content nor reviewed by the owner says "(draft)" in its title; drop it from the title, and raise the version, once every translation and example has been checked. Good candidates for the next set are the words met in Reading and Speaking feedback.
+Content grows in small, reviewed sets, never by bulk import (a test caps the shipped total at 400 entries). A pack that is neither demonstration content nor reviewed says "(draft)" in its title; a test lists the reviewed packs. To add a set: add entries to the pack source, raise its version, run `build-pack`, then the tests. Good candidates for the next set: the pilot's `deferred` words (cause, regard, estimate, recovery, grief, certainty…), the words met in Reading and Speaking feedback, and more of each group above.

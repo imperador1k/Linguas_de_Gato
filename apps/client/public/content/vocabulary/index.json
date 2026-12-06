@@ -4,17 +4,17 @@
   "packs": [
     {
       "id": "en-core-b1-b2",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "language": "en",
-      "title": "Core English B1–B2 (draft)",
-      "description": "Original B1–B2 words for daily study: false friends for Portuguese speakers, common phrasal verbs, linking words and frequent work and everyday vocabulary. Draft: translations and examples still need the owner's review.",
+      "title": "Core English B1–B2",
+      "description": "Original B1–B2 vocabulary for daily study: false friends for Portuguese speakers, commonly confused words, phrasal verbs, collocations, linking words, and frequent verbs, nouns, adjectives and adverbs. Every entry has pt-PT translations, an English definition and original example sentences.",
       "demo": false,
-      "entryCount": 49,
+      "entryCount": 195,
       "path": "en/core-b1-b2.json"
     },
     {
       "id": "en-demo-everyday",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "en",
       "title": "Everyday English (demonstration)",
       "description": "A small, original demonstration pack for developing and testing the Vocabulary Trainer. It is not a curated production word list.",
