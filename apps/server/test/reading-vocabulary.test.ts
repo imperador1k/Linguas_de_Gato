@@ -13,6 +13,7 @@ import {
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { TEST_AUTH, asOwner } from './helpers/auth.js';
 import type { AppConfig } from '../src/config/env.js';
 import { READING_JSON_SCHEMA, READING_SYSTEM_PROMPT } from '../src/modules/ai/exercise-generation/reading-generator.js';
 import { READING_QUESTIONS_JSON_SCHEMA, READING_QUESTIONS_PROMPT } from '../src/modules/ai/exercise-generation/reading-questions-generator.js';
@@ -28,6 +29,7 @@ const baseConfig: AppConfig = {
   logLevel: 'silent',
   version: '0.0.0-test',
   clientDistDir: null,
+  auth: TEST_AUTH,
   groqApiKey: SECRET,
   groqBaseUrl: 'https://api.groq.test/openai/v1',
   transcription: { maxUploadBytes: 25 * 1024 ** 2, timeoutMs: 30_000 },
@@ -124,7 +126,7 @@ afterEach(async () => {
 });
 
 async function build(fetchMock: FetchMock, overrides: Partial<AppConfig> = {}) {
-  app = await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock });
+  app = asOwner(await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock }));
   await app.ready();
   return app;
 }

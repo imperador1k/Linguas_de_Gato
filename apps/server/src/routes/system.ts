@@ -2,19 +2,26 @@ import { LANGUAGE_CODES, type CapabilitiesResponse, type HealthResponse } from '
 import type { FastifyPluginAsync } from 'fastify';
 import type { AiProviders } from '../modules/ai/providers.js';
 
-export interface SystemRoutesOptions {
+export interface HealthRoutesOptions {
   readonly version: string;
-  readonly ai: AiProviders;
-  readonly maxUploadBytes: number;
 }
 
-export const systemRoutes: FastifyPluginAsync<SystemRoutesOptions> = async (app, options) => {
+/** Public: tells a deployment check the server is up. Holds no configuration or secrets. */
+export const healthRoutes: FastifyPluginAsync<HealthRoutesOptions> = async (app, options) => {
   app.get('/health', async (): Promise<HealthResponse> => ({
     status: 'ok',
     version: options.version,
     uptimeSeconds: Math.round(process.uptime()),
   }));
+};
 
+export interface CapabilitiesRoutesOptions {
+  readonly ai: AiProviders;
+  readonly maxUploadBytes: number;
+}
+
+/** Private: reveals which AI features are configured, so it sits behind the session check. */
+export const capabilitiesRoutes: FastifyPluginAsync<CapabilitiesRoutesOptions> = async (app, options) => {
   app.get('/capabilities', async (): Promise<CapabilitiesResponse> => {
     const { ai } = options;
     const configured = ai.configuredProvider !== null;

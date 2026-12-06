@@ -1,5 +1,6 @@
 import { DEFAULT_TRANSCRIPTION_MAX_BYTES, MAX_CONFIGURABLE_TRANSCRIPTION_BYTES } from '@ldg/shared';
 import { z } from 'zod';
+import { parsePasswordHash, PasswordHashFormatError, type PasswordHash } from '../modules/auth/password.js';
 
 const MB = 1024 ** 2;
 const LOOPBACK_HOSTNAMES = new Set(['127.0.0.1', 'localhost', '[::1]']);
@@ -75,10 +76,33 @@ const envSchema = z.object({
     z.enum(['low', 'medium', 'high']).default('medium'),
   ),
   ASSESSMENT_TIMEOUT_SECONDS: optionalNumber(z.number().int().min(10).max(600)),
+  /** The owner's password hash from `npm run auth:setup`. Never the password itself. */
+  OWNER_PASSWORD_HASH: optionalSecret.superRefine((value, context) => {
+    if (value === undefined) return;
+    try {
+      parsePasswordHash(value);
+    } catch (error) {
+      // The message describes the problem, never the value.
+      context.addIssue({ code: 'custom', message: error instanceof PasswordHashFormatError ? error.message : 'is invalid' });
+    }
+  }),
+  /** Signs session cookies. At least 32 characters; `npm run auth:setup` generates 43 random ones. */
+  SESSION_SECRET: optionalSecret.refine((value) => value === undefined || value.length >= 32, 'must be at least 32 characters'),
+  /** How long a sign-in lasts, in hours (1–720). Default 168 (7 days). */
+  SESSION_TTL_HOURS: optionalNumber(z.number().int().min(1).max(720)),
 });
 
 export const DEFAULT_TRANSCRIPTION_TIMEOUT_SECONDS = 300;
 export const DEFAULT_ASSESSMENT_TIMEOUT_SECONDS = 120;
+export const DEFAULT_SESSION_TTL_HOURS = 168;
+
+export interface AuthConfig {
+  /** Parsed owner password hash; the original text is kept to bind session keys to it. */
+  readonly passwordHash: PasswordHash;
+  readonly passwordHashText: string;
+  readonly sessionSecret: string;
+  readonly sessionTtlMs: number;
+}
 
 export type LogLevel = z.infer<typeof envSchema>['LOG_LEVEL'];
 
@@ -100,6 +124,24 @@ export interface AppConfig {
    * misconfigured `.env`.
    */
   readonly enforceLoopbackHost?: boolean;
+  /**
+   * Owner sign-in. Null when OWNER_PASSWORD_HASH and SESSION_SECRET are both
+   * unset: the server then fails closed (every private route answers 503 and
+   * nobody can sign in) rather than running without authentication.
+   */
+  readonly auth: AuthConfig | null;
+  /**
+   * Marks the session cookie Secure (and uses the `__Host-` name). Only the
+   * serverless entrypoint sets it: the deployment is always HTTPS, while the
+   * local server is plain HTTP on loopback by design.
+   */
+  readonly secureCookies?: boolean;
+  /**
+   * Take the client address for login throttling from the platform's
+   * `x-vercel-forwarded-for` / `x-forwarded-for`. Only safe behind Vercel,
+   * which overwrites these headers; locally they would be client-controlled.
+   */
+  readonly trustPlatformClientIp?: boolean;
   readonly groqApiKey: string | null;
   readonly groqBaseUrl: string;
   readonly transcription: {
@@ -136,6 +178,18 @@ export function loadConfig(
   }
 
   const env = parsed.data;
+  if ((env.OWNER_PASSWORD_HASH === undefined) !== (env.SESSION_SECRET === undefined)) {
+    throw new ConfigError('Invalid environment configuration — OWNER_PASSWORD_HASH and SESSION_SECRET must be set together');
+  }
+  const auth: AuthConfig | null =
+    env.OWNER_PASSWORD_HASH !== undefined && env.SESSION_SECRET !== undefined
+      ? {
+          passwordHash: parsePasswordHash(env.OWNER_PASSWORD_HASH),
+          passwordHashText: env.OWNER_PASSWORD_HASH,
+          sessionSecret: env.SESSION_SECRET,
+          sessionTtlMs: (env.SESSION_TTL_HOURS ?? DEFAULT_SESSION_TTL_HOURS) * 3_600_000,
+        }
+      : null;
   return {
     env: env.NODE_ENV,
     host: env.HOST,
@@ -143,6 +197,7 @@ export function loadConfig(
     logLevel: env.LOG_LEVEL,
     version: runtime.version,
     clientDistDir: runtime.clientDistDir,
+    auth,
     groqApiKey: env.GROQ_API_KEY ?? null,
     groqBaseUrl: env.GROQ_API_BASE_URL.replace(/\/+$/, ''),
     transcription: {

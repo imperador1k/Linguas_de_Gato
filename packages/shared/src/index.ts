@@ -25,6 +25,7 @@ export * from './domain/vocabulary-knowledge.js';
 export * from './domain/vocabulary-personal.js';
 export * from './domain/vocabulary-collection.js';
 export * from './contracts/errors.js';
+export * from './contracts/auth.js';
 export * from './contracts/listening-records.js';
 export * from './contracts/speaking.js';
 export * from './contracts/exercise-generation.js';

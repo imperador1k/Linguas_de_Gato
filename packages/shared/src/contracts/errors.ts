@@ -2,6 +2,10 @@ import { z } from 'zod';
 
 export const ERROR_CODES = [
   'VALIDATION_ERROR',
+  /** No valid session, or a wrong password (401). */
+  'UNAUTHORIZED',
+  /** The server has no owner credential configured, so nobody can sign in (503). */
+  'AUTH_NOT_CONFIGURED',
   'FORBIDDEN',
   'NOT_FOUND',
   'PAYLOAD_TOO_LARGE',

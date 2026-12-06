@@ -5,6 +5,8 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { isLoopbackHost, type AppConfig } from './config/env.js';
 import { createAiProviders, type AiProviderDependencies } from './modules/ai/providers.js';
+import type { LoginThrottleOptions } from './modules/auth/login-throttle.js';
+import { SessionAuth } from './modules/auth/session-auth.js';
 import { sweepStaleUploads } from './modules/transcription/temp-uploads.js';
 import { registerErrorHandling } from './plugins/error-handler.js';
 import { registerRequestGuards } from './plugins/request-guards.js';
@@ -13,7 +15,8 @@ import { grammarRoutes } from './routes/grammar.js';
 import { writingRoutes } from './routes/writing.js';
 import { speakingRoutes } from './routes/speaking.js';
 import { vocabularyRoutes } from './routes/vocabulary.js';
-import { systemRoutes } from './routes/system.js';
+import { authRoutes } from './routes/auth.js';
+import { capabilitiesRoutes, healthRoutes } from './routes/system.js';
 import { transcriptionRoutes } from './routes/transcriptions.js';
 
 const JSON_BODY_LIMIT_BYTES = 1024 * 1024;
@@ -26,6 +29,10 @@ const YOUTUBE_SCRIPT_ORIGINS = ['https://www.youtube.com'];
 export interface AppDependencies extends AiProviderDependencies {
   /** Where per-request upload directories are created. Defaults to the OS temp dir. */
   readonly tempRoot?: string;
+  /** Clock for session expiry and login throttling. Defaults to Date.now (tests inject one). */
+  readonly now?: () => number;
+  /** Overrides the login throttle limits (tests). */
+  readonly loginThrottle?: LoginThrottleOptions;
 }
 
 export async function buildApp(config: AppConfig, dependencies: AppDependencies = {}): Promise<FastifyInstance> {
@@ -80,25 +87,42 @@ export async function buildApp(config: AppConfig, dependencies: AppDependencies 
   if (swept > 0) app.log.info({ swept }, 'removed stale upload directories');
 
   const ai = createAiProviders(config, dependencies);
-  await app.register(systemRoutes, {
+  const sessions = new SessionAuth({ auth: config.auth, secureCookies: config.secureCookies ?? false, now: dependencies.now ?? Date.now });
+  if (!sessions.configured) {
+    app.log.warn('OWNER_PASSWORD_HASH and SESSION_SECRET are not set: sign-in is disabled and every private API route answers 503. Run "npm run auth:setup".');
+  }
+
+  // Public: a health probe and the sign-in routes themselves.
+  await app.register(healthRoutes, { prefix: '/api', version: config.version });
+  await app.register(authRoutes, {
     prefix: '/api',
-    version: config.version,
-    ai,
-    maxUploadBytes: config.transcription.maxUploadBytes,
+    sessions,
+    trustPlatformClientIp: config.trustPlatformClientIp ?? false,
+    ...(dependencies.loginThrottle ? { throttle: dependencies.loginThrottle } : {}),
   });
-  await app.register(transcriptionRoutes, {
-    prefix: '/api',
-    ai,
-    maxUploadBytes: config.transcription.maxUploadBytes,
-    timeoutMs: config.transcription.timeoutMs,
-    tempRoot,
-  });
-  await app.register(speakingRoutes, { prefix: '/api', ai, timeoutMs: config.assessment.timeoutMs });
-  // Same chat model and timeout as feedback: both are one structured chat call.
-  await app.register(exerciseRoutes, { prefix: '/api', ai, timeoutMs: config.assessment.timeoutMs });
-  await app.register(writingRoutes, { prefix: '/api', ai, timeoutMs: config.assessment.timeoutMs });
-  await app.register(grammarRoutes, { prefix: '/api', ai, timeoutMs: config.assessment.timeoutMs });
-  await app.register(vocabularyRoutes, { prefix: '/api', ai, timeoutMs: config.assessment.timeoutMs });
+
+  // Private: every other API route. The session check is a hook of this encapsulated scope, so it is
+  // attached to the routes themselves and can't be skipped by spelling a URL differently. It runs
+  // onRequest, before any body (or upload) is read. New private routes belong inside this function.
+  await app.register(async (privateApi) => {
+    privateApi.addHook('onRequest', sessions.requireSession);
+    privateApi.addHook('onSend', async (_request, reply) => {
+      reply.header('cache-control', 'no-store');
+    });
+    await privateApi.register(capabilitiesRoutes, { ai, maxUploadBytes: config.transcription.maxUploadBytes });
+    await privateApi.register(transcriptionRoutes, {
+      ai,
+      maxUploadBytes: config.transcription.maxUploadBytes,
+      timeoutMs: config.transcription.timeoutMs,
+      tempRoot,
+    });
+    await privateApi.register(speakingRoutes, { ai, timeoutMs: config.assessment.timeoutMs });
+    // Same chat model and timeout as feedback: both are one structured chat call.
+    await privateApi.register(exerciseRoutes, { ai, timeoutMs: config.assessment.timeoutMs });
+    await privateApi.register(writingRoutes, { ai, timeoutMs: config.assessment.timeoutMs });
+    await privateApi.register(grammarRoutes, { ai, timeoutMs: config.assessment.timeoutMs });
+    await privateApi.register(vocabularyRoutes, { ai, timeoutMs: config.assessment.timeoutMs });
+  }, { prefix: '/api' });
 
   if (config.clientDistDir) {
     await app.register(fastifyStatic, {

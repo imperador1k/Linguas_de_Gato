@@ -5,6 +5,7 @@ import { CLIENT_HEADER, CLIENT_HEADER_VALUE, apiErrorResponseSchema } from '@ldg
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { TEST_AUTH, asOwner } from './helpers/auth.js';
 import type { AppConfig } from '../src/config/env.js';
 import { STALE_UPLOAD_AGE_MS, UPLOAD_DIR_PREFIX, sweepStaleUploads } from '../src/modules/transcription/temp-uploads.js';
 
@@ -15,6 +16,7 @@ const baseConfig: AppConfig = {
   logLevel: 'silent',
   version: '0.0.0-test',
   clientDistDir: null,
+  auth: TEST_AUTH,
   groqApiKey: 'gsk_security_test',
   groqBaseUrl: 'https://api.groq.test/openai/v1',
   transcription: { maxUploadBytes: 1024 * 1024, timeoutMs: 30_000 },
@@ -37,7 +39,7 @@ afterEach(async () => {
 });
 
 async function build(overrides: Partial<AppConfig> = {}) {
-  app = await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock, tempRoot });
+  app = asOwner(await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock, tempRoot }));
   await app.ready();
   return app;
 }

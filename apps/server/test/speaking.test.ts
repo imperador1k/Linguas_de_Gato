@@ -4,6 +4,7 @@ import { CLIENT_HEADER, CLIENT_HEADER_VALUE, apiErrorResponseSchema, assessmentR
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { OWNER_SESSION, TEST_AUTH, asOwner } from './helpers/auth.js';
 import { loadConfig, type AppConfig } from '../src/config/env.js';
 import {
   ASSESSMENT_JSON_SCHEMA,
@@ -21,6 +22,7 @@ const baseConfig: AppConfig = {
   logLevel: 'silent',
   version: '0.0.0-test',
   clientDistDir: null,
+  auth: TEST_AUTH,
   groqApiKey: SECRET,
   groqBaseUrl: 'https://api.groq.test/openai/v1',
   transcription: { maxUploadBytes: 25 * 1024 ** 2, timeoutMs: 30_000 },
@@ -131,7 +133,7 @@ afterEach(async () => {
 });
 
 async function build(fetchMock: FetchMock, overrides: Partial<AppConfig> = {}) {
-  app = await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock });
+  app = asOwner(await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock }));
   await app.ready();
   return app;
 }
@@ -340,7 +342,7 @@ describe('POST /api/speaking/assessments — provider failures', () => {
       port,
       method: 'POST',
       path: '/api/speaking/assessments',
-      headers: { 'content-type': 'application/json', [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+      headers: { 'content-type': 'application/json', [CLIENT_HEADER]: CLIENT_HEADER_VALUE, ...OWNER_SESSION },
     });
     request.on('error', () => undefined);
     request.end(JSON.stringify(assessmentRequest));

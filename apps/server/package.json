@@ -8,6 +8,7 @@
     "dev": "tsx watch --clear-screen=false src/main.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js --serve-client",
+    "auth:setup": "tsx src/cli/auth-setup.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },

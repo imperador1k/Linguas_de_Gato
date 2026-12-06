@@ -8,6 +8,7 @@ import { CLIENT_HEADER, CLIENT_HEADER_VALUE, apiErrorResponseSchema, transcripti
 import type { FastifyInstance } from 'fastify';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildApp } from '../src/app.js';
+import { OWNER_SESSION, TEST_AUTH, asOwner } from './helpers/auth.js';
 import type { AppConfig } from '../src/config/env.js';
 import { normalizeGroqTranscription, safeProviderDetail } from '../src/modules/ai/groq-transcription.js';
 
@@ -21,6 +22,7 @@ const baseConfig: AppConfig = {
   logLevel: 'silent',
   version: '0.0.0-test',
   clientDistDir: null,
+  auth: TEST_AUTH,
   groqApiKey: SECRET,
   groqBaseUrl: 'https://api.groq.test/openai/v1',
   transcription: { maxUploadBytes: 25 * MB, timeoutMs: 30_000 },
@@ -92,7 +94,7 @@ function multipart(fields: Array<[string, string]>, file?: FilePart): { payload:
   chunks.push(Buffer.from(`--${boundary}--\r\n`));
   return {
     payload: Buffer.concat(chunks),
-    headers: { 'content-type': `multipart/form-data; boundary=${boundary}`, [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+    headers: { 'content-type': `multipart/form-data; boundary=${boundary}`, [CLIENT_HEADER]: CLIENT_HEADER_VALUE, ...OWNER_SESSION },
   };
 }
 
@@ -121,7 +123,7 @@ function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
 }
 
 async function build(fetchMock: FetchMock, overrides: Partial<AppConfig> = {}, extend?: (instance: FastifyInstance) => void) {
-  app = await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock, tempRoot });
+  app = asOwner(await buildApp({ ...baseConfig, ...overrides }, { fetch: fetchMock, tempRoot }));
   extend?.(app);
   await app.ready();
   return app;

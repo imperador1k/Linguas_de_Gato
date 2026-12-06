@@ -15,6 +15,7 @@
     "dev": "concurrently --kill-others-on-fail --names server,client --prefix-colors cyan,magenta \"npm run dev --workspace @ldg/server\" \"npm run dev --workspace @ldg/client\"",
     "build": "npm run build --workspace @ldg/shared && npm run build --workspace @ldg/server && npm run build --workspace @ldg/client",
     "start": "npm run start --workspace @ldg/server",
+    "auth:setup": "npm run auth:setup --workspace @ldg/server --",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   },

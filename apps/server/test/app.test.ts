@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { buildApp } from '../src/app.js';
+import { TEST_AUTH, asOwner } from './helpers/auth.js';
 import type { AppConfig } from '../src/config/env.js';
 import { AppError, parseInput } from '../src/errors.js';
 
@@ -22,6 +23,7 @@ const baseConfig: AppConfig = {
   logLevel: 'silent',
   version: '0.0.0-test',
   clientDistDir: null,
+  auth: TEST_AUTH,
   groqApiKey: null,
   groqBaseUrl: 'https://api.groq.com/openai/v1',
   transcription: { maxUploadBytes: 25 * 1024 ** 2, timeoutMs: 300_000 },
@@ -34,7 +36,7 @@ const CLIENT = { [CLIENT_HEADER]: CLIENT_HEADER_VALUE };
 let app: FastifyInstance | undefined;
 
 async function build(overrides: Partial<AppConfig> = {}, extend?: (instance: FastifyInstance) => void) {
-  app = await buildApp({ ...baseConfig, ...overrides });
+  app = asOwner(await buildApp({ ...baseConfig, ...overrides }));
   extend?.(app);
   await app.ready();
   return app;

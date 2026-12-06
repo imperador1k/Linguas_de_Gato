@@ -14,7 +14,12 @@ import { AppError } from '../errors.js';
  * Defences, all required for every request except GET/HEAD/OPTIONS (whatever its path):
  * 1. a loopback Host header (only when the server is bound to loopback);
  * 2. no cross-site/same-site `Sec-Fetch-Site` (modern browsers always send it);
- * 3. the custom client header, which forces a preflight this server never answers.
+ * 3. an `Origin`, when the browser sends one, naming this same host;
+ * 4. the custom client header, which forces a preflight this server never answers.
+ *
+ * None of these is authentication: a non-browser client can send any headers it
+ * likes. They stop *other websites* from using the owner's browser (and its
+ * session cookie). Private routes additionally require a valid session.
  */
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
@@ -27,6 +32,17 @@ function hostnameOf(hostHeader: string | undefined): string | null {
     return new URL(`http://${hostHeader}`).hostname;
   } catch {
     return null;
+  }
+}
+
+/** True when the Origin header names exactly the host this request was sent to. */
+function originMatchesHost(origin: string, hostHeader: string | undefined): boolean {
+  if (!hostHeader || origin === 'null') return false;
+  try {
+    const url = new URL(origin);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && url.host.toLowerCase() === hostHeader.toLowerCase();
+  } catch {
+    return false;
   }
 }
 
@@ -51,6 +67,11 @@ export function checkStateChangingRequest(request: FastifyRequest, options: Requ
 
   const fetchSite = request.headers['sec-fetch-site'];
   if (typeof fetchSite === 'string' && !ALLOWED_FETCH_SITES.has(fetchSite)) throw forbidden();
+
+  // Browsers send Origin on every cross-origin request and on same-origin POSTs; older ones may omit
+  // Sec-Fetch-Site, so this is a second, independent same-origin check.
+  const origin = request.headers.origin;
+  if (typeof origin === 'string' && !originMatchesHost(origin, request.headers.host)) throw forbidden();
 
   if (request.headers[CLIENT_HEADER] !== CLIENT_HEADER_VALUE) throw forbidden();
 }
