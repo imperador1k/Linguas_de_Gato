@@ -7,7 +7,8 @@ Static, versioned vocabulary content for the Vocabulary Trainer. The contract is
 ```
 apps/client/public/content/vocabulary/
   index.json                 catalogue: id, version, language, title, entryCount, path
-  en/demo-everyday.json      one pack (the demonstration pack in this milestone)
+  en/core-b1-b2.json         Core English B1–B2 (draft): 49 original entries, pending the owner's review
+  en/demo-everyday.json      the demonstration pack (47 entries, mostly A1–B1)
 ```
 
 - **Loading:** packs are plain static files, copied to `dist/content/vocabulary/` by the build.
@@ -61,4 +62,8 @@ Entries without the data for a mode are simply not used for it.
 
 ## Licensing
 
-Before importing any external list, check its licence: many well-known CEFR and frequency lists can't be redistributed. Record the source and licence in `sources` and the pack `licence`. The demonstration pack is original content written for this project, and its CEFR levels are the author's estimates.
+Before importing any external list, check its licence: many well-known CEFR and frequency lists can't be redistributed. Record the source and licence in `sources` and the pack `licence`. Both shipped packs are original content written for this project, and their CEFR levels are the author's estimates.
+
+## Growing the content
+
+Content grows in small, reviewed sets, never by bulk import (a test caps the shipped total at 150 entries). A pack that is neither demonstration content nor reviewed by the owner says "(draft)" in its title; drop it from the title, and raise the version, once every translation and example has been checked. Good candidates for the next set are the words met in Reading and Speaking feedback.

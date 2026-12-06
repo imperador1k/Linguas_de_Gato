@@ -1,6 +1,6 @@
 # Linguas de Gato
 
-**A personal, local-first workspace I built to take my English from B2 to C1.**
+**A personal, local-first workspace I built to take my English from B1–B2 towards C1.**
 
 I'm a Portuguese speaker. My English was good enough to get by, but not good enough to sound natural, write with precision or follow fast native speech. Language apps didn't help: they reward streaks and points, not real improvement. So I made the tool I actually wanted: one place to listen, read, speak and write in English, get honest feedback on my own words, and see which mistakes keep coming back.
 
@@ -22,7 +22,7 @@ This is a **language-learning project first**. Its purpose was to improve my Eng
 | **Reading** | Read texts generated for your level or paste your own; look up any word or phrase *in its sentence*, save it, and check your understanding with questions that quote the text. |
 | **Speaking** | Answer a question out loud, check what the app heard, and get feedback where every correction quotes your own words, plus fluency measurements and exercises built from your mistakes. |
 | **Writing** | Essays, emails, reports and more, with feedback that keeps real errors apart from stylistic suggestions, and an improved version only if you ask for it. |
-| **Grammar** | B2–C2 structures in six question types, checked against a verified answer key, with the rule behind every option. |
+| **Grammar** | B1–C2 structures in six question types, checked against a verified answer key, with the rule behind every option. |
 | **Vocabulary** | Your own dictionary of expressions, each kept with the sentence you found it in, a simple review schedule, and practice built from your words. |
 | **Progress** | What you practised, with every number defined; recurring mistakes gathered across modules with the evidence behind them; recommendations and targeted practice. No points, streaks or invented scores. |
 | **Today** | Where you left off, what is due for review and what to practise next. |
@@ -48,10 +48,13 @@ Requirements: Node.js ≥ 22.12, npm ≥ 10, and a recent Chrome, Edge, Firefox 
 ```bash
 npm install
 cp apps/server/.env.example apps/server/.env   # add a Groq API key for transcription, feedback and generation
+npm run auth:setup                              # choose the owner password (asked in the terminal, stored only as a hash)
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The API runs on http://127.0.0.1:3001.
+Open http://127.0.0.1:5173 and sign in. The API runs on http://127.0.0.1:3001.
+
+Sign-in protects the API (and your Groq quota); your practice data stays in this browser, unencrypted. Deployment on Vercel and the details of sign-in are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 | Command | Purpose |
 | --- | --- |
@@ -85,6 +88,7 @@ Practice data stays in your browser. Text or audio is sent to Groq, through the 
 
 - [Product specification](docs/PRODUCT_SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Deployment and owner sign-in](docs/DEPLOYMENT.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [UX audit and redesign plan](docs/M7_UX_AUDIT.md)

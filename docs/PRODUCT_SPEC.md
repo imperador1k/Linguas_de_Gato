@@ -13,7 +13,7 @@ Linguas de Gato is a personal, extensible language-learning workspace. It suppor
 | Motivation | Self-directed, deliberate practice |
 | Usage | Desktop first (focused sessions), usable on tablet and phone |
 
-What a B2 → C1 learner needs, and what the product therefore optimises for:
+What a B1–B2 learner working towards C1 needs, and what the product therefore optimises for:
 
 - **Authentic input at natural speed**, with tools to slow down, loop and inspect it (Listening, Reading).
 - **Precise feedback on output**: not only "correct / incorrect" but *natural vs. unnatural*, register and collocation (Writing, Speaking).
@@ -22,7 +22,7 @@ What a B2 → C1 learner needs, and what the product therefore optimises for:
 
 ## 3. Non-goals and constraints
 
-1. No authentication or user accounts. It is a single-user, local-first application.
+1. No user accounts or registration. It is a single-user, local-first application: the owner signs in with one password configured on the server (`docs/DEPLOYMENT.md`), which protects the API, not the data in the browser.
 2. No server-side database. Learner data lives in the browser (IndexedDB when needed).
 3. No subscriptions or payments.
 4. No microservices or container infrastructure.
@@ -37,10 +37,10 @@ Each module has a status: **Available** (implemented), **In progress**, or **Pla
 | --- | --- | --- | --- |
 | Listening | Comprehension of authentic audio/video | Media import, custom audio controls, automatic transcription (Groq Whisper), subtitle import, synchronised transcript (files and YouTube), replay line, A-B loop, dictation with word-level feedback, AI comprehension exercises grounded in the transcript, saved sessions | Available |
 | Speaking | Deliberate speaking practice with evidence-based feedback | B2/C1 prompt library, custom topics and AI-generated B2/C1/C2 tasks, free and guided modes, microphone recording, Whisper transcription with learner review, AI feedback on grammar, vocabulary, coherence, naturalness and task achievement (every correction quoted from the transcript), deterministic fluency measurements, follow-up exercises, saved attempts; pronunciation scoring planned | Available |
-| Writing | Accuracy and naturalness in long-form output | AI-generated B2–C2 tasks in 12 formats, autosaved drafts, evidence-based feedback separating errors from suggestions, annotated corrections, optional improved version | Available |
-| Grammar | Targeted B2–C2 structures | AI-generated sets in six question types on 12 areas, verified answer keys, deterministic scoring, rules and distractor explanations, retries and history | Available |
-| Reading | Comprehension of authentic-feeling and personal texts | AI-generated B2–C2 texts and pasted texts, adjustable reading view, saved progress, contextual lookups, comprehension questions grounded in the text | Available |
-| Vocabulary | Contextual lexis and collocations | Expressions saved with their sentence and contextual meaning, several meanings per expression, review schedule, practice with deterministic scoring and AI feedback on open answers. **Vocabulary Trainer:** a library of static, versioned packs (filters by CEFR where known, topic, part of speech and exercise), and local Spelling, Context and Definition rounds with hints and graded feedback, no AI; trained words join the collection and its review schedule. Only a small English demonstration pack ships for now; Audio mode is planned. | Available |
+| Writing | Accuracy and naturalness in long-form output | AI-generated B1–C2 tasks in 12 formats, autosaved drafts, evidence-based feedback separating errors from suggestions, annotated corrections, optional improved version | Available |
+| Grammar | Targeted B1–C2 structures | AI-generated sets in six question types on 12 areas, verified answer keys, deterministic scoring, rules and distractor explanations, retries and history | Available |
+| Reading | Comprehension of authentic-feeling and personal texts | AI-generated B1–C2 texts and pasted texts, adjustable reading view, saved progress, contextual lookups, comprehension questions grounded in the text | Available |
+| Vocabulary | Contextual lexis and collocations | Expressions saved with their sentence and contextual meaning, several meanings per expression, review schedule, practice with deterministic scoring and AI feedback on open answers. **Vocabulary Trainer:** a library of static, versioned packs (filters by CEFR where known, topic, part of speech and exercise), and local Spelling, Context and Definition rounds with hints and graded feedback, no AI; trained words join the collection and its review schedule. Two small English packs ship: a 47-word demonstration pack (mostly A1–B1) and a 49-entry **Core English B1–B2 (draft)** pack (false friends, phrasal verbs, linking words), still awaiting the owner's review; Audio mode is planned. | Available |
 | Progress | Evidence-based self-assessment | Defined metrics with denominators, recurring mistakes with traceable evidence, strengths and improvements, recommendations, targeted practice from real mistakes, full backup and restore | Available |
 
 ## 5. Media Importer
