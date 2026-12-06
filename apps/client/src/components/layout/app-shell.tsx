@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { titleForPath } from '@/app/modules';
 import { Button } from '@/components/ui/button';
+import { SignOutButton } from '@/features/auth/sign-out-button';
 import { useTheme } from '@/lib/theme';
 import { BrandMark } from './brand-mark';
 import { SettingsNavItem, SidebarNav } from './sidebar-nav';
@@ -15,7 +16,7 @@ function LearnerProfile() {
   return (
     <p className="flex flex-col text-xs leading-snug text-muted-foreground">
       <span className="font-medium text-foreground">English</span>
-      <span className="whitespace-nowrap">B2 → C1</span>
+      <span className="whitespace-nowrap">B1 → B2</span>
     </p>
   );
 }
@@ -25,7 +26,10 @@ function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
   const theme = useTheme();
   return (
     <div className="mt-6 flex flex-col gap-4 border-t pt-4">
-      <SettingsNavItem onNavigate={onNavigate} />
+      <div className="flex flex-col gap-0.5">
+        <SettingsNavItem onNavigate={onNavigate} />
+        <SignOutButton />
+      </div>
       <div className="flex items-center justify-between gap-3 px-3">
         <LearnerProfile />
         <ThemeSwitcher {...theme} />
@@ -92,8 +96,9 @@ export function AppShell() {
         <div className="flex-1">
           <SidebarNav density="rail" idPrefix="rail" />
         </div>
-        <div className="border-t pt-4">
+        <div className="flex flex-col items-center gap-1 border-t pt-4">
           <SettingsNavItem density="rail" />
+          <SignOutButton density="rail" />
         </div>
       </aside>
 

@@ -1,5 +1,6 @@
 import { CLIENT_HEADER, CLIENT_HEADER_VALUE, apiErrorResponseSchema, type ErrorCode, type ErrorDetail } from '@ldg/shared';
 import type { ZodType } from 'zod';
+import { reportApiStatus } from '@/lib/session-events';
 
 export type ClientErrorCode = ErrorCode | 'NETWORK_ERROR' | 'INVALID_RESPONSE';
 
@@ -32,6 +33,7 @@ export async function apiGet<T>(path: `/api/${string}`, schema: ZodType<T>, sign
   const body: unknown = await response.json().catch(() => null);
 
   if (!response.ok) {
+    reportApiStatus(path, response.status);
     const parsed = apiErrorResponseSchema.safeParse(body);
     if (parsed.success) {
       const { code, message, details } = parsed.data.error;
@@ -64,6 +66,7 @@ export async function apiPost<T>(path: `/api/${string}`, payload: unknown, schem
 
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
+    reportApiStatus(path, response.status);
     const parsed = apiErrorResponseSchema.safeParse(body);
     if (parsed.success) {
       const { code, message, details } = parsed.data.error;
@@ -123,6 +126,7 @@ export function apiUpload<T>(
         body = null;
       }
       if (xhr.status < 200 || xhr.status >= 300) {
+        reportApiStatus(path, xhr.status);
         const parsed = apiErrorResponseSchema.safeParse(body);
         if (parsed.success) {
           const { code, message, details } = parsed.data.error;
