@@ -59,8 +59,10 @@ describe('shipped vocabulary packs', () => {
     });
   }
 
-  it('ships only a small, clearly marked demonstration pack in this milestone', () => {
-    expect(index.packs.every((pack) => pack.demo)).toBe(true);
-    expect(index.packs.reduce((sum, pack) => sum + pack.entryCount, 0)).toBeLessThanOrEqual(60);
+  // Content grows by small, reviewed sets, not bulk imports. A pack that is
+  // neither demonstration content nor reviewed by the owner says so in its title.
+  it('ships only small packs whose status is visible: demonstration or draft', () => {
+    expect(index.packs.filter((pack) => !pack.demo && !pack.title.includes('(draft)')).map((pack) => pack.id)).toEqual([]);
+    expect(index.packs.reduce((sum, pack) => sum + pack.entryCount, 0)).toBeLessThanOrEqual(150);
   });
 });

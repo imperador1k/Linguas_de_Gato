@@ -126,7 +126,7 @@ function CollectionSetup({ repository, collection, initialFocus }: { repository:
   );
 }
 
-/** A round on a vocabulary pack (demonstration content). */
+/** A round on a vocabulary pack shipped with the app. */
 function LibrarySetup({ repository, collection, pack: chosen, filters }: { repository: VocabularyRepository; collection: readonly VocabularyEntry[]; pack: VocabularyPackSummary | null; filters: PackFilters }) {
   const navigate = useNavigate();
   const index = usePackIndex(chosen === null);
@@ -260,7 +260,7 @@ export function TrainerSetup({
         onChange={setSource}
         options={[
           { value: 'collection', label: 'My vocabulary', hint: `${collection.length} saved expression${collection.length === 1 ? '' : 's'}` },
-          { value: 'library', label: 'Library pack', hint: 'Demonstration words shipped with the app' },
+          { value: 'library', label: 'Library pack', hint: 'Word lists shipped with the app' },
         ]}
       />
       {source === 'collection' ? <CollectionSetup repository={repository} collection={collection} initialFocus={focus} /> : <LibrarySetup repository={repository} collection={collection} pack={pack} filters={filters} />}

@@ -1,0 +1,2319 @@
+{
+  "format": "linguas-de-gato-vocabulary-pack",
+  "schemaVersion": 1,
+  "id": "en-core-b1-b2",
+  "version": "0.1.0",
+  "language": "en",
+  "title": "Core English B1–B2 (draft)",
+  "description": "Original B1–B2 words for daily study: false friends for Portuguese speakers, common phrasal verbs, linking words and frequent work and everyday vocabulary. Draft: translations and examples still need the owner's review.",
+  "demo": false,
+  "licence": {
+    "name": "Original content",
+    "url": null,
+    "attribution": "Written for Línguas de Gato. CEFR levels are the author's estimates, not taken from an official list. Not yet reviewed by the owner."
+  },
+  "sources": [
+    {
+      "id": "ldg-author",
+      "name": "Línguas de Gato original content (author's estimate)",
+      "url": null,
+      "licence": "Original content written for this project"
+    }
+  ],
+  "entries": [
+    {
+      "id": "en:actually:adverb",
+      "lemma": "actually",
+      "partOfSpeech": "adverb",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "na verdade",
+              "na realidade",
+              "afinal"
+            ]
+          },
+          "definition": "used to say what is really true, especially when it is surprising or different from what someone thinks (not \"currently\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "actually-adv-1",
+              "sentence": "I thought the film would be boring, but it was ___ really good.",
+              "answer": "actually"
+            },
+            {
+              "id": "actually-adv-2",
+              "sentence": "'Are you Spanish?' '___, I'm Portuguese.'",
+              "answer": "actually"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:currently:adverb",
+      "lemma": "currently",
+      "partOfSpeech": "adverb",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday",
+        "work"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "atualmente",
+              "neste momento"
+            ]
+          },
+          "definition": "at the present time",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "currently-adv-1",
+              "sentence": "He is ___ working in a hotel in Faro.",
+              "answer": "currently",
+              "accepted": [
+                "now"
+              ]
+            },
+            {
+              "id": "currently-adv-2",
+              "sentence": "The museum is ___ closed for repairs.",
+              "answer": "currently"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:eventually:adverb",
+      "lemma": "eventually",
+      "partOfSpeech": "adverb",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "por fim",
+              "acabar por",
+              "mais tarde ou mais cedo"
+            ]
+          },
+          "definition": "in the end, especially after a long time or a lot of problems (not \"possibly\")",
+          "accepted": [
+            "finally"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "eventually-adv-1",
+              "sentence": "We waited for an hour, and the bus ___ arrived.",
+              "answer": "eventually",
+              "accepted": [
+                "finally"
+              ]
+            },
+            {
+              "id": "eventually-adv-2",
+              "sentence": "After months of searching, she ___ found a flat in Braga.",
+              "answer": "eventually",
+              "accepted": [
+                "finally"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:pretend:verb",
+      "lemma": "pretend",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "pretends",
+        "past": "pretended",
+        "-ing": "pretending"
+      },
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "fingir"
+            ]
+          },
+          "definition": "to behave as if something is true when you know it is not (not \"intend\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "pretend-v-1",
+              "sentence": "The children ___ to be asleep when their mum came in.",
+              "answer": "pretended"
+            },
+            {
+              "id": "pretend-v-2",
+              "sentence": "Don't ___ you didn't see me!",
+              "answer": "pretend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:intend:verb",
+      "lemma": "intend",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "intends",
+        "past": "intended",
+        "-ing": "intending"
+      },
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "tencionar",
+              "pretender",
+              "ter intenção de"
+            ]
+          },
+          "definition": "to have a plan or purpose in your mind",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "intend-v-1",
+              "sentence": "I ___ to finish the report by Friday.",
+              "answer": "intend",
+              "accepted": [
+                "plan"
+              ]
+            },
+            {
+              "id": "intend-v-2",
+              "sentence": "What do you ___ to do after university?",
+              "answer": "intend",
+              "accepted": [
+                "plan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:attend:verb",
+      "lemma": "attend",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "attends",
+        "past": "attended",
+        "-ing": "attending"
+      },
+      "topics": [
+        "education",
+        "work"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "assistir a",
+              "ir a",
+              "frequentar"
+            ]
+          },
+          "definition": "to go to an event, or to go regularly to a school, church, etc. (not \"answer the phone\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "attend-v-1",
+              "sentence": "More than two hundred people ___ the meeting.",
+              "answer": "attended"
+            },
+            {
+              "id": "attend-v-2",
+              "sentence": "Her children ___ a small school near Sintra.",
+              "answer": "attend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:assist:verb",
+      "lemma": "assist",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "assists",
+        "past": "assisted",
+        "-ing": "assisting"
+      },
+      "topics": [
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "ajudar",
+              "prestar assistência"
+            ]
+          },
+          "definition": "to help someone, especially in a formal or professional situation (not \"watch\")",
+          "accepted": [
+            "help"
+          ],
+          "register": "formal",
+          "contexts": [
+            {
+              "id": "assist-v-1",
+              "sentence": "Our staff will be happy to ___ you.",
+              "answer": "assist",
+              "accepted": [
+                "help"
+              ]
+            },
+            {
+              "id": "assist-v-2",
+              "sentence": "Two nurses ___ the surgeon during the operation.",
+              "answer": "assisted",
+              "accepted": [
+                "helped"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:sensible:adjective",
+      "lemma": "sensible",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "sensato",
+              "ajuizado",
+              "prático"
+            ]
+          },
+          "definition": "showing good judgement; reasonable and practical (not \"sensitive\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "sensible-adj-1",
+              "sentence": "It would be ___ to take an umbrella; it looks like rain.",
+              "answer": "sensible",
+              "accepted": [
+                "wise"
+              ]
+            },
+            {
+              "id": "sensible-adj-2",
+              "sentence": "That's a very ___ decision.",
+              "answer": "sensible",
+              "accepted": [
+                "wise"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:sensitive:adjective",
+      "lemma": "sensitive",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "emotions",
+        "health"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "sensível",
+              "suscetível"
+            ]
+          },
+          "definition": "easily upset or hurt, or quick to react to something such as cold or light",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "sensitive-adj-1",
+              "sentence": "My teeth are very ___ to cold drinks.",
+              "answer": "sensitive"
+            },
+            {
+              "id": "sensitive-adj-2",
+              "sentence": "He's very ___ about his weight, so don't mention it.",
+              "answer": "sensitive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:realise:verb",
+      "lemma": "realise",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "realises",
+        "past": "realised",
+        "-ing": "realising"
+      },
+      "variants": [
+        "realize"
+      ],
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "perceber",
+              "dar-se conta de",
+              "aperceber-se de"
+            ]
+          },
+          "definition": "to understand or become aware of something (not \"carry out\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "realise-v-1",
+              "sentence": "I didn't ___ it was so late.",
+              "answer": "realise",
+              "accepted": [
+                "realize"
+              ]
+            },
+            {
+              "id": "realise-v-2",
+              "sentence": "She suddenly ___ she had left her keys at home.",
+              "answer": "realised",
+              "accepted": [
+                "realized"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:achieve:verb",
+      "lemma": "achieve",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "achieves",
+        "past": "achieved",
+        "-ing": "achieving"
+      },
+      "topics": [
+        "work",
+        "education"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "alcançar",
+              "conseguir",
+              "atingir"
+            ]
+          },
+          "definition": "to succeed in doing or getting something, usually after a lot of effort",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "achieve-v-1",
+              "sentence": "She ___ her goal of running a marathon.",
+              "answer": "achieved",
+              "accepted": [
+                "reached"
+              ]
+            },
+            {
+              "id": "achieve-v-2",
+              "sentence": "You won't ___ anything if you give up now.",
+              "answer": "achieve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:avoid:verb",
+      "lemma": "avoid",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "avoids",
+        "past": "avoided",
+        "-ing": "avoiding"
+      },
+      "topics": [
+        "everyday",
+        "travel"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "evitar"
+            ]
+          },
+          "definition": "to stay away from someone or something, or to prevent something from happening",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "avoid-v-1",
+              "sentence": "He left home early to ___ the traffic.",
+              "answer": "avoid"
+            },
+            {
+              "id": "avoid-v-2",
+              "sentence": "Try to ___ eating late at night.",
+              "answer": "avoid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:borrow:verb",
+      "lemma": "borrow",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "borrows",
+        "past": "borrowed",
+        "-ing": "borrowing"
+      },
+      "topics": [
+        "money",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "pedir emprestado"
+            ]
+          },
+          "definition": "to take something from someone, with their permission, and give it back later (compare \"lend\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "borrow-v-1",
+              "sentence": "Can I ___ your pen for a minute?",
+              "answer": "borrow"
+            },
+            {
+              "id": "borrow-v-2",
+              "sentence": "I ___ some money from my brother to pay the rent.",
+              "answer": "borrowed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:lend:verb",
+      "lemma": "lend",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "lends",
+        "past": "lent",
+        "-ing": "lending"
+      },
+      "topics": [
+        "money",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "emprestar"
+            ]
+          },
+          "definition": "to give something to someone for a short time, expecting it back (compare \"borrow\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "lend-v-1",
+              "sentence": "Could you ___ me ten euros until Friday?",
+              "answer": "lend"
+            },
+            {
+              "id": "lend-v-2",
+              "sentence": "She ___ me her car for the weekend.",
+              "answer": "lent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:remind:verb",
+      "lemma": "remind",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "reminds",
+        "past": "reminded",
+        "-ing": "reminding"
+      },
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "lembrar (alguém de)",
+              "fazer lembrar"
+            ]
+          },
+          "definition": "to make someone remember something, or to make someone think of something similar",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "remind-v-1",
+              "sentence": "Please ___ me to call the dentist tomorrow.",
+              "answer": "remind"
+            },
+            {
+              "id": "remind-v-2",
+              "sentence": "This song ___ me of our holidays in the Azores.",
+              "answer": "reminds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:complain:verb",
+      "lemma": "complain",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "complains",
+        "past": "complained",
+        "-ing": "complaining"
+      },
+      "topics": [
+        "everyday",
+        "home"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "queixar-se",
+              "reclamar"
+            ]
+          },
+          "definition": "to say that you are not satisfied with something",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "complain-v-1",
+              "sentence": "The neighbours ___ about the noise from our party.",
+              "answer": "complained"
+            },
+            {
+              "id": "complain-v-2",
+              "sentence": "Stop ___ and help me carry these bags!",
+              "answer": "complaining"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:argue:verb",
+      "lemma": "argue",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "argues",
+        "past": "argued",
+        "-ing": "arguing"
+      },
+      "topics": [
+        "everyday",
+        "emotions"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "discutir"
+            ]
+          },
+          "definition": "to speak angrily to someone because you disagree",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "argue-v-1",
+              "sentence": "My parents never ___ in front of us.",
+              "answer": "argue"
+            },
+            {
+              "id": "argue-v-2",
+              "sentence": "They were ___ about money again.",
+              "answer": "arguing"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "translations": {
+            "pt-PT": [
+              "defender",
+              "argumentar",
+              "sustentar"
+            ]
+          },
+          "definition": "to give reasons to support an opinion",
+          "register": "formal",
+          "contexts": [
+            {
+              "id": "argue-v-3",
+              "sentence": "Some experts ___ that the new bridge is too expensive.",
+              "answer": "argue",
+              "accepted": [
+                "claim"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:raise:verb",
+      "lemma": "raise",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "raises",
+        "past": "raised",
+        "-ing": "raising"
+      },
+      "topics": [
+        "money",
+        "home"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "aumentar",
+              "subir"
+            ]
+          },
+          "definition": "to increase an amount or level (it needs an object; compare \"rise\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "raise-v-1",
+              "sentence": "The company ___ its prices twice last year.",
+              "answer": "raised",
+              "accepted": [
+                "increased"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "translations": {
+            "pt-PT": [
+              "criar",
+              "educar"
+            ]
+          },
+          "definition": "to look after children until they are adults",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "raise-v-2",
+              "sentence": "She ___ three children on her own.",
+              "answer": "raised",
+              "accepted": [
+                "brought up"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:struggle:verb",
+      "lemma": "struggle",
+      "partOfSpeech": "verb",
+      "kind": "word",
+      "forms": {
+        "third person": "struggles",
+        "past": "struggled",
+        "-ing": "struggling"
+      },
+      "topics": [
+        "education",
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "ter dificuldade",
+              "debater-se",
+              "esforçar-se"
+            ]
+          },
+          "definition": "to find something very difficult and try hard to do it",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "struggle-v-1",
+              "sentence": "Many learners ___ with phrasal verbs.",
+              "answer": "struggle"
+            },
+            {
+              "id": "struggle-v-2",
+              "sentence": "I ___ to understand his accent at first.",
+              "answer": "struggled"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:look-forward-to:verb",
+      "lemma": "look forward to",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "looks forward to",
+        "past": "looked forward to",
+        "-ing": "looking forward to"
+      },
+      "topics": [
+        "everyday",
+        "work"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "estar ansioso por",
+              "aguardar com expectativa"
+            ]
+          },
+          "definition": "to feel happy about something that is going to happen (followed by a noun or -ing)",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "look-forward-to-v-1",
+              "sentence": "I'm really ___ seeing you next week.",
+              "answer": "looking forward to"
+            },
+            {
+              "id": "look-forward-to-v-2",
+              "sentence": "We ___ hearing from you soon.",
+              "answer": "look forward to"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:get-used-to:verb",
+      "lemma": "get used to",
+      "partOfSpeech": "verb",
+      "kind": "expression",
+      "forms": {
+        "third person": "gets used to",
+        "past": "got used to",
+        "-ing": "getting used to"
+      },
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "habituar-se a",
+              "acostumar-se a"
+            ]
+          },
+          "definition": "to become familiar with something so that it no longer seems strange or difficult (followed by a noun or -ing)",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "get-used-to-v-1",
+              "sentence": "It took me months to ___ the cold weather in London.",
+              "answer": "get used to"
+            },
+            {
+              "id": "get-used-to-v-2",
+              "sentence": "I'm slowly ___ working from home.",
+              "answer": "getting used to"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:deal-with:verb",
+      "lemma": "deal with",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "deals with",
+        "past": "dealt with",
+        "-ing": "dealing with"
+      },
+      "topics": [
+        "work"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "lidar com",
+              "tratar de",
+              "resolver"
+            ]
+          },
+          "definition": "to take action to solve a problem or do a task",
+          "accepted": [
+            "handle"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "deal-with-v-1",
+              "sentence": "Who is going to ___ this complaint?",
+              "answer": "deal with",
+              "accepted": [
+                "handle"
+              ]
+            },
+            {
+              "id": "deal-with-v-2",
+              "sentence": "She ___ the problem very calmly.",
+              "answer": "dealt with",
+              "accepted": [
+                "handled"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:figure-out:verb",
+      "lemma": "figure out",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "figures out",
+        "past": "figured out",
+        "-ing": "figuring out"
+      },
+      "topics": [
+        "everyday",
+        "technology"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "perceber",
+              "descobrir",
+              "desvendar"
+            ]
+          },
+          "definition": "to understand something or find the answer by thinking",
+          "accepted": [
+            "work out"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "figure-out-v-1",
+              "sentence": "I can't ___ how this coffee machine works.",
+              "answer": "figure out",
+              "accepted": [
+                "work out"
+              ]
+            },
+            {
+              "id": "figure-out-v-2",
+              "sentence": "We finally ___ what was wrong with the printer.",
+              "answer": "figured out",
+              "accepted": [
+                "worked out"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:turn-down:verb",
+      "lemma": "turn down",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "turns down",
+        "past": "turned down",
+        "-ing": "turning down"
+      },
+      "topics": [
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "recusar",
+              "rejeitar"
+            ]
+          },
+          "definition": "to refuse an offer or a request",
+          "accepted": [
+            "refuse",
+            "reject"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "turn-down-v-1",
+              "sentence": "He ___ the job because the salary was too low.",
+              "answer": "turned down",
+              "accepted": [
+                "refused",
+                "rejected"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:put-off:verb",
+      "lemma": "put off",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "puts off",
+        "past": "put off",
+        "-ing": "putting off"
+      },
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "adiar"
+            ]
+          },
+          "definition": "to decide to do something later than planned",
+          "accepted": [
+            "postpone"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "put-off-v-1",
+              "sentence": "Stop ___ your homework and do it now!",
+              "answer": "putting off",
+              "accepted": [
+                "postponing"
+              ]
+            },
+            {
+              "id": "put-off-v-2",
+              "sentence": "The meeting has been ___ until next week.",
+              "answer": "put off",
+              "accepted": [
+                "postponed"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:come-up-with:verb",
+      "lemma": "come up with",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "comes up with",
+        "past": "came up with",
+        "-ing": "coming up with"
+      },
+      "topics": [
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 5,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "ter (uma ideia)",
+              "arranjar",
+              "propor"
+            ]
+          },
+          "definition": "to think of an idea, a plan or an answer",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "come-up-with-v-1",
+              "sentence": "She ___ a brilliant idea for the campaign.",
+              "answer": "came up with"
+            },
+            {
+              "id": "come-up-with-v-2",
+              "sentence": "We need to ___ a solution before Monday.",
+              "answer": "come up with",
+              "accepted": [
+                "find"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:rely-on:verb",
+      "lemma": "rely on",
+      "partOfSpeech": "verb",
+      "kind": "phrasal_verb",
+      "forms": {
+        "third person": "relies on",
+        "past": "relied on",
+        "-ing": "relying on"
+      },
+      "topics": [
+        "everyday",
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "contar com",
+              "depender de",
+              "confiar em"
+            ]
+          },
+          "definition": "to trust someone or something to help you or to work as expected",
+          "accepted": [
+            "depend on",
+            "count on"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "rely-on-v-1",
+              "sentence": "You can always ___ me if you need help.",
+              "answer": "rely on",
+              "accepted": [
+                "depend on",
+                "count on"
+              ]
+            },
+            {
+              "id": "rely-on-v-2",
+              "sentence": "Many villages ___ tourism in the summer.",
+              "answer": "rely on",
+              "accepted": [
+                "depend on"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:take-into-account:verb",
+      "lemma": "take into account",
+      "partOfSpeech": "verb",
+      "kind": "expression",
+      "forms": {
+        "third person": "takes into account",
+        "past": "took into account",
+        "past participle": "taken into account",
+        "-ing": "taking into account"
+      },
+      "topics": [
+        "work",
+        "money"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 5,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "ter em conta",
+              "levar em consideração"
+            ]
+          },
+          "definition": "to consider something when you make a decision or a judgement",
+          "accepted": [
+            "consider"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "take-into-account-v-1",
+              "sentence": "When you choose a flat, ___ the cost of transport too.",
+              "answer": "take into account",
+              "accepted": [
+                "consider"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:although:conjunction",
+      "lemma": "although",
+      "partOfSpeech": "conjunction",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "embora",
+              "apesar de"
+            ]
+          },
+          "definition": "used to introduce a fact that makes the main statement surprising (followed by a clause)",
+          "accepted": [
+            "though",
+            "even though"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "although-conj-1",
+              "sentence": "___ it was raining, we went for a walk along the river.",
+              "answer": "although",
+              "accepted": [
+                "though",
+                "even though"
+              ]
+            },
+            {
+              "id": "although-conj-2",
+              "sentence": "I enjoyed the course, ___ it was quite hard.",
+              "answer": "although",
+              "accepted": [
+                "though",
+                "even though"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:however:adverb",
+      "lemma": "however",
+      "partOfSpeech": "adverb",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "no entanto",
+              "contudo",
+              "porém"
+            ]
+          },
+          "definition": "used to introduce a statement that contrasts with what was said before",
+          "accepted": [
+            "nevertheless"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "however-adv-1",
+              "sentence": "The flat is small. ___, it's in a great location.",
+              "answer": "however",
+              "accepted": [
+                "nevertheless"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:whereas:conjunction",
+      "lemma": "whereas",
+      "partOfSpeech": "conjunction",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "enquanto",
+              "ao passo que"
+            ]
+          },
+          "definition": "used to compare two facts and show how they are different",
+          "accepted": [
+            "while",
+            "whilst"
+          ],
+          "register": "formal",
+          "contexts": [
+            {
+              "id": "whereas-conj-1",
+              "sentence": "I love the mountains, ___ my sister prefers the beach.",
+              "answer": "whereas",
+              "accepted": [
+                "while",
+                "whilst"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:despite:preposition",
+      "lemma": "despite",
+      "partOfSpeech": "preposition",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "apesar de"
+            ]
+          },
+          "definition": "without being affected by something (followed by a noun or -ing, never by \"of\")",
+          "accepted": [
+            "in spite of"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "despite-prep-1",
+              "sentence": "___ the rain, the concert went ahead.",
+              "answer": "despite",
+              "accepted": [
+                "in spite of"
+              ]
+            },
+            {
+              "id": "despite-prep-2",
+              "sentence": "She went to work ___ feeling ill.",
+              "answer": "despite",
+              "accepted": [
+                "in spite of"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:unless:conjunction",
+      "lemma": "unless",
+      "partOfSpeech": "conjunction",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "a não ser que",
+              "a menos que"
+            ]
+          },
+          "definition": "except if",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "unless-conj-1",
+              "sentence": "You won't pass the exam ___ you study harder.",
+              "answer": "unless"
+            },
+            {
+              "id": "unless-conj-2",
+              "sentence": "We'll have lunch outside ___ it rains.",
+              "answer": "unless"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:issue:noun",
+      "lemma": "issue",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "issues"
+      },
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "questão",
+              "assunto",
+              "problema"
+            ]
+          },
+          "definition": "an important subject that people discuss, or a problem that needs to be dealt with",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "issue-n-1",
+              "sentence": "Housing is an important ___ for young voters.",
+              "answer": "issue"
+            },
+            {
+              "id": "issue-n-2",
+              "sentence": "If you have any ___ with the app, please contact us.",
+              "answer": "issues",
+              "accepted": [
+                "problems"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:approach:noun",
+      "lemma": "approach",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "approaches"
+      },
+      "topics": [
+        "work",
+        "education"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "abordagem",
+              "método"
+            ]
+          },
+          "definition": "a way of dealing with a situation or a problem",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "approach-n-1",
+              "sentence": "We need a completely different ___ to this problem.",
+              "answer": "approach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:challenge:noun",
+      "lemma": "challenge",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "challenges"
+      },
+      "topics": [
+        "work",
+        "education"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "desafio"
+            ]
+          },
+          "definition": "something difficult that tests your ability",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "challenge-n-1",
+              "sentence": "Learning a language as an adult is a real ___.",
+              "answer": "challenge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:opportunity:noun",
+      "lemma": "opportunity",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "opportunities"
+      },
+      "topics": [
+        "work",
+        "travel"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "oportunidade"
+            ]
+          },
+          "definition": "a situation in which it is possible to do something you want to do",
+          "accepted": [
+            "chance"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "opportunity-n-1",
+              "sentence": "This job is a great ___ to travel.",
+              "answer": "opportunity",
+              "accepted": [
+                "chance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:skill:noun",
+      "lemma": "skill",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "skills"
+      },
+      "topics": [
+        "work",
+        "education"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "competência",
+              "capacidade",
+              "aptidão"
+            ]
+          },
+          "definition": "the ability to do something well, usually because you have practised it",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "skill-n-1",
+              "sentence": "Good communication ___ are essential in this job.",
+              "answer": "skills"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:requirement:noun",
+      "lemma": "requirement",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "requirements"
+      },
+      "topics": [
+        "work",
+        "education"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "requisito",
+              "exigência"
+            ]
+          },
+          "definition": "something that is needed or that is demanded by a rule",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "requirement-n-1",
+              "sentence": "A university degree is a ___ for this position.",
+              "answer": "requirement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:outcome:noun",
+      "lemma": "outcome",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "outcomes"
+      },
+      "topics": [
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "resultado",
+              "desfecho"
+            ]
+          },
+          "definition": "the result or effect of an action, situation or event",
+          "accepted": [
+            "result"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "outcome-n-1",
+              "sentence": "Nobody could predict the ___ of the election.",
+              "answer": "outcome",
+              "accepted": [
+                "result"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:commute:noun",
+      "lemma": "commute",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {
+        "plural": "commutes"
+      },
+      "topics": [
+        "travel",
+        "work"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "deslocação diária (casa–trabalho)",
+              "trajeto para o trabalho"
+            ]
+          },
+          "definition": "the journey you make regularly between your home and your place of work",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "commute-n-1",
+              "sentence": "My daily ___ takes about forty minutes by train.",
+              "answer": "commute"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:scenery:noun",
+      "lemma": "scenery",
+      "partOfSpeech": "noun",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "nature",
+        "travel"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "paisagem",
+              "cenário"
+            ]
+          },
+          "definition": "the natural features of an area, such as mountains, rivers and forests (uncountable)",
+          "accepted": [
+            "landscape"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "scenery-n-1",
+              "sentence": "The ___ along the Douro valley is stunning.",
+              "answer": "scenery",
+              "accepted": [
+                "landscape"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:aware:adjective",
+      "lemma": "aware",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "consciente",
+              "a par"
+            ]
+          },
+          "definition": "knowing that something exists or is happening (usually \"aware of\" or \"aware that\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "aware-adj-1",
+              "sentence": "Are you ___ of the risks?",
+              "answer": "aware"
+            },
+            {
+              "id": "aware-adj-2",
+              "sentence": "I wasn't ___ that the shop had closed.",
+              "answer": "aware"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:likely:adjective",
+      "lemma": "likely",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "provável"
+            ]
+          },
+          "definition": "probably going to happen or be true",
+          "accepted": [
+            "probable"
+          ],
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "likely-adj-1",
+              "sentence": "It's ___ to rain later this afternoon.",
+              "answer": "likely"
+            },
+            {
+              "id": "likely-adj-2",
+              "sentence": "The most ___ explanation is that he simply forgot.",
+              "answer": "likely",
+              "accepted": [
+                "probable"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:worth:adjective",
+      "lemma": "worth",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "everyday",
+        "money"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "que vale a pena",
+              "que vale"
+            ]
+          },
+          "definition": "deserving the time, money or effort needed (\"be worth + noun / -ing\")",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "worth-adj-1",
+              "sentence": "The museum is definitely ___ a visit.",
+              "answer": "worth"
+            },
+            {
+              "id": "worth-adj-2",
+              "sentence": "Is it ___ paying extra for a faster connection?",
+              "answer": "worth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:fair:adjective",
+      "lemma": "fair",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "justo"
+            ]
+          },
+          "definition": "treating people equally or in a way that is right and reasonable",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "fair-adj-1",
+              "sentence": "It isn't ___ that he gets paid more for the same job.",
+              "answer": "fair"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:tough:adjective",
+      "lemma": "tough",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {
+        "comparative": "tougher",
+        "superlative": "toughest"
+      },
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "difícil",
+              "duro",
+              "complicado"
+            ]
+          },
+          "definition": "difficult to do or deal with",
+          "accepted": [
+            "hard",
+            "difficult"
+          ],
+          "register": "informal",
+          "contexts": [
+            {
+              "id": "tough-adj-1",
+              "sentence": "It's been a ___ week at work.",
+              "answer": "tough",
+              "accepted": [
+                "hard",
+                "difficult"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:affordable:adjective",
+      "lemma": "affordable",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "money",
+        "home"
+      ],
+      "cefr": {
+        "level": "B2",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 4,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "acessível (de preço)",
+              "a preço comportável"
+            ]
+          },
+          "definition": "cheap enough for most people to be able to pay for",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "affordable-adj-1",
+              "sentence": "It's hard to find ___ housing in Lisbon.",
+              "answer": "affordable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en:available:adjective",
+      "lemma": "available",
+      "partOfSpeech": "adjective",
+      "kind": "word",
+      "forms": {},
+      "topics": [
+        "work",
+        "everyday"
+      ],
+      "cefr": {
+        "level": "B1",
+        "source": "ldg-author",
+        "certainty": "estimated"
+      },
+      "difficulty": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "translations": {
+            "pt-PT": [
+              "disponível"
+            ]
+          },
+          "definition": "able to be used or obtained, or (of a person) free to do something",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "available-adj-1",
+              "sentence": "Are you ___ for a short call this afternoon?",
+              "answer": "available",
+              "accepted": [
+                "free"
+              ]
+            },
+            {
+              "id": "available-adj-2",
+              "sentence": "Tickets are ___ online or at the door.",
+              "answer": "available"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
