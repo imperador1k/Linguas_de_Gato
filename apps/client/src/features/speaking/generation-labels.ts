@@ -17,6 +17,7 @@ export const SKILL_FOCUS_LABELS: Record<SpeakingSkillFocus, string> = {
 };
 
 export const LEVEL_DESCRIPTIONS = {
+  B1: 'Everyday topics: describe experiences and give simple reasons.',
   B2: 'Explain and support a viewpoint with varied vocabulary.',
   C1: 'Nuance, precise expression and complex argument.',
   C2: 'Subtle distinctions, register and idiomatic precision.',

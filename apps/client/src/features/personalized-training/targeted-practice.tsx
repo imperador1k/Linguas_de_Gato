@@ -9,6 +9,7 @@ import {
   type LearningObservation,
   type TargetedPractice,
   type TrainingModule,
+  type TrainingSession,
 } from '@ldg/shared';
 import { Crosshair } from 'lucide-react';
 import { useEffect, useId, useMemo, useState } from 'react';
@@ -64,7 +65,7 @@ export function useTargetedPractice(category: LearningCategory | null, module: T
 }
 
 /** Records a generated targeted exercise in the M6 training log (recommendation damping and history). */
-export async function logTrainingSession(context: TargetedContext, record: { id: string; title: string; level: 'B2' | 'C1' | 'C2' }): Promise<void> {
+export async function logTrainingSession(context: TargetedContext, record: { id: string; title: string; level: TrainingSession['level'] }): Promise<void> {
   try {
     const storage = await learningStorage.get();
     await storage.repository.training.put({

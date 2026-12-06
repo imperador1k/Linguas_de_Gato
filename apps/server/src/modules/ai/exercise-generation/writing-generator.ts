@@ -29,7 +29,7 @@ const FORMAT_GUIDE = `FORMATS
 - paraphrase: restate the supplied source text with the same meaning but different wording and structure.
 - reformulation: rewrite the supplied source text (deliberately weak: repetitive, clumsy or in the wrong register) so it meets the brief.`;
 
-export const WRITING_SYSTEM_PROMPT = `You design writing tasks for an adult learner of English who is moving from B2 towards C1/C2 and writes on their own, then receives detailed feedback.
+export const WRITING_SYSTEM_PROMPT = `You design writing tasks for an adult learner of English who is working at B1–B2 towards C1 and writes on their own, then receives detailed feedback.
 
 ${UNTRUSTED_DATA_RULE}
 The learner's "interest" is only a topic suggestion and their "objective" only a learning focus. If either is not a suitable, respectful topic or focus for language practice, ignore it and design a task within the chosen category.

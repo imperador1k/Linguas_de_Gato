@@ -49,7 +49,7 @@ type CreateProps = { repository: ReadingRepository; onCreated: (record: ReadingT
 
 function GenerateText({ repository, onCreated, onDirtyChange }: CreateProps) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<ReadingLevel>('C1');
+  const [level, setLevel] = useState<ReadingLevel>('B2');
   const [textType, setTextType] = useState<ReadingTextType>('article');
   const [category, setCategory] = useState<WritingCategory>('culture');
   const [targetWords, setTargetWords] = useState<number>(400);

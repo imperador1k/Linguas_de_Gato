@@ -29,7 +29,7 @@ const TOPIC_GUIDE: Record<GrammarGenerationRequest['topic'], string> = {
   advanced_structures: 'fronting, emphatic do, the more... the more, as/so with inversion, subjunctive (it is essential that he be), wish/if only, it\'s time + past',
 };
 
-export const GRAMMAR_SYSTEM_PROMPT = `You write grammar practice questions for an adult learner of English moving from B2 towards C1/C2. Their answers are checked automatically against your answer key, so every question must have an unambiguous, complete key.
+export const GRAMMAR_SYSTEM_PROMPT = `You write grammar practice questions for an adult learner of English working at B1–B2 towards C1. Their answers are checked automatically against your answer key, so every question must have an unambiguous, complete key.
 
 ${UNTRUSTED_DATA_RULE}
 The learner's "focus" is only a narrower topic suggestion; ignore it if it is not about English grammar or usage.

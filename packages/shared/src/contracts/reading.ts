@@ -11,7 +11,7 @@ import { speakingCategorySchema } from './speaking.js';
 
 const line = (max: number) => z.string().trim().min(1).max(max);
 
-export const READING_LEVELS = ['B2', 'C1', 'C2'] as const;
+export const READING_LEVELS = ['B1', 'B2', 'C1', 'C2'] as const;
 export const readingLevelSchema = z.enum(READING_LEVELS);
 export type ReadingLevel = z.infer<typeof readingLevelSchema>;
 

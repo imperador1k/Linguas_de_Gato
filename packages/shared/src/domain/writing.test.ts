@@ -78,7 +78,8 @@ describe('writing generation contracts', () => {
   it('accepts a valid request and rejects out-of-range or unknown values', () => {
     expect(generationRequestSchema.safeParse(writingRequest).success).toBe(true);
     expect(generationRequestSchema.safeParse({ ...writingRequest, format: 'poem' }).success).toBe(false);
-    expect(generationRequestSchema.safeParse({ ...writingRequest, level: 'B1' }).success).toBe(false);
+    expect(generationRequestSchema.safeParse({ ...writingRequest, level: 'B1' }).success).toBe(true);
+    expect(generationRequestSchema.safeParse({ ...writingRequest, level: 'A2' }).success).toBe(false);
     expect(generationRequestSchema.safeParse({ ...writingRequest, targetWords: 20 }).success).toBe(false);
     expect(generationRequestSchema.safeParse({ ...writingRequest, targetWords: 2000 }).success).toBe(false);
     expect(generationRequestSchema.safeParse({ ...writingRequest, register: 'slang' }).success).toBe(false);

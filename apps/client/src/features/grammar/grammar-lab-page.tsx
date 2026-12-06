@@ -103,7 +103,7 @@ export function GrammarLabPage() {
       <PageHeader
         eyebrow="Grammar"
         title="Precise structures, clear rules."
-        description="Focused exercises on the B2–C2 structures that make writing and speech precise, checked against a verified answer key."
+        description="Focused exercises from B1 to C2 on the structures that make writing and speech precise, checked against a verified answer key."
         actions={
           storage ? (
             <Button onClick={openPanel}>

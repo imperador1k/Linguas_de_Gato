@@ -140,7 +140,7 @@ export function WritingLabPage() {
       <PageHeader
         eyebrow="Writing"
         title="Write with purpose, revise with evidence."
-        description="Practise the texts you need at B2–C2. Feedback quotes your own words and keeps real errors apart from stylistic suggestions."
+        description="Practise the texts you need, from B1 to C2. Feedback quotes your own words and keeps real errors apart from stylistic suggestions."
         actions={
           storage ? (
             <Button onClick={openPanel}>

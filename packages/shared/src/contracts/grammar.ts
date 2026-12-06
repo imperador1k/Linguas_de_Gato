@@ -10,7 +10,7 @@ import { targetedPracticeSchema } from './learning.js';
 
 const line = (max: number) => z.string().trim().min(1).max(max);
 
-export const GRAMMAR_LEVELS = ['B2', 'C1', 'C2'] as const;
+export const GRAMMAR_LEVELS = ['B1', 'B2', 'C1', 'C2'] as const;
 export const grammarLevelSchema = z.enum(GRAMMAR_LEVELS);
 export type GrammarLevel = z.infer<typeof grammarLevelSchema>;
 

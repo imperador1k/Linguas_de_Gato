@@ -43,7 +43,7 @@ const OUTCOME = {
 
 function Generator({ text, repository, onCreated, onCancel }: { text: ReadingTextRecord; repository: ReadingRepository; onCreated: (set: ReadingQuestionSet) => void; onCancel?: () => void }) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<ReadingLevel>(text.level ?? 'C1');
+  const [level, setLevel] = useState<ReadingLevel>(text.level ?? 'B2');
   const [types, setTypes] = useState<ReadingQuestionType[]>(['main_idea', 'detail', 'inference', 'author_intention', 'vocabulary_in_context']);
   const [count, setCount] = useState(6);
   const [error, setError] = useState<string | null>(null);

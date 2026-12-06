@@ -42,7 +42,7 @@ export const LOOKUP_JSON_SCHEMA = object({
   portugueseExplanation: nullableString,
 });
 
-export const LOOKUP_PROMPT = `You are a careful lexicographer helping an adult learner of English (B2 towards C1/C2). They selected words in a sentence they are reading. Explain THAT use, in THAT sentence.
+export const LOOKUP_PROMPT = `You are a careful lexicographer helping an adult learner of English (B1–B2, working towards C1). They selected words in a sentence they are reading. Explain THAT use, in THAT sentence.
 
 ${UNTRUSTED}
 
@@ -69,7 +69,7 @@ const LOOKUP_JSON_OBJECT = `\n\nOUTPUT\nReturn only a JSON object with exactly t
 
 export const EVALUATION_JSON_SCHEMA = object({ verdict: enumOf(VOCABULARY_VERDICTS), usesExpressionCorrectly: boolean, feedback: string, improvedAnswer: nullableString });
 
-export const EVALUATION_PROMPT = `You check one answer in a vocabulary exercise for an adult learner of English (B2 towards C1/C2).
+export const EVALUATION_PROMPT = `You check one answer in a vocabulary exercise for an adult learner of English (B1–B2, working towards C1).
 
 ${UNTRUSTED}
 

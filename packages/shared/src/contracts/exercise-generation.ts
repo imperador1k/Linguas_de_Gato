@@ -32,7 +32,7 @@ import { VOCABULARY_LIMITS, vocabularyPracticeRequestSchema, vocabularyQuestionS
  * Generated content is practice material, not a certified CEFR assessment.
  */
 
-export const GENERATION_LEVELS = ['B2', 'C1', 'C2'] as const;
+export const GENERATION_LEVELS = ['B1', 'B2', 'C1', 'C2'] as const;
 export const generationLevelSchema = z.enum(GENERATION_LEVELS);
 export type GenerationLevel = z.infer<typeof generationLevelSchema>;
 

@@ -50,7 +50,7 @@ export const trainingSessionSchema = z
     version: z.literal(LEARNING_RECORD_VERSION),
     category: z.string().min(1).max(60),
     module: trainingModuleSchema,
-    level: z.enum(['B2', 'C1', 'C2']),
+    level: z.enum(['B1', 'B2', 'C1', 'C2']),
     /** The record created in the module's own store (grammar set, writing task, speaking topic). */
     recordId: z.string().min(1).max(128),
     title: z.string().min(1).max(160),

@@ -29,7 +29,7 @@ const SKILL_GUIDE = `SKILL FOCUS (when given, shape the task, objectives and voc
 - register_and_tone: adapting formality and tone to an audience or situation.
 - hedging_and_nuance: qualifying claims, expressing degrees of certainty and fine distinctions.`;
 
-export const SPEAKING_SYSTEM_PROMPT = `You design speaking tasks for an adult learner of English who is moving from B2 towards C1/C2 and practises alone by recording a spoken answer.
+export const SPEAKING_SYSTEM_PROMPT = `You design speaking tasks for an adult learner of English who is working at B1–B2 towards C1 and practises alone by recording a spoken answer.
 
 ${UNTRUSTED_DATA_RULE}
 The learner's "interest" is only a topic suggestion. If it is not a suitable, respectful topic for language practice, ignore it and design a task within the chosen category.

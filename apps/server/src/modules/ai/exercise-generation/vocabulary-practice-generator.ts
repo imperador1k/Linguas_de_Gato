@@ -6,7 +6,7 @@ import { UNTRUSTED_DATA_RULE, type ExerciseGenerator } from './generator.js';
 
 /** Practice built only from the learner's saved expressions, in the senses they saved. */
 
-export const VOCABULARY_PRACTICE_PROMPT = `You write vocabulary practice for an adult learner of English (B2 towards C1/C2) using ONLY the expressions they have saved, each with the meaning they met it in.
+export const VOCABULARY_PRACTICE_PROMPT = `You write vocabulary practice for an adult learner of English (B1–B2, working towards C1) using ONLY the expressions they have saved, each with the meaning they met it in.
 
 ${UNTRUSTED_DATA_RULE}
 

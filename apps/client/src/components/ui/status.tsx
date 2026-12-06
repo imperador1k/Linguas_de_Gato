@@ -8,7 +8,7 @@ import { Badge } from './badge';
  * deliberate (see docs/DESIGN_SYSTEM.md):
  * - success (green): strong performance, correct answers;
  * - caution (ochre): levels that describe work in progress — "Developing" is
- *   the normal state of a B2 → C1 learner, so it must never look like an error;
+ *   the normal state of a B1–B2 learner, so it must never look like an error;
  * - destructive (red): actual errors and destructive actions only;
  * - neutral: stylistic suggestions, which are optional improvements.
  * Every indicator pairs colour with an icon and a word.

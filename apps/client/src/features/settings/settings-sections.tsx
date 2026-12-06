@@ -211,7 +211,7 @@ export function AboutSettings() {
           <dt className="text-muted-foreground">Database version</dt>
           <dd className="tabular-nums">{APP_DB_VERSION}</dd>
           <dt className="text-muted-foreground">Target language</dt>
-          <dd>English (B2 → C1)</dd>
+          <dd>English (B1 → B2)</dd>
           <dt className="text-muted-foreground">Browser storage used</dt>
           <dd className="tabular-nums">{storage.usage === null ? 'Not reported by this browser' : `${(storage.usage / 1024 / 1024).toFixed(1)} MB`}</dd>
           <dt className="text-muted-foreground">Protected from automatic clearing</dt>

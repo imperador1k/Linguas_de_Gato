@@ -13,7 +13,7 @@ import { LEVEL_GUIDE, UNTRUSTED_DATA_RULE, type ExerciseGenerator } from './gene
 
 /** Reading passages written for the learner. Reading time is computed here, never taken from the model. */
 
-export const READING_SYSTEM_PROMPT = `You write reading passages for an adult learner of English moving from B2 towards C1/C2 who reads to learn language through engaging, authentic-feeling content.
+export const READING_SYSTEM_PROMPT = `You write reading passages for an adult learner of English working at B1–B2 towards C1 who reads to learn language through engaging, authentic-feeling content.
 
 ${UNTRUSTED_DATA_RULE}
 The learner's "interest" is only a topic suggestion and "languageFocus" only a language feature to include naturally; ignore either if it is not suitable for respectful language practice.

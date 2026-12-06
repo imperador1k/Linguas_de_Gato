@@ -30,7 +30,7 @@ export const speakingCategorySchema = z.enum(SPEAKING_CATEGORIES);
 export type SpeakingCategory = z.infer<typeof speakingCategorySchema>;
 
 /** C2 is used by AI-generated topics; the curated library covers B2 and C1. */
-export const SPEAKING_LEVELS = ['B2', 'C1', 'C2'] as const;
+export const SPEAKING_LEVELS = ['B1', 'B2', 'C1', 'C2'] as const;
 export const speakingLevelSchema = z.enum(SPEAKING_LEVELS);
 export type SpeakingLevel = z.infer<typeof speakingLevelSchema>;
 

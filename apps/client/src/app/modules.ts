@@ -91,7 +91,7 @@ export const MODULES: readonly LearningModule[] = [
     group: 'language',
     status: 'available',
     milestone: 'M4',
-    summary: 'Targeted exercises on B2–C2 structures, checked against a verified key.',
+    summary: 'Targeted exercises on B1–C2 structures, checked against a verified key.',
   },
   {
     id: 'vocabulary',
