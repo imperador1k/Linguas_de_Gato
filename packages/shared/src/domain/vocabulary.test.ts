@@ -21,6 +21,7 @@ import {
   saveLookup,
   scheduleReview,
   scoreVocabularySet,
+  seededPick,
   seededShuffle,
   verifyVocabularyQuestions,
   vocabularyKey,
@@ -212,6 +213,18 @@ describe('practice contracts and verification', () => {
   it('shuffles matching deterministically and never pre-solved', () => {
     expect(seededShuffle(4, 'abc')).toEqual(seededShuffle(4, 'abc'));
     for (const seed of ['a', 'b', 'c', 'd', 'e']) expect(seededShuffle(3, seed)).not.toEqual([0, 1, 2]);
+  });
+
+  it('picks one of several items deterministically, reaching every one of them', () => {
+    expect(seededPick(2, 'abc')).toBe(seededPick(2, 'abc'));
+    expect(seededPick(1, 'abc')).toBe(0);
+    expect(seededPick(0, 'abc')).toBe(0);
+    for (const length of [2, 3, 4]) {
+      const counts = Array.from({ length }, () => 0);
+      for (let index = 0; index < 400; index += 1) counts[seededPick(length, `round-${index}:en:college:noun`)]! += 1;
+      // Roughly even: every item gets at least half its fair share.
+      for (const count of counts) expect(count).toBeGreaterThan(400 / length / 2);
+    }
   });
 });
 

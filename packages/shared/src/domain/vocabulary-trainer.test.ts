@@ -254,6 +254,30 @@ describe('adoptPackSense', () => {
   });
 });
 
+describe('choosing a sense and an example', () => {
+  it('asks every sense of an entry and every example of a sense across rounds', () => {
+    const twoSenses = vocabularyPackSchema.parse({
+      ...pack,
+      entries: [entry('en:miss:verb', 'miss', {
+        partOfSpeech: 'verb',
+        senses: [
+          { id: 's1', translations: { 'pt-PT': ['perder'] }, definition: 'to arrive too late for something', register: 'neutral', contexts: [{ id: 'miss-1', sentence: 'We will ___ the train.', answer: 'miss' }, { id: 'miss-2', sentence: 'Do not ___ the bus.', answer: 'miss' }] },
+          { id: 's2', translations: { 'pt-PT': ['ter saudades de'] }, definition: 'to feel sad that someone is away', register: 'neutral', contexts: [{ id: 'miss-3', sentence: 'I ___ you.', answer: 'miss' }] },
+        ],
+      })],
+    });
+    const senses = new Set<string>();
+    const contexts = new Set<string>();
+    for (let round = 0; round < 40; round += 1) {
+      const [question] = buildLocalRound({ pack: twoSenses, filters: NO_PACK_FILTERS, mode: 'context', count: 1, seed: `round-${round}`, now: NOW });
+      senses.add(question!.ref.senseId);
+      contexts.add(question!.ref.contextId!);
+    }
+    expect([...senses].sort()).toEqual(['s1', 's2']);
+    expect([...contexts].sort()).toEqual(['miss-1', 'miss-2', 'miss-3']);
+  });
+});
+
 describe('refreshing library senses from a newer pack', () => {
   const apple = pack.entries[0]!;
   const saved = adoptPackSense(null, { ...pack, version: '1.0.0' }, apple, apple.senses[0]!, NOW, { entryId: 'e1', senseId: 'x1' }).entry;

@@ -248,10 +248,27 @@ function toVerified(question: ReturnType<typeof modelVocabularyQuestionSchema.pa
 
 // --- Scoring and lifecycle ------------------------------------------------------------------------
 
-/** A deterministic, seeded shuffle (so the display order of matching meanings is stable across reloads). */
-export function seededShuffle(length: number, seed: string): number[] {
+function seedState(seed: string): number {
   let state = 0;
   for (const char of seed) state = (Math.imul(state, 31) + char.charCodeAt(0)) >>> 0;
+  return state;
+}
+
+/**
+ * A deterministic, seeded choice of one index in [0, length). Use it to pick
+ * one sense or one example: the first index of `seededShuffle` is biased,
+ * because that shuffle never returns the unshuffled order (with two items it
+ * would always pick the second).
+ */
+export function seededPick(length: number, seed: string): number {
+  if (length <= 1) return 0;
+  const state = (Math.imul(seedState(seed), 1103515245) + 12345) >>> 0;
+  return (state >>> 16) % length;
+}
+
+/** A deterministic, seeded shuffle (so the display order of matching meanings is stable across reloads). */
+export function seededShuffle(length: number, seed: string): number[] {
+  let state = seedState(seed);
   const order = Array.from({ length }, (_, index) => index);
   for (let index = length - 1; index > 0; index -= 1) {
     state = (Math.imul(state, 1103515245) + 12345) >>> 0;

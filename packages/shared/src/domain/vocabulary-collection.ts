@@ -3,7 +3,7 @@ import type { LocalVocabularyQuestion, VocabularyEntry, VocabularyFacet, Vocabul
 import { facetStatus,hasUsedInContext, isFacetDue, recognisesButCannotRecall, type FacetStatus } from './vocabulary-knowledge.js';
 import { translationsOf } from './vocabulary-personal.js';
 import type { TrainingPriority } from './vocabulary-trainer.js';
-import { seededShuffle } from './vocabulary.js';
+import { seededPick, seededShuffle } from './vocabulary.js';
 
 /*
  * Training the learner's own collection (V1). Every question is built from
@@ -114,7 +114,7 @@ export function collectionQuestion(entry: VocabularyEntry, sense: VocabularySens
   const forms = formsOf(entry, sense);
   if (facet === 'context') {
     const contexts = contextsOf(entry, sense);
-    const chosen = contexts[seededShuffle(contexts.length, `${seed}:${sense.id}`)[0] ?? 0] ?? contexts[0];
+    const chosen = contexts[seededPick(contexts.length, `${seed}:${sense.id}`)] ?? contexts[0];
     if (!chosen) throw new Error(`Sense ${sense.id} has no sentence containing the word.`);
     const lower = chosen.answer.toLowerCase();
     return {

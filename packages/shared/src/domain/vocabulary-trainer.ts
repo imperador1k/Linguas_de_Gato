@@ -12,7 +12,7 @@ import {
 } from '../contracts/vocabulary.js';
 import type { CefrLevel } from './languages.js';
 import { matchVocabularyAnswer, type AnswerLanguage, type MatchResult, type MatchSituation } from './vocabulary-answers.js';
-import { initialReviewState, isDue, seededShuffle, vocabularyKey } from './vocabulary.js';
+import { initialReviewState, isDue, seededPick, seededShuffle, vocabularyKey } from './vocabulary.js';
 
 /*
  * Vocabulary Trainer logic for packs: which pack entries suit which mode,
@@ -145,8 +145,7 @@ function questionFor(pack: VocabularyPack, entry: PackEntry, sense: PackSense, m
     };
   }
   if (mode === 'context') {
-    const order = seededShuffle(sense.contexts.length, `${seed}:${entry.id}:${sense.id}`);
-    const example = sense.contexts[order[0] ?? 0] ?? sense.contexts[0];
+    const example = sense.contexts[seededPick(sense.contexts.length, `${seed}:${entry.id}:${sense.id}`)] ?? sense.contexts[0];
     if (!example) throw new Error(`Sense ${entry.id}/${sense.id} has no context examples.`);
     return {
       ...base,
@@ -173,7 +172,7 @@ export function buildLocalRound({ pack, filters, mode, count, seed, now, progres
   const candidates = filterPackEntries(pack, filters).flatMap((entry) => {
     const senses = entry.senses.filter((sense) => senseSupports(sense, mode));
     if (senses.length === 0) return [];
-    const sense = senses[seededShuffle(senses.length, `${seed}:${entry.id}`)[0] ?? 0] ?? senses[0];
+    const sense = senses[seededPick(senses.length, `${seed}:${entry.id}`)] ?? senses[0];
     return sense ? [{ entry, sense }] : [];
   });
   const order = seededShuffle(candidates.length, seed);
