@@ -2,7 +2,7 @@
   "format": "linguas-de-gato-vocabulary-pack",
   "schemaVersion": 1,
   "id": "en-core-b1-b2",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "language": "en",
   "title": "Core English B1–B2",
   "description": "Original B1–B2 vocabulary for daily study: false friends for Portuguese speakers, commonly confused words, phrasal verbs, collocations, linking words, and frequent verbs, nouns, adjectives and adverbs. Every entry has pt-PT translations, an English definition and original example sentences.",
@@ -625,7 +625,7 @@
             "pt-PT": [
               "provas",
               "indícios",
-              "dados"
+              "evidências"
             ]
           },
           "definition": "facts, objects or signs that show that something is true; it is uncountable (not 'obviousness')",
@@ -721,8 +721,9 @@
           "translations": {
             "pt-PT": [
               "infeliz",
-              "deprimido",
-              "muito triste"
+              "muito triste",
+              "péssimo",
+              "desagradável"
             ]
           },
           "definition": "very unhappy, or making you feel very unhappy (not 'very poor')",
@@ -821,21 +822,40 @@
           "id": "s1",
           "translations": {
             "pt-PT": [
-              "faculdade",
-              "ensino superior",
-              "instituto"
+              "faculdade"
             ]
           },
-          "definition": "a place where people study after secondary school, for a degree or for professional training (not a primary or secondary school)",
+          "definition": "an institution of higher education in the US where students study after secondary school, often for a degree",
+          "accepted": [
+            "university"
+          ],
           "register": "neutral",
           "contexts": [
             {
               "id": "college-n-1",
-              "sentence": "She went to ___ in Lisbon to study graphic design.",
+              "sentence": "She plans to go to ___ in the US to study graphic design.",
               "answer": "college",
               "accepted": [
                 "university"
               ]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "translations": {
+            "pt-PT": [
+              "estabelecimento de ensino pós-secundário",
+              "instituição de formação"
+            ]
+          },
+          "definition": "in the UK, an institution that provides further education, often academic or vocational courses for people over 16",
+          "register": "neutral",
+          "contexts": [
+            {
+              "id": "college-n-2",
+              "sentence": "He is taking a vocational course at a ___ in the UK.",
+              "answer": "college"
             }
           ]
         }
@@ -1062,7 +1082,7 @@
               "preconceito"
             ]
           },
-          "definition": "an unfair opinion about a person or a group, formed without knowing them (not 'financial loss' or 'harm')",
+          "definition": "an unfair opinion or feeling about a person or group, especially one formed without enough knowledge or experience",
           "register": "neutral",
           "contexts": [
             {
@@ -1233,9 +1253,9 @@
           "id": "s1",
           "translations": {
             "pt-PT": [
-              "reparar",
               "notar",
-              "dar conta"
+              "reparar em",
+              "dar-se conta de"
             ]
           },
           "definition": "to see, hear or become aware of something (not 'news')",
@@ -1354,7 +1374,7 @@
             },
             {
               "id": "resume-v-2",
-              "sentence": "Trains ___ their normal timetable after the strike.",
+              "sentence": "Normal train services ___ after the strike.",
               "answer": "resumed"
             }
           ]
@@ -1394,7 +1414,7 @@
               "partir do princípio"
             ]
           },
-          "definition": "to believe that something is true without having proof (it does not usually mean 'admit' or 'take on')",
+          "definition": "to believe that something is true without having proof",
           "register": "neutral",
           "contexts": [
             {
@@ -1441,8 +1461,9 @@
           "id": "s1",
           "translations": {
             "pt-PT": [
-              "fantasia",
-              "traje"
+              "disfarce",
+              "traje",
+              "fantasia"
             ]
           },
           "definition": "special clothes worn to look like someone or something else, for example in a play or at a party (not 'habit')",
@@ -1815,7 +1836,7 @@
               "roubar"
             ]
           },
-          "definition": "to take money or property from a person or a place, often with violence; the object is the person, bank or shop (compare 'steal')",
+          "definition": "to take money or property illegally from a person or place, often by using force or threatening to do so; the object is the person or the place (compare 'steal')",
           "register": "neutral",
           "contexts": [
             {
@@ -1864,8 +1885,9 @@
           "id": "s1",
           "translations": {
             "pt-PT": [
-              "ganhar",
-              "receber"
+              "ganhar dinheiro",
+              "receber como pagamento",
+              "auferir"
             ]
           },
           "definition": "to get money for the work you do (compare 'win', for prizes and competitions)",
@@ -2439,8 +2461,9 @@
           "translations": {
             "pt-PT": [
               "política",
-              "medidas",
-              "regras"
+              "regras",
+              "normas",
+              "orientações"
             ]
           },
           "definition": "a set of plans or rules agreed by a government, a company or an organisation (compare 'politics')",
@@ -2908,8 +2931,8 @@
           "translations": {
             "pt-PT": [
               "descobrir",
-              "saber",
-              "informar-se"
+              "ficar a saber",
+              "informar-se sobre"
             ]
           },
           "definition": "to get information about something, or to learn a fact for the first time",
@@ -3703,7 +3726,7 @@
               "ir parar"
             ]
           },
-          "definition": "to finally be in a place or a situation that you did not plan",
+          "definition": "to finally reach or be in a particular place or situation, often unexpectedly or without planning to",
           "register": "neutral",
           "contexts": [
             {
@@ -3747,7 +3770,9 @@
             "pt-PT": [
               "tratar de",
               "arrumar",
-              "pôr em ordem"
+              "pôr em ordem",
+              "resolver",
+              "organizar"
             ]
           },
           "definition": "to deal successfully with a problem, or to put things in order",
@@ -3761,6 +3786,15 @@
                 "solve",
                 "fix",
                 "deal with"
+              ]
+            },
+            {
+              "id": "sort-out-v-2",
+              "sentence": "I spent an hour ___ the files on my desk.",
+              "answer": "sorting out",
+              "accepted": [
+                "organising",
+                "organizing"
               ]
             }
           ]
@@ -3939,7 +3973,8 @@
           },
           "definition": "to choose what to do after thinking about the possibilities",
           "accepted": [
-            "decide"
+            "decide",
+            "take a decision"
           ],
           "register": "neutral",
           "contexts": [
@@ -3948,7 +3983,8 @@
               "sentence": "We need to ___ before the end of the week.",
               "answer": "make a decision",
               "accepted": [
-                "decide"
+                "decide",
+                "take a decision"
               ]
             }
           ]
@@ -4259,9 +4295,10 @@
           "id": "s1",
           "translations": {
             "pt-PT": [
-              "certificar-se",
-              "ter a certeza",
-              "garantir"
+              "certificar-se de que",
+              "assegurar-se de que",
+              "garantir que",
+              "ter a certeza de que"
             ]
           },
           "definition": "to check, or to take action, so that something is certain to happen or to be true",
@@ -5244,7 +5281,7 @@
           "translations": {
             "pt-PT": [
               "em vez disso",
-              "antes"
+              "em alternativa"
             ]
           },
           "definition": "in place of someone or something else",
@@ -5257,7 +5294,7 @@
             },
             {
               "id": "instead-adv-2",
-              "sentence": "Let's walk ___ of taking the bus.",
+              "sentence": "I didn't take a taxi; I walked ___.",
               "answer": "instead"
             }
           ]

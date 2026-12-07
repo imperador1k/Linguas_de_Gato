@@ -7,10 +7,10 @@ import { editPersonalWord, indexedDbVocabularyRepository, type VocabularyReposit
 import { finishRound, localQuestions, refreshLibraryWords, saveAnswer, startRound, type PackSource } from './trainer-service';
 
 /*
- * A learner trained words from Core English B1–B2 0.1.0; the app now ships
- * 1.0.0. Their saved words must take the new text and keep every bit of
- * progress. The "old" pack is the shipped one with the 0.1.0 text of
- * "remind" put back, plus an entry that 1.0.0 no longer has.
+ * A learner trained words from Core English B1–B2 0.1.0; the app now ships a
+ * later version. Their saved words must take the new text and keep every bit
+ * of progress. The "old" pack is the shipped one with the 0.1.0 text of
+ * "remind" put back, plus an entry that later versions no longer have.
  */
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 11, 1, 12);
@@ -81,14 +81,14 @@ describe('library words follow the current pack', () => {
     expect(remind.knowledge?.recall?.attempts).toHaveLength(1);
   });
 
-  it('updates the text to 1.0.0 and keeps all learning progress', async () => {
+  it('updates the text to the current version and keeps all learning progress', async () => {
     const { repository } = await learnerWithOldWords();
     const before = await repository.entries.list();
     expect(await refreshLibraryWords(repository, source(current), NOW + DAY)).toBe(2);
     const after = await repository.entries.list();
 
     const remind = byLemma(after, 'remind').senses[0]!;
-    expect(remind.source).toMatchObject({ packVersion: '1.0.0', entryId: 'en:remind:verb', senseId: 's1' });
+    expect(remind.source).toMatchObject({ packVersion: current.version, entryId: 'en:remind:verb', senseId: 's1' });
     expect(remind.translations).toEqual(['lembrar', 'fazer lembrar', 'recordar']);
     expect(remind.portugueseExplanation).toBe('lembrar, fazer lembrar, recordar');
     expect(remind.dictionaryMeaning).toBe(current.entries.find((entry) => entry.id === 'en:remind:verb')!.senses[0]!.definition);
@@ -153,7 +153,7 @@ describe('library words follow the current pack', () => {
     await refreshLibraryWords(repository, source(current), NOW + DAY);
     const refreshed = byLemma(await repository.entries.list(), 'remind').senses[0]!;
     expect(refreshed).toMatchObject({ translations: ['relembrar'], forms: ['reminds', 'reminded'], notes: 'remind someone OF / TO', personalised: true });
-    expect(refreshed.source).toMatchObject({ packVersion: '1.0.0' });
+    expect(refreshed.source).toMatchObject({ packVersion: current.version });
     expect(refreshed.examples[0]).toBe('Please remind me to call the dentist tomorrow.');
   });
 
@@ -192,5 +192,47 @@ describe('library words follow the current pack', () => {
     await expect(refreshLibraryWords(repository, failing, NOW + DAY)).rejects.toThrow('offline');
     expect(await repository.entries.list()).toEqual(before);
     expect(await refreshLibraryWords(repository, source(current), NOW + DAY)).toBe(2);
+  });
+});
+
+describe('Core English B1–B2 1.0.0 → 1.0.1 (linguistic review, batch 1)', () => {
+  /** The shipped pack with the 1.0.0 text of "earn" and "college" put back. */
+  function release100(): VocabularyPack {
+    const pack = structuredClone(current);
+    pack.version = '1.0.0';
+    const earn = pack.entries.find((entry) => entry.id === 'en:earn:verb')!;
+    earn.senses[0]!.translations['pt-PT'] = ['ganhar', 'receber'];
+    const college = pack.entries.find((entry) => entry.id === 'en:college:noun')!;
+    const general = college.senses[0]!;
+    college.senses = [{
+      ...general,
+      translations: { 'pt-PT': ['faculdade', 'ensino superior', 'instituto'] },
+      definition: 'a place where people study after secondary school, for a degree or for professional training (not a primary or secondary school)',
+      accepted: [],
+      contexts: [{ ...general.contexts[0]!, sentence: 'She went to ___ in Lisbon to study graphic design.' }],
+    }];
+    return vocabularyPackSchema.parse(pack);
+  }
+
+  it('gives saved words the reviewed text, keeps their progress and adds no sense the learner never met', async () => {
+    const repository = indexedDbVocabularyRepository(await openAppDatabase(new IDBFactory()));
+    const previous = release100();
+    await train(repository, previous, 'earn', true, NOW);
+    await train(repository, previous, 'college', false, NOW);
+    const before = await repository.entries.list();
+    expect(byLemma(before, 'earn').senses[0]!.translations).toEqual(['ganhar', 'receber']);
+
+    expect(await refreshLibraryWords(repository, source(current), NOW + DAY)).toBe(2);
+    const after = await repository.entries.list();
+    expect(after).toHaveLength(before.length);
+    for (const lemma of ['earn', 'college']) expect(progressOf(byLemma(after, lemma))).toEqual(progressOf(byLemma(before, lemma)));
+    expect(byLemma(after, 'earn').senses[0]!.translations).toEqual(['ganhar dinheiro', 'receber como pagamento', 'auferir']);
+
+    // The learner met the general sense, now the US one (s1); the new UK sense (s2) is in the library, not forced into the collection.
+    const college = byLemma(after, 'college');
+    expect(college.senses).toHaveLength(1);
+    expect(college.senses[0]).toMatchObject({ translations: ['faculdade'], alternatives: ['university'], source: { senseId: 's1', packVersion: current.version } });
+    expect(college.senses[0]!.examples).toEqual(['She plans to go to college in the US to study graphic design.']);
+    expect(await refreshLibraryWords(repository, source(current), NOW + 2 * DAY)).toBe(0);
   });
 });

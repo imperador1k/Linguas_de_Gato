@@ -7,7 +7,7 @@ Static, versioned vocabulary content for the Vocabulary Trainer. The contract is
 ```
 apps/client/public/content/vocabulary/
   index.json                 catalogue: id, version, language, title, entryCount, path
-  en/core-b1-b2.json         Core English B1–B2 1.0.0: 195 reviewed, original entries
+  en/core-b1-b2.json         Core English B1–B2 1.0.1: 195 reviewed, original entries
   en/demo-everyday.json      the demonstration pack (47 entries, mostly A1–B1)
 ```
 
@@ -65,7 +65,7 @@ Entries without the data for a mode are simply not used for it.
 
 ## Core English B1–B2
 
-The main pack: 195 entries, 201 senses and 308 context sentences for a Portuguese speaker working from B1–B2 towards C1.
+The main pack: 195 entries, 202 senses and 310 context sentences for a Portuguese speaker working from B1–B2 towards C1.
 
 | Group | Entries | Examples |
 | --- | ---: | --- |
@@ -88,7 +88,8 @@ The main pack: 195 entries, 201 senses and 308 context sentences for a Portugues
   - **Never touched:** learning evidence and review schedules, notes, the date added, and the entry itself (no merges, no deletions). A sense whose entry left the pack keeps its old text.
   - **Rounds in progress** keep their questions: a round copies them when it starts.
   - **Safe to repeat:** each entry is rewritten in its own transaction, and a second run changes nothing.
-- **Linguistic review** of the 1.0.0 entries happens in batches in `docs/vocabulary-review/` (batch 1: 25 of the 146 new entries). Approved changes go into the pack source, with a version bump and `build-pack`.
+- **Linguistic review** of the entries new in 1.0.0 happens in batches in `docs/vocabulary-review/`. Approved changes go into the pack source, with a version bump and `build-pack`. Batch 1 (25 of the 146 new entries) is applied in **1.0.1**; 121 remain.
+- **No labels on accepted answers:** an accepted answer cannot be marked as a regional variant (for example *take a decision*, more common in British English), and a definition must not name it, because Definition mode shows the definition as the prompt.
 
 ## Licensing
 
