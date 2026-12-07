@@ -266,35 +266,138 @@ export function trainerRating(result: MatchResult | null, hints: number, due: bo
 
 // --- Adding a pack sense to the collection --------------------------------------------------
 
-function senseFromPack(pack: VocabularyPack, entry: PackEntry, sense: PackSense, now: number, id: string): VocabularySense {
+/**
+ * The text a pack sense brings to the collection: meanings, examples,
+ * register, CEFR and Portuguese explanation. The learner cannot edit these
+ * on a library sense (`editPersonalSense` keeps them), so the current pack is
+ * always their source of truth.
+ */
+function packOwnedFields(pack: VocabularyPack, entry: PackEntry, sense: PackSense) {
   const translations = sense.translations['pt-PT'] ?? [];
   const meaning = sense.definition ?? translations.join(', ');
   const examples = sense.contexts.map((example) => example.sentence.replace(GAP_MARKER, example.answer)).slice(0, 4);
   const source = pack.sources.find((candidate) => candidate.id === entry.cefr?.source);
   return {
-    id,
     contextualMeaning: meaning.slice(0, 400),
     dictionaryMeaning: meaning.slice(0, 400),
-    partOfSpeech: entry.partOfSpeech,
     context: examples[0] ?? '',
-    source: { kind: 'library', packId: pack.id, packVersion: pack.version, entryId: entry.id, senseId: sense.id },
     examples,
-    collocations: [],
     synonyms: sense.accepted.slice(0, 8),
-    antonyms: [],
     register: sense.register,
-    patterns: [],
-    cefrEstimate: null,
     cefr: entry.cefr ? { level: entry.cefr.level, source: (source?.name ?? entry.cefr.source).slice(0, 120), certainty: entry.cefr.certainty } : null,
     portugueseExplanation: translations.length ? translations.join(', ').slice(0, 600) : null,
-    addedAt: now,
+  } satisfies Partial<VocabularySense>;
+}
+
+/** The answer data a pack sense brings: what the learner may later change in the edit form. */
+function packAnswerFields(entry: PackEntry, sense: PackSense) {
+  const translations = sense.translations['pt-PT'] ?? [];
+  return {
+    partOfSpeech: entry.partOfSpeech,
     // V1: the pack's answer data travels with the sense, so it can be trained from the collection too.
     ...(translations.length ? { translations: translations.slice(0, 6) } : {}),
     alternatives: [...new Set([...entry.variants, ...sense.accepted])].slice(0, 6),
     forms: [...new Set(Object.values(entry.forms))].filter((form) => form.toLowerCase() !== entry.lemma.toLowerCase()).slice(0, 12),
+  } satisfies Partial<VocabularySense>;
+}
+
+function senseFromPack(pack: VocabularyPack, entry: PackEntry, sense: PackSense, now: number, id: string): VocabularySense {
+  return {
+    id,
+    ...packOwnedFields(pack, entry, sense),
+    ...packAnswerFields(entry, sense),
+    source: { kind: 'library', packId: pack.id, packVersion: pack.version, entryId: entry.id, senseId: sense.id },
+    collocations: [],
+    antonyms: [],
+    patterns: [],
+    cefrEstimate: null,
+    addedAt: now,
     // Evidence starts empty and is filled by the round that adopts it.
     knowledge: {},
   };
+}
+
+// --- Keeping library senses in step with their pack --------------------------------------------
+
+const sameList = (a: readonly string[] | undefined, b: readonly string[] | undefined) => (a ?? []).length === (b ?? []).length && (a ?? []).every((value, index) => value === b?.[index]);
+
+/**
+ * Whether the learner changed this library sense's answer data (translations,
+ * accepted answers, forms, part of speech) in the edit form. Edits made since
+ * the marker exists set `personalised`; older edits are recognised because
+ * they no longer match what the sense was saved with: its translations differ
+ * from its Portuguese explanation, its accepted answers from the pack's
+ * synonyms and variants, or it has notes (only the edit form writes them).
+ * When in doubt the learner's data wins: the cost is a missed update, never
+ * a lost edit.
+ */
+export function isPersonalisedLibrarySense(sense: VocabularySense, packEntry: Pick<PackEntry, 'variants'> | null): boolean {
+  if (sense.personalised) return true;
+  if (sense.notes) return true;
+  if (sense.translations && sense.translations.join(', ').slice(0, 600) !== (sense.portugueseExplanation ?? '')) return true;
+  if (sense.alternatives && packEntry && !sameList(sense.alternatives, [...new Set([...packEntry.variants, ...sense.synonyms])].slice(0, 6))) return true;
+  return false;
+}
+
+/**
+ * A library sense brought up to the current version of its pack, matched by
+ * the stable entry and sense ids. The pack's text (meanings, examples,
+ * register, CEFR, Portuguese explanation, synonyms) is replaced; the answer
+ * data and part of speech are replaced too unless the learner personalised
+ * them. Identity, learning evidence (`knowledge`), notes and the date it was
+ * added never change. Returns the sense unchanged when it is not from this
+ * pack, already at this version, or no longer in the pack.
+ */
+export function refreshLibrarySense(sense: VocabularySense, pack: VocabularyPack): VocabularySense {
+  if (sense.source.kind !== 'library' || sense.source.packId !== pack.id || sense.source.packVersion === pack.version) return sense;
+  const ref = sense.source;
+  const packEntry = pack.entries.find((candidate) => candidate.id === ref.entryId);
+  const packSense = packEntry?.senses.find((candidate) => candidate.id === ref.senseId);
+  if (!packEntry || !packSense) return sense;
+  const personalised = isPersonalisedLibrarySense(sense, packEntry);
+  return {
+    ...sense,
+    ...packOwnedFields(pack, packEntry, packSense),
+    // Recorded once recognised, so the decision no longer depends on the old text it was inferred from.
+    ...(personalised ? { personalised: true as const } : packAnswerFields(packEntry, packSense)),
+    source: { ...ref, packVersion: pack.version },
+  };
+}
+
+/**
+ * The collection entries that change when their library senses are brought
+ * up to the given packs (by id), with only those senses changed. Entries,
+ * senses and review schedules are never added or removed, so running it again
+ * changes nothing.
+ */
+export function refreshFromPacks(entries: readonly VocabularyEntry[], packs: readonly VocabularyPack[], now: number): VocabularyEntry[] {
+  const byId = new Map(packs.map((pack) => [pack.id, pack]));
+  const changed: VocabularyEntry[] = [];
+  for (const entry of entries) {
+    let touched = false;
+    const senses = entry.senses.map((sense) => {
+      const pack = sense.source.kind === 'library' ? byId.get(sense.source.packId) : undefined;
+      const next = pack ? refreshLibrarySense(sense, pack) : sense;
+      if (next !== sense) touched = true;
+      return next;
+    });
+    if (touched) changed.push({ ...entry, senses, updatedAt: now });
+  }
+  return changed;
+}
+
+/** Pack ids whose library senses in the collection were saved from another version than the catalogue's. */
+export function outdatedPackIds(entries: readonly VocabularyEntry[], catalogue: readonly { readonly id: string; readonly version: string }[]): string[] {
+  const current = new Map(catalogue.map((pack) => [pack.id, pack.version]));
+  const ids = new Set<string>();
+  for (const entry of entries) {
+    for (const sense of entry.senses) {
+      if (sense.source.kind !== 'library') continue;
+      const version = current.get(sense.source.packId);
+      if (version !== undefined && version !== sense.source.packVersion) ids.add(sense.source.packId);
+    }
+  }
+  return [...ids];
 }
 
 const isPackSense = (sense: VocabularySense, packId: string, entryId: string, senseId: string) =>

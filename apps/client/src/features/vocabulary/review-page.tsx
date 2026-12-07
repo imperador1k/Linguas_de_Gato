@@ -7,6 +7,7 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Notice } from '@/components/ui/notice';
 import { describeStorageFailure } from '@/lib/storage/feature-storage';
+import { ensureLibraryWordsCurrent } from './library/library-refresh';
 import { vocabularyStorage } from './storage/vocabulary-repository';
 import { HighlightedContext, SenseDetail, SourceLink } from './vocabulary-detail';
 import { KIND_LABELS } from './vocabulary-labels';
@@ -33,13 +34,16 @@ export function VocabularyReviewPage() {
 
   useEffect(() => {
     if (!storage) return;
-    storage.repository.entries.list().then(
-      (entries) => setQueue(dueEntries(entries, Date.now())),
-      (caught: unknown) => {
-        setError(describeStorageFailure(caught));
-        setQueue([]);
-      },
-    );
+    // Library words show the current pack's text (see library-refresh.ts).
+    ensureLibraryWordsCurrent(storage.repository)
+      .then(() => storage.repository.entries.list())
+      .then(
+        (entries) => setQueue(dueEntries(entries, Date.now())),
+        (caught: unknown) => {
+          setError(describeStorageFailure(caught));
+          setQueue([]);
+        },
+      );
   }, [storage]);
 
   useEffect(() => headingRef.current?.focus(), [index]);

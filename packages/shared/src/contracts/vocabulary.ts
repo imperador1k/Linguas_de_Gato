@@ -198,6 +198,12 @@ export const vocabularySenseSchema = z
     /** Other grammatical forms of the word in this sense ("eats", "ate", "eaten"). Never guessed. */
     forms: z.array(term(80)).max(VOCABULARY_LIMITS.maxForms).optional(),
     notes: z.string().trim().max(VOCABULARY_LIMITS.maxNoteChars).optional(),
+    /**
+     * Set when the learner edits the answer data of a sense saved from Reading
+     * or the library: a newer pack version then updates its text but keeps
+     * their translations, accepted answers, forms and part of speech.
+     */
+    personalised: z.literal(true).optional(),
     /** What the learner has demonstrated for this sense, per facet. Absent until first trained. */
     knowledge: senseKnowledgeSchema.optional(),
   })

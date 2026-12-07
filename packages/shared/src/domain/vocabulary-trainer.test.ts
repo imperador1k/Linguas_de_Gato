@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { vocabularyPackSchema, type VocabularyPack } from '../contracts/vocabulary-pack.js';
-import type { LocalVocabularyQuestion, ReviewState, VocabularyAnswer, VocabularyPracticeSet } from '../contracts/vocabulary.js';
+import type { LocalVocabularyQuestion, ReviewState, VocabularyAnswer, VocabularyEntry, VocabularyPracticeSet } from '../contracts/vocabulary.js';
 import { vocabularyEntrySchema, vocabularyPracticeSetSchema } from '../contracts/vocabulary.js';
 import { evaluateVocabularyAnswer, initialReviewState, scheduleReview, scoreVocabularySet } from './vocabulary.js';
 import {
@@ -12,9 +12,13 @@ import {
   hintMask,
   holdsPackEntry,
   isDifficult,
+  isPersonalisedLibrarySense,
   matchLocalAnswer,
+  outdatedPackIds,
   nextHint,
   packItemId,
+  refreshFromPacks,
+  refreshLibrarySense,
   retryQuestions,
   trainerRating,
 } from './vocabulary-trainer.js';
@@ -247,5 +251,47 @@ describe('adoptPackSense', () => {
     const newer = vocabularyPackSchema.parse({ ...pack, version: '2.0.0' });
     expect(adoptPackSense(older, newer, apple, sense, NOW + 1, { entryId: 'x', senseId: 'y' }).outcome).toBe('already_saved');
     expect(holdsPackEntry(older, newer.id, apple.id)).toBe(true);
+  });
+});
+
+describe('refreshing library senses from a newer pack', () => {
+  const apple = pack.entries[0]!;
+  const saved = adoptPackSense(null, { ...pack, version: '1.0.0' }, apple, apple.senses[0]!, NOW, { entryId: 'e1', senseId: 'x1' }).entry;
+  const trained: VocabularyEntry = {
+    ...saved,
+    senses: saved.senses.map((sense) => ({ ...sense, translations: ['maçã velha'], portugueseExplanation: 'maçã velha', dictionaryMeaning: 'old', knowledge: { recall: { step: 2, dueAt: NOW + 3 * DAY, attempts: [{ at: NOW, outcome: 'correct', hints: 0, expected: 'apple', roundId: 'r1' }] } } })),
+  };
+
+  it('takes the current text and keeps identity and evidence', () => {
+    const [next] = refreshFromPacks([trained], [pack], NOW + DAY);
+    const sense = next!.senses[0]!;
+    expect(sense).toMatchObject({ id: 'x1', addedAt: NOW, translations: ['pt-apple'], portugueseExplanation: 'pt-apple', source: { packVersion: '1.2.0' } });
+    expect(sense.knowledge).toEqual(trained.senses[0]!.knowledge);
+    expect(next!.review).toEqual(trained.review);
+    expect(next!.updatedAt).toBe(NOW + DAY);
+  });
+
+  it('changes nothing for the same version, another pack, a manual sense or an entry no longer in the pack', () => {
+    const current = refreshFromPacks([trained], [pack], NOW)[0]!;
+    expect(refreshFromPacks([current], [pack], NOW + DAY)).toEqual([]);
+    expect(refreshFromPacks([trained], [{ ...pack, id: 'other-pack' }], NOW)).toEqual([]);
+    const manual = { ...trained, senses: trained.senses.map((sense) => ({ ...sense, source: { kind: 'manual' as const } })) };
+    expect(refreshFromPacks([manual], [pack], NOW)).toEqual([]);
+    const gone = trained.senses[0]!;
+    expect(refreshLibrarySense(gone, { ...pack, entries: pack.entries.slice(1) })).toBe(gone);
+  });
+
+  it('keeps personalised answer data, recognising legacy edits by their text', () => {
+    const marked = { ...trained.senses[0]!, personalised: true as const, translations: ['maçã'] };
+    expect(refreshLibrarySense(marked, pack)).toMatchObject({ translations: ['maçã'], portugueseExplanation: 'pt-apple', personalised: true });
+    expect(isPersonalisedLibrarySense({ ...trained.senses[0]!, translations: ['maçã'] }, apple)).toBe(true);
+    expect(isPersonalisedLibrarySense({ ...trained.senses[0]!, notes: 'mine' }, apple)).toBe(true);
+    expect(isPersonalisedLibrarySense(saved.senses[0]!, apple)).toBe(false);
+  });
+
+  it('lists only packs whose saved senses come from another version than the catalogue', () => {
+    expect(outdatedPackIds([trained], [{ id: 'test-pack', version: '1.2.0' }])).toEqual(['test-pack']);
+    expect(outdatedPackIds([trained], [{ id: 'test-pack', version: '1.0.0' }])).toEqual([]);
+    expect(outdatedPackIds([trained], [])).toEqual([]);
   });
 });

@@ -177,7 +177,9 @@ export function changesExpression(entry: VocabularyEntry, input: Pick<PersonalSe
  * every field; a sense saved from Reading or the library keeps its original
  * sentence, meanings and provenance, and takes the answer data (translations,
  * accepted alternatives, forms), its part of speech and notes. Learning
- * evidence is kept: it is still the same meaning. A changed English word
+ * evidence is kept: it is still the same meaning. Such a sense is marked
+ * `personalised`, so a newer library pack updates its text but not the
+ * answers the learner chose. A changed English word
  * updates the entry's dictionary form; the caller checks that no other entry
  * already uses it.
  */
@@ -189,7 +191,7 @@ export function editPersonalSense(entry: VocabularyEntry, senseId: string, input
     if (sense.source.kind === 'manual') {
       return { ...rest, contextualMeaning: meaningOf(input), dictionaryMeaning: meaningOf(input), partOfSpeech: input.partOfSpeech, context: input.example, examples: input.example ? [input.example] : [], ...fields };
     }
-    return { ...rest, partOfSpeech: input.partOfSpeech || sense.partOfSpeech, ...fields };
+    return { ...rest, partOfSpeech: input.partOfSpeech || sense.partOfSpeech, ...fields, personalised: true as const };
   });
   const expression = input.expression.trim();
   if (!changesExpression(entry, input)) return { ...entry, senses, updatedAt: now };

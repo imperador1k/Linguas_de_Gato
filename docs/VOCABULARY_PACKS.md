@@ -83,7 +83,12 @@ The main pack: 195 entries, 201 senses and 308 context sentences for a Portugues
 - **Frequency:** 142 single-word entries carry their Google Books rank (printed books, 1950–2008), useful for ordering but not a measure of everyday or spoken use. Multiword entries have none.
 - **Where the words come from:** 49 entries of the 0.1.0 draft, reviewed; 14 chosen from the 400-candidate pipeline pilot; 132 chosen by the author for the groups above. The pilot was screened candidate by candidate (`tools/vocabulary-data`, `screen-pilot`): most of its words are too basic, names, rare or transparent cognates for this level.
 - **How it is built:** the content lives in `tools/vocabulary-data/content/core-b1-b2.json` and is exported with `build-pack`, which checks the rules above and refuses to drop an entry or sense an earlier version shipped. Edit the source and rebuild; don't edit the shipped JSON by hand (a test compares them).
-- **Senses learners already trained** keep the text of the version they were added from (the collection stores its own copy); pack rounds always use the current version.
+- **Words already in the collection follow the pack.** A trained pack sense is stored in the collection with its own copy of the text. When the app ships a newer version of the pack, each such sense is updated from it the next time a vocabulary page opens (`refreshLibraryWords`, matched by the stable entry and sense ids):
+  - **Updated:** meanings, examples, register, CEFR and Portuguese explanation always; translations, accepted answers, forms and part of speech unless the learner changed them in the edit form (`personalised`, or recognised from older edits).
+  - **Never touched:** learning evidence and review schedules, notes, the date added, and the entry itself (no merges, no deletions). A sense whose entry left the pack keeps its old text.
+  - **Rounds in progress** keep their questions: a round copies them when it starts.
+  - **Safe to repeat:** each entry is rewritten in its own transaction, and a second run changes nothing.
+- **Linguistic review** of the 1.0.0 entries happens in batches in `docs/vocabulary-review/` (batch 1: 25 of the 146 new entries). Approved changes go into the pack source, with a version bump and `build-pack`.
 
 ## Licensing
 

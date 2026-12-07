@@ -13,6 +13,8 @@ import {
   isLocalQuestionType,
   matchLocalAnswer,
   migrateLegacyKnowledge,
+  outdatedPackIds,
+  refreshFromPacks,
   trainerRating,
   vocabularyKey,
   withFacetAttempt,
@@ -28,6 +30,8 @@ import {
   type VocabularyAnswer,
   type VocabularyEntry,
   type VocabularyPack,
+  type VocabularyPackIndex,
+  type VocabularyPackSummary,
   type VocabularyPracticeSet,
   type VocabularySense,
 } from '@ldg/shared';
@@ -263,6 +267,40 @@ export async function migrateTrainerEvidence(repository: VocabularyRepository): 
   const pending = migrateLegacyKnowledge(entries, sets);
   for (const entry of pending) await repository.entries.update(entry.id, (current) => migrateLegacyKnowledge([current], sets)[0] ?? current);
   return pending.length;
+}
+
+export interface PackSource {
+  loadIndex(): Promise<VocabularyPackIndex>;
+  loadPack(summary: VocabularyPackSummary): Promise<VocabularyPack>;
+}
+
+/**
+ * Brings the collection's library senses up to the packs the app now ships,
+ * so the current pack is the source of truth for their text
+ * (`refreshFromPacks`): matched by stable entry and sense ids, learning
+ * evidence, review schedules, notes and personalised answers untouched,
+ * senses whose entry left the pack kept as they are.
+ *
+ * Loads a pack only when some sense was saved from another version. Each
+ * entry is rewritten in its own transaction from a fresh read, so a failure
+ * part-way leaves every entry either updated or as it was, and the next call
+ * finishes the rest; a second call changes nothing. Rounds are not touched:
+ * their questions were copied when they started, so a round in progress
+ * keeps asking exactly what it asked before.
+ */
+export async function refreshLibraryWords(repository: VocabularyRepository, source: PackSource, now = Date.now()): Promise<number> {
+  const entries = await repository.entries.list();
+  if (!entries.some((entry) => entry.senses.some((sense) => sense.source.kind === 'library'))) return 0;
+  const index = await source.loadIndex();
+  const outdated = new Set(outdatedPackIds(entries, index.packs));
+  if (outdated.size === 0) return 0;
+  const packs = await Promise.all(index.packs.filter((summary) => outdated.has(summary.id)).map((summary) => source.loadPack(summary)));
+  let updated = 0;
+  for (const entry of refreshFromPacks(entries, packs, now)) {
+    const written = await repository.entries.update(entry.id, (current) => refreshFromPacks([current], packs, now)[0] ?? current);
+    if (written) updated += 1;
+  }
+  return updated;
 }
 
 /** A new round from the questions that went wrong (or needed hints) in a checked round. */

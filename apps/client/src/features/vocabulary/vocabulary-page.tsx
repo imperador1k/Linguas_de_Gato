@@ -44,6 +44,7 @@ import { useElapsedSeconds } from '@/lib/use-elapsed-seconds';
 import { useGenerationJob } from '@/lib/use-generation-job';
 import { cn } from '@/lib/utils';
 import { FacetChips } from './knowledge-view';
+import { ensureLibraryWordsCurrent } from './library/library-refresh';
 import { LibraryView } from './library/library-view';
 import { PersonalWordForm } from './personal-word-form';
 import { vocabularyStorage, type VocabularyRepository } from './storage/vocabulary-repository';
@@ -290,6 +291,8 @@ export function VocabularyPage() {
     try {
       // Library words trained before per-direction evidence get it from their earlier rounds (once).
       await migrateTrainerEvidence(storage.repository).catch((caught: unknown) => console.warn('Could not rebuild earlier trainer evidence.', caught));
+      // Library words saved from an earlier pack version take the current pack's text (once per session).
+      await ensureLibraryWordsCurrent(storage.repository);
       const [loadedEntries, loadedSets] = await Promise.all([storage.repository.entries.list(), storage.repository.practiceSets.list()]);
       setEntries(loadedEntries.sort((a, b) => b.createdAt - a.createdAt));
       setSets(loadedSets.sort((a, b) => b.updatedAt - a.updatedAt));

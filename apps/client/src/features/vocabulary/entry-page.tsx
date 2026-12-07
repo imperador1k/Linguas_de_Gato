@@ -11,6 +11,7 @@ import { Notice } from '@/components/ui/notice';
 import { SidePanel } from '@/components/ui/side-panel';
 import { describeStorageFailure } from '@/lib/storage/feature-storage';
 import { SenseKnowledge } from './knowledge-view';
+import { ensureLibraryWordsCurrent } from './library/library-refresh';
 import { PersonalWordForm } from './personal-word-form';
 import { vocabularyStorage } from './storage/vocabulary-repository';
 import { SenseDetail, SourceLink } from './vocabulary-detail';
@@ -69,18 +70,20 @@ export function VocabularyEntryPage() {
   useEffect(() => {
     if (!storage) return;
     let active = true;
-    Promise.all([storage.repository.entries.get(entryId), storage.repository.entries.list()]).then(
-      ([row, rows]) => {
-        if (!active) return;
-        setEntry(row ?? 'missing');
-        setAllEntries(rows);
-      },
-      (caught: unknown) => {
-        if (!active) return;
-        setError(describeStorageFailure(caught));
-        setEntry('missing');
-      },
-    );
+    ensureLibraryWordsCurrent(storage.repository)
+      .then(() => Promise.all([storage.repository.entries.get(entryId), storage.repository.entries.list()]))
+      .then(
+        ([row, rows]) => {
+          if (!active) return;
+          setEntry(row ?? 'missing');
+          setAllEntries(rows);
+        },
+        (caught: unknown) => {
+          if (!active) return;
+          setError(describeStorageFailure(caught));
+          setEntry('missing');
+        },
+      );
     return () => {
       active = false;
     };
