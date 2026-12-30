@@ -1,4 +1,4 @@
-import { request as httpRequest, createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { request as httpRequest, createServer, Server as HttpServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -273,14 +273,31 @@ describe('local server request guards are unchanged', () => {
 });
 
 describe('Vercel entrypoint (src/index.ts)', () => {
-  it('signs the owner in with a Secure __Host- cookie that then opens private routes', async () => {
-    // The entrypoint reads process.env on its first request, as it does on the platform.
+  it('boots the Fastify server with the serverless configuration and signs the owner in with a Secure __Host- cookie', async () => {
+    // The entrypoint reads process.env at import time, as it does on the platform.
     vi.stubEnv('OWNER_PASSWORD_HASH', TEST_PASSWORD_HASH);
     vi.stubEnv('SESSION_SECRET', TEST_SESSION_SECRET);
     vi.stubEnv('GROQ_API_KEY', '');
-    const entry = (await import('../src/index.js')).default;
-    handler = entry;
-    const port = await listen(entry);
+    const originalListen = HttpServer.prototype.listen;
+    let captured: HttpServer | undefined;
+    // Vercel's runtime stubs the first listen() call to capture the HTTP server instead of binding a port.
+    HttpServer.prototype.listen = function (this: HttpServer) {
+      captured = this;
+      HttpServer.prototype.listen = originalListen;
+      return this;
+    } as unknown as typeof HttpServer.prototype.listen;
+    try {
+      await import('../src/index.js');
+      const deadline = Date.now() + 1000;
+      while (!captured && Date.now() < deadline) await new Promise((done) => setTimeout(done, 10));
+    } finally {
+      HttpServer.prototype.listen = originalListen;
+    }
+    expect(captured).toBeDefined();
+    // The platform binds the captured server itself; do the same so Fastify can finish starting.
+    server = captured!;
+    await new Promise<void>((done) => server!.listen(0, '127.0.0.1', done));
+    const port = (server.address() as AddressInfo).port;
     const anonymous = withoutSession(browserApp);
 
     const login = await send(port, 'POST', '/api/auth/login', anonymous, JSON.stringify({ password: TEST_PASSWORD }));

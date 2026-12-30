@@ -4,7 +4,13 @@
     "client": {
       "root": "apps/client",
       "framework": "vite",
-      "installCommand": "cd ../.. && npm install --include=dev"
+      "installCommand": "cd ../.. && npm install --include=dev",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     },
     "server": {
       "root": "apps/server",

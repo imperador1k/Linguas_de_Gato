@@ -38,7 +38,7 @@ function publicProblems(files: Record<string, string>): string[] {
   const licence = files[`${DICTIONARY_FOLDER}LICENSE.txt`];
   if (licence === undefined) problems.push('The public Dictionary has no LICENSE.txt.');
   else {
-    if (!licence.startsWith(`${manifest.title} ${manifest.version}\n`)) problems.push('LICENSE.txt is not the one of this version.');
+    if (!licence.replaceAll('\r\n', '\n').startsWith(`${manifest.title} ${manifest.version}\n`)) problems.push('LICENSE.txt is not the one of this version.');
     for (const source of manifest.sources) if (!licence.includes(source.attribution) || !licence.includes(source.changes)) problems.push(`LICENSE.txt does not cover ${source.id}.`);
   }
   return problems;
