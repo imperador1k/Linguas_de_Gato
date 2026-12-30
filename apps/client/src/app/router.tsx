@@ -151,6 +151,13 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: 'dictionary',
+        lazy: async () => {
+          const { DictionaryPage } = await import('@/features/dictionary/dictionary-page');
+          return { Component: DictionaryPage };
+        },
+      },
+      {
         // `/progress?section=…` URLs from before M7.1 are redirected inside the page.
         path: 'progress/:section?',
         lazy: async () => {

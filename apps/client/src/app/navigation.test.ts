@@ -31,12 +31,12 @@ describe('navigation model', () => {
   it('groups the modules as Practise, Language and Your progress, input skills first', () => {
     expect(MODULE_GROUP_ORDER).toEqual(['practise', 'language', 'progress']);
     expect(MODULES.filter((module) => module.group === 'practise').map((module) => module.label)).toEqual(['Listening', 'Reading', 'Speaking', 'Writing']);
-    expect(MODULES.filter((module) => module.group === 'language').map((module) => module.label)).toEqual(['Grammar', 'Vocabulary']);
+    expect(MODULES.filter((module) => module.group === 'language').map((module) => module.label)).toEqual(['Grammar', 'Vocabulary', 'Dictionary']);
     expect(PROGRESS_NAV.map((item) => item.label)).toEqual(['Overview', 'Skills', 'Mistakes']);
   });
 
   it('keeps every detail route resolvable to its module', () => {
-    for (const path of ['/speaking/attempts/a1', '/listening/session/s1', '/writing/tasks/t', '/grammar/sets/g', '/reading/texts/t', '/vocabulary/review', '/progress/mistakes']) {
+    for (const path of ['/speaking/attempts/a1', '/listening/session/s1', '/writing/tasks/t', '/grammar/sets/g', '/reading/texts/t', '/vocabulary/review', '/dictionary', '/progress/mistakes']) {
       expect(findModuleByPath(path)).toBeDefined();
     }
   });
@@ -44,6 +44,7 @@ describe('navigation model', () => {
   it('titles Settings pages and modules', () => {
     expect(titleForPath('/settings/data')).toBe('Settings & data');
     expect(titleForPath('/speaking/attempts/a1')).toBe('Speaking');
+    expect(titleForPath('/dictionary')).toBe('Dictionary');
     expect(titleForPath('/')).toBeNull();
   });
 

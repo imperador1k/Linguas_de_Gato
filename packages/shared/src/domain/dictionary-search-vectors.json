@@ -1,0 +1,205 @@
+{
+  "description": "Search-key vectors shared by dictionary-search.test.ts and the Python pipeline tests (tools/vocabulary-data/tests/test_dictionary.py). Each case: [input, normalizeSearchText(input), searchKey(input)]. `order` is sorted by UTF-16 code unit, the order of JavaScript's < and of the index keys.",
+  "cases": [
+    [
+      "  Look   UP ",
+      "look up",
+      "look up"
+    ],
+    [
+      "look\tup",
+      "look up",
+      "look up"
+    ],
+    [
+      "look\nup",
+      "look up",
+      "look up"
+    ],
+    [
+      "look\u00a0up",
+      "look up",
+      "look up"
+    ],
+    [
+      "look\u202fup",
+      "look up",
+      "look up"
+    ],
+    [
+      "look\u2003up",
+      "look up",
+      "look up"
+    ],
+    [
+      "look \u3000 up",
+      "look up",
+      "look up"
+    ],
+    [
+      "\ufeffbook\ufeff",
+      "book",
+      "book"
+    ],
+    [
+      "book\u001c",
+      "book\u001c",
+      "book\u001c"
+    ],
+    [
+      "don\u2019t",
+      "don't",
+      "don't"
+    ],
+    [
+      "don\u2018t",
+      "don't",
+      "don't"
+    ],
+    [
+      "don\u02bct",
+      "don't",
+      "don't"
+    ],
+    [
+      "don\u02bbt",
+      "don't",
+      "don't"
+    ],
+    [
+      "don`t",
+      "don't",
+      "don't"
+    ],
+    [
+      "don\u00b4t",
+      "don't",
+      "don't"
+    ],
+    [
+      "don\u2032t",
+      "don't",
+      "don't"
+    ],
+    [
+      "O\u2019Clock",
+      "o'clock",
+      "o'clock"
+    ],
+    [
+      "Well-Known",
+      "well-known",
+      "well-known"
+    ],
+    [
+      "well\u2010known",
+      "well-known",
+      "well-known"
+    ],
+    [
+      "well\u2011known",
+      "well-known",
+      "well-known"
+    ],
+    [
+      "well known",
+      "well known",
+      "well known"
+    ],
+    [
+      "A\u2013B",
+      "a\u2013b",
+      "a\u2013b"
+    ],
+    [
+      "Pa\u00eds",
+      "pa\u00eds",
+      "pais"
+    ],
+    [
+      "A\u00e7\u00e3o",
+      "a\u00e7\u00e3o",
+      "acao"
+    ],
+    [
+      "na\u00efve",
+      "na\u00efve",
+      "naive"
+    ],
+    [
+      "\u00c9cole",
+      "\u00e9cole",
+      "ecole"
+    ],
+    [
+      "cafe\u0301",
+      "caf\u00e9",
+      "cafe"
+    ],
+    [
+      "CAF\u00c9",
+      "caf\u00e9",
+      "cafe"
+    ],
+    [
+      "Stra\u00dfe",
+      "stra\u00dfe",
+      "stra\u00dfe"
+    ],
+    [
+      "\u00d8re",
+      "\u00f8re",
+      "\u00f8re"
+    ],
+    [
+      "Lembrar-se",
+      "lembrar-se",
+      "lembrar-se"
+    ],
+    [
+      "lembrar\u2011se",
+      "lembrar-se",
+      "lembrar-se"
+    ],
+    [
+      "Esquecer-se de",
+      "esquecer-se de",
+      "esquecer-se de"
+    ],
+    [
+      "p\u00f4r-se",
+      "p\u00f4r-se",
+      "por-se"
+    ],
+    [
+      "\u0130stanbul",
+      "i\u0307stanbul",
+      "istanbul"
+    ],
+    [
+      "\u039f\u0394\u039f\u03a3",
+      "\u03bf\u03b4\u03bf\u03c2",
+      "\u03bf\u03b4\u03bf\u03c2"
+    ],
+    [
+      "\ud835\udc00",
+      "\ud835\udc00",
+      "\ud835\udc00"
+    ],
+    [
+      "   ",
+      "",
+      ""
+    ]
+  ],
+  "order": [
+    "a",
+    "a b",
+    "a-b",
+    "ab",
+    "z",
+    "\u00e9",
+    "\ud83d\ude00",
+    "\ufb01"
+  ]
+}

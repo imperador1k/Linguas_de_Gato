@@ -1,4 +1,5 @@
 import {
+  BookA,
   BookOpenText,
   ChartLine,
   CircleAlert,
@@ -11,7 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-export type ModuleId = 'listening' | 'speaking' | 'writing' | 'grammar' | 'reading' | 'vocabulary' | 'progress';
+export type ModuleId = 'listening' | 'speaking' | 'writing' | 'grammar' | 'reading' | 'vocabulary' | 'dictionary' | 'progress';
 
 export type ModuleStatus = 'available' | 'planned';
 
@@ -102,6 +103,16 @@ export const MODULES: readonly LearningModule[] = [
     status: 'available',
     milestone: 'M5',
     summary: 'Your expressions with their context, reviewed on schedule and practised in new sentences.',
+  },
+  {
+    id: 'dictionary',
+    label: 'Dictionary',
+    path: '/dictionary',
+    icon: BookA,
+    group: 'language',
+    status: 'available',
+    milestone: 'Dictionary stage 5',
+    summary: 'Look up English words and expressions, or Portuguese ones in English: meanings, translations, pronunciation and examples.',
   },
   {
     id: 'progress',
