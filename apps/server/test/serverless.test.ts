@@ -1,5 +1,6 @@
 import { request as httpRequest, createServer, Server as HttpServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { readFileSync } from 'node:fs';
 import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -269,6 +270,19 @@ describe('local server request guards are unchanged', () => {
     const response = await send(port, 'POST', '/api/vocabulary/lookups', { ...browserApp, host, origin: `http://${host}`, cookie: sessionCookie() }, '{}');
     expect(response.status).toBe(400);
     expect(errorCode(response)).toBe('VALIDATION_ERROR');
+  });
+});
+
+describe('Vercel configuration', () => {
+  it('bundles the Fastify entrypoint instead of treating dist/ as prebuilt output, and falls back to index.html for client routes', () => {
+    const config = JSON.parse(readFileSync(new URL('../../../vercel.json', import.meta.url), 'utf8')) as {
+      services: {
+        client: { rewrites?: { source: string; destination: string }[] };
+        server: { outputDirectory?: string };
+      };
+    };
+    expect(config.services.server.outputDirectory).toBe('.');
+    expect(config.services.client.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' });
   });
 });
 

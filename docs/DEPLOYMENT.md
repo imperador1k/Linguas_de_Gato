@@ -63,6 +63,7 @@ Environment variable changes apply to **new** deployments only: redeploy after c
 ## 5. Architecture on Vercel
 
 - `vercel.json` defines two services: `client` (Vite static build, with an SPA fallback to `index.html` for client-side routes) and `server` (Fastify, `apps/server/index.js` → `dist/index.js`, starting with `app.listen()` as the Vercel Fastify runtime expects). Rewrites send `/api/*` to the server, with the original path, and everything else to the client.
+- The server service sets `"outputDirectory": "."`: without it Vercel treats `apps/server/dist` as a prebuilt output folder, picks `dist/app.js` (the app builder, not the entrypoint) because `app` sorts before `index`, and every `/api/*` request fails. With `"."` the runtime bundles `index.js` itself.
 - Both are served from the same domain, so the session cookie and the same-origin checks work without CORS.
 - The serverless entrypoint (`src/serverless.ts`) differs from the local server in four ways only: no loopback `Host` check (the public domain is the Host), Secure `__Host-` cookie, the platform client address for the login throttle, and the 4 MB upload cap.
 - Uploaded audio exists only in a per-request temporary directory and is deleted after the request, as locally.
