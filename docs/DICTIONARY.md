@@ -2,7 +2,9 @@
 
 A bilingual **English ↔ Portuguese reference library**: look up English words and expressions in Portuguese, and Portuguese words in English. It is separate from the Vocabulary Trainer and its curated packs (`docs/VOCABULARY_PACKS.md`): different files, formats, sources and licences.
 
-**Status: stages 1–11 done; stage 12 waits for the owner's review.** Done so far:
+**Status (2026-12-30): stages 1–11 done; dictionary 0.2.3 published.** Release build 0.2.3 ships 5,000 entries and 31,345 senses under `apps/client/public/content/dictionary/` (Wiktionary CC BY-SA 4.0 only; no CEFR layer, no frequency ranks). All 15 automatic gates pass; the owner chose to publish it before a fresh 150-entry review, so the stage-12 review gate remains open for expansions beyond 5,000. Stages 13–16 remain planned.
+
+Done so far:
 - contracts, search functions and this document;
 - the `build-dictionary` pipeline (§9), a first real pilot built from the pinned Kaikki file, and the quality fixes of stage 3.1;
 - the client loader with its own IndexedDB cache (§12);
@@ -12,9 +14,9 @@ A bilingual **English ↔ Portuguese reference library**: look up English words 
 - lexical decisions on the same entries (§16): what the source says is kept, and what cannot be read safely is listed for the owner;
 - CEFR sources, licences and a publication strategy (§17): the lexicon can be published without CEFR; CEFR-J's levels wait for a permission;
 - the last technical gaps before the first publication (§18): the link to each entry's Wiktionary page, the licence file, and pages older than the dictionary;
-- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), and its first phase, a development build of 5,000 (§19).
+- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), its first phase of 5,000 (§19), and the publication of 0.2.3.
 
-The pilot is a development build (`tools/vocabulary-data/output/`, not committed), usable only on the local dev server. No dictionary data ships yet, so in production the page says the dictionary isn't available.
+The earlier pilots remain development builds under `tools/vocabulary-data/output/` (not committed). The id registry of the published 0.2.3 is committed at `tools/vocabulary-data/content/dictionary-ids.json`.
 
 ## 1. Scope
 
@@ -328,7 +330,7 @@ Learners' saved words will point at dictionary ids, so an id never changes meani
 - Two new lemmas sharing a slug are numbered in a fixed order (by id, then UTF-16 lemma): "US" is `en:us:noun` and "us" is `en:us:noun:2`, whatever the input order.
 - A version must be newer than the registry's `lastVersion`.
 
-**Where the registry lives:** each build writes the updated registry as `ids.json` next to its content. The registry is committed with the pipeline from the first version that is published (stage 3 or later). Until then, builds start without one and every id is new.
+**Where the registry lives:** each build writes the updated registry as `ids.json` next to its content. The registry of the first published version (0.2.3) is committed at `tools/vocabulary-data/content/dictionary-ids.json`; later builds start from it with `--registry` and published ids stay permanent.
 
 ## 9. Build pipeline (stages 2–3)
 
@@ -576,7 +578,7 @@ It reads a finished build and its selection and writes `quality-report.json` and
 | 9 | CEFR, licences and publication (§17): CEFR-J's terms re-read, alternatives assessed and recorded as rejected, the CEFR layer kept separate and optional, a lexicon-only release build checked (it found and fixed a register text too long for a release manifest), the publication requirements audited; the dev server serves pilot 04 | **Done** (no new entries; nothing published) |
 | 10 | Ready for the first publication (§18): the link to each entry's Wiktionary page, an attribution that points to `LICENSE.txt`, an `outdated` error with a reload for a page older than the dictionary, the `schemaVersion` rule, a lexicon-only release build (0.1.4) | **Done** (no new entries; nothing published) |
 | 11 | Audit of the dump and plan for the expansion (`docs/vocabulary-review/dictionary-expansion-plan.md`) | **Done** (no data or code changed) |
-| 12 | Expansion, phase 1 (§19): a selection without CEFR-J, 5,000 entries, frequency ranks, names and contractions, Brazilian-only evidence, automatic gates, a review of 150 new entries | **Built, not accepted:** 7 serious errors in the review, limit 4 (development build) |
+| 12 | Expansion, phase 1 (§19): a selection without CEFR-J, 5,000 entries, frequency ranks, names and contractions, Brazilian-only evidence, automatic gates, a review of 150 new entries | **Published 0.2.3:** 5,000 entries, 31,345 senses, 15/15 gates, release build; the 150-entry review found 7 serious errors (limit 4), so expansion beyond 5,000 waits for a new review |
 | 13 | Save to My Vocabulary (a `dictionary` source kind); link to the trainer's pack entry with the same id | Planned |
 | 14 | Reading: dictionary first, the AI lookup as "explain in context" | Planned |
 | 15 | Download for offline use (`navigator.storage.persist()`). The app itself still needs the network to open, because there is no service worker | Planned |
@@ -795,7 +797,7 @@ To use it:
 
 Without the build, the page says no local pilot was found.
 
-**In production** the page reports that no dictionary is published (`/content/dictionary/manifest.json` returns 404) until a release build is placed in `apps/client/public/content/dictionary/`.
+**In production** the page loads the published release build from `apps/client/public/content/dictionary/` (0.2.3 since 2026-12-30); if no release build is present, `/content/dictionary/manifest.json` returns 404 and the page says no dictionary is published.
 
 ### Tests
 
@@ -1081,22 +1083,20 @@ As found in stage 9. Stage 10 closed the gaps it lists: §18.
 | Public and development data | The dev pilot is served by a Vite plugin that does not exist in `vite build`, and never serves `cefr.json` | — |
 | Size | Pilot without CEFR: 5.6 MB in 10 files | — |
 
-The first publication itself (copying a release build to `apps/client/public/content/dictionary/`, then a deploy) is the owner's decision, and was not done.
+The first publication was done on 2026-12-30: release build 0.2.3 (5,000 entries, Wiktionary CC BY-SA 4.0 only) was copied to `apps/client/public/content/dictionary/` and committed; its id registry is in `tools/vocabulary-data/content/dictionary-ids.json`.
 
 ### 17.5 Versioning and `spelling`
 
 As recommended in stage 9. The owner confirmed version 1, and the rule in force is §18.4.
 
-- **`schemaVersion` 1 has never been published,** so it can still absorb stage 8's `spelling` field without a bump. Recommendation: the first published dictionary defines version 1 as the contract is now, `spelling` included. Bumping before that would change nothing for any reader: every consumer lives in this repository.
-- **After the first publication, any change to the contract bumps `schemaVersion`.** The schemas are strict, and an unknown field is refused.
+- **`schemaVersion` 1 is now published** by dictionary 0.2.3 (2026-12-30), with `spelling` included. **Any change to the contract from now on bumps `schemaVersion`.** The schemas are strict, and an unknown field is refused.
 - **An open tab with an old client is the risk.** Data and client deploy together, but a tab opened before a deploy keeps the old code and fetches the new manifest (the manifest is never cached).
-  - Stage 9 tested it: an old client reading `schemaVersion: 2` reports "The dictionary manifest is damaged and was not used.", which is wrong and gives no way out.
-  - Recommended before the first publication: the loader tells a newer format apart ("a newer dictionary needs the app to be reloaded"). This is a small loader and wording change, not made here because it touches the page.
+  - The loader already tells a newer format apart with an `outdated` error and a reload prompt (stage 10); a change to `schemaVersion` 2 must keep that path working.
 - **`spelling` stays optional and not shown.** Showing it is a page change for later.
 
 ### 17.6 Decisions for the owner
 
-Answered in stage 10 (§18): 1, the owner sends the request; 2, the lexicon only; 3, done. Publishing (5) is still the owner's decision.
+Answered in stage 10 (§18): 1, the owner sends the request; 2, the lexicon only; 3, done. Publishing (5) was done on 2026-12-30 with 0.2.3 (5,000 entries, lexicon only).
 
 1. **Whether to send the CEFR-J request** (draft ready, with placeholders to fill in; it asks about the EVP supplement too).
 2. **What the first publication carries:** the lexicon only (recommended until 1 is answered), or the lexicon plus Octanove C1–C2 (change 1 of 17.3, and a page change to show levels with their attribution).
@@ -1105,7 +1105,7 @@ Answered in stage 10 (§18): 1, the owner sends the request; 2, the lexicon only
    - the attribution's pointer to the changes;
    - the "newer format" message.
 4. **If CEFR-J is refused or never answers:** publish without A1–B2 levels. Estimating levels would need a named estimator and `certainty: estimated`, which the CEFR rules (§6) reserve and no source here provides.
-5. **When to publish:** not in stage 9.
+5. **When to publish:** published 2026-12-30 as 0.2.3.
 
 ## 18. Ready for the first publication (stage 10)
 
