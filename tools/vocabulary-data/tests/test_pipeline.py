@@ -55,16 +55,21 @@ class RegisterValidationTest(unittest.TestCase):
         self.assertTrue(self.mutated("oewn-2025", bad_name))
 
     def test_deferred_sources_explain_why_and_duplicates_are_refused(self):
-        self.assertTrue(self.mutated("cefr-j-octanove", lambda source: source.pop("deferred_reason")))
+        self.assertTrue(self.mutated("subtlex-us", lambda source: source.pop("deferred_reason")))
+
+        def defer_without_reason(source):
+            source.update(status="deferred", distribution="not_used", profiles=[])
+
+        self.assertTrue(any("deferred_reason" in problem for problem in self.mutated("oewn-2025", defer_without_reason)))
         data = copy.deepcopy(MANIFEST)
         data["sources"].append(copy.deepcopy(data["sources"][0]))
         self.assertTrue(any("duplicate" in problem for problem in validate_manifest(data)))
 
     def test_the_config_cannot_enable_an_unapproved_source(self):
         settings = config()
-        settings["sources"]["cefr-j-octanove"] = {"enabled": True}
+        settings["sources"]["cefr-j-1.6"] = {"enabled": True}
         problems = validate_config(settings, register())
-        self.assertTrue(any("cefr-j-octanove" in problem for problem in problems))
+        self.assertTrue(any("cefr-j-1.6" in problem for problem in problems))
         with self.assertRaises(ManifestError):
             register().usable("subtlex-us")
 

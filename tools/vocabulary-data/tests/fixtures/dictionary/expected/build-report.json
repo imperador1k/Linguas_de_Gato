@@ -1,0 +1,550 @@
+{
+  "format": "linguas-de-gato-dictionary-build-report",
+  "dictionaryVersion": "0.1.0",
+  "release": false,
+  "releaseNote": "Development build: the input (sha256 7f7cf4310748) is not the file pinned for 'wiktionary-kaikki' in the register. Not for publication.",
+  "input": {
+    "file": "wiktextract-sample.jsonl",
+    "bytes": 49034,
+    "sha256": "7f7cf4310748f0d8e837e12c89b62736da44eb9829e3c513a0bb9adb9f58373c"
+  },
+  "source": {
+    "id": "wiktionary-kaikki",
+    "status": "approved"
+  },
+  "counts": {
+    "English records": 16,
+    "entries excluded: no-usable-sense": 1,
+    "entries excluded: spelling-of": 1,
+    "examples excluded: citation": 1,
+    "examples not used: quotation": 35,
+    "lines": 18,
+    "published: English keys": 29,
+    "published: Portuguese keys": 38,
+    "published: entries": 12,
+    "published: entries of kind idiom": 1,
+    "published: entries of kind phrasal_verb": 1,
+    "published: entries of kind word": 10,
+    "published: examples": 48,
+    "published: forms": 23,
+    "published: pronunciations": 27,
+    "published: senses": 83,
+    "published: shards": 3,
+    "published: translations not tied to a sense, pt-PT": 12,
+    "published: translations not tied to a sense, unmarked": 34,
+    "published: translations on a sense, pt-PT": 2,
+    "published: translations on a sense, unmarked": 3,
+    "published: variants": 1,
+    "records skipped: not English": 1,
+    "records skipped: not a word entry": 1,
+    "senses excluded: form-of": 1,
+    "senses excluded: no-definition": 1,
+    "senses excluded: spelling-of": 1,
+    "spelling relations: variant-of-target": 1,
+    "translations excluded: brazilian": 12,
+    "translations excluded: other-variety": 2,
+    "variants excluded: editorial-note": 1,
+    "variants excluded: no-evidence-of-use": 5,
+    "variants excluded: non-standard": 4
+  },
+  "otherLanguageTranslations": {
+    "es": 21,
+    "fr": 21
+  },
+  "ids": {
+    "newEntries": [
+      "en:book:noun",
+      "en:book:verb",
+      "en:break-a-leg:interjection",
+      "en:breakfast:noun",
+      "en:breakfast:verb",
+      "en:bus:noun",
+      "en:bus:verb",
+      "en:cafe:noun",
+      "en:color:noun",
+      "en:fact:noun",
+      "en:look-up:verb",
+      "en:toilet:noun"
+    ],
+    "retiredEntries": [],
+    "newSenses": 83,
+    "keptSenses": 0,
+    "keptBySimilarity": [],
+    "keptByOccurrence": [],
+    "retiredSenses": [],
+    "warnings": []
+  },
+  "exclusionCounts": {
+    "entries": {
+      "no-usable-sense": 1,
+      "spelling-of": 1
+    },
+    "senses": {
+      "form-of": 1,
+      "no-definition": 1,
+      "spelling-of": 1
+    },
+    "translations": {
+      "brazilian": 12,
+      "other-variety": 2
+    },
+    "variants": {
+      "editorial-note": 1,
+      "no-evidence-of-use": 5,
+      "non-standard": 4
+    },
+    "examples": {
+      "citation": 1
+    },
+    "pronunciations": {}
+  },
+  "exclusions": {
+    "entries": [
+      {
+        "term": "colour",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "reason": "spelling-of",
+        "target": "color",
+        "source": "wiktionary-kaikki",
+        "ref": "colour"
+      },
+      {
+        "term": "glossless",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "reason": "no-usable-sense",
+        "source": "wiktionary-kaikki",
+        "ref": "glossless"
+      }
+    ],
+    "senses": [
+      {
+        "term": "book",
+        "partOfSpeech": "verb",
+        "sourcePartOfSpeech": "verb",
+        "definition": "simple past of bake",
+        "reason": "form-of",
+        "source": "wiktionary-kaikki",
+        "ref": "book"
+      },
+      {
+        "term": "colour",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "definition": "Commonwealth and Ireland standard spelling of color.",
+        "reason": "spelling-of",
+        "source": "wiktionary-kaikki",
+        "ref": "colour"
+      },
+      {
+        "term": "glossless",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "definition": null,
+        "reason": "no-definition",
+        "source": "wiktionary-kaikki",
+        "ref": "glossless"
+      }
+    ],
+    "translations": [
+      {
+        "term": "breakfast",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "café da manhã",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil"
+        ],
+        "gloss": "first meal of the day",
+        "source": "wiktionary-kaikki",
+        "ref": "breakfast"
+      },
+      {
+        "term": "breakfast",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "mata-bicho",
+        "reason": "other-variety",
+        "tags": [
+          "Angola",
+          "Mozambique"
+        ],
+        "gloss": "first meal of the day",
+        "source": "wiktionary-kaikki",
+        "ref": "breakfast"
+      },
+      {
+        "term": "breakfast",
+        "partOfSpeech": "verb",
+        "sourcePartOfSpeech": "verb",
+        "translation": "tomar o café da manhã",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil"
+        ],
+        "gloss": "to eat the morning meal",
+        "source": "wiktionary-kaikki",
+        "ref": "breakfast"
+      },
+      {
+        "term": "bus",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "ônibus",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "vehicle",
+        "source": "wiktionary-kaikki",
+        "ref": "bus"
+      },
+      {
+        "term": "bus",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "machimbombo",
+        "reason": "other-variety",
+        "tags": [
+          "Angola",
+          "Mozambique",
+          "masculine"
+        ],
+        "gloss": "vehicle",
+        "source": "wiktionary-kaikki",
+        "ref": "bus"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "an honest observation",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "an objective consensus on a fundamental reality",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "information about a particular subject",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "something actual",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "something concrete used as a basis for further interpretation",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "fact",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "fato",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "something which has become real",
+        "source": "wiktionary-kaikki",
+        "ref": "fact"
+      },
+      {
+        "term": "toilet",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "banheiro",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "room used for urination and defecation",
+        "source": "wiktionary-kaikki",
+        "ref": "toilet"
+      },
+      {
+        "term": "toilet",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "privada",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "feminine"
+        ],
+        "gloss": "fixture used for urination and defecation",
+        "source": "wiktionary-kaikki",
+        "ref": "toilet"
+      },
+      {
+        "term": "toilet",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "translation": "vaso sanitário",
+        "reason": "brazilian",
+        "tags": [
+          "Brazil",
+          "masculine"
+        ],
+        "gloss": "fixture used for urination and defecation",
+        "source": "wiktionary-kaikki",
+        "ref": "toilet"
+      }
+    ],
+    "variants": [
+      {
+        "term": "book",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "boke",
+        "reason": "non-standard",
+        "tags": [
+          "alternative",
+          "obsolete"
+        ],
+        "source": "wiktionary-kaikki",
+        "ref": "book"
+      },
+      {
+        "term": "book",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "booke",
+        "reason": "non-standard",
+        "tags": [
+          "alternative",
+          "archaic"
+        ],
+        "source": "wiktionary-kaikki",
+        "ref": "book"
+      },
+      {
+        "term": "bus",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "'bus",
+        "reason": "non-standard",
+        "tags": [
+          "alternative",
+          "archaic"
+        ],
+        "source": "wiktionary-kaikki",
+        "ref": "bus"
+      },
+      {
+        "term": "café",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "cafe",
+        "reason": "no-evidence-of-use",
+        "tags": [],
+        "source": "wiktionary-kaikki",
+        "ref": "café"
+      },
+      {
+        "term": "café",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "caffe",
+        "reason": "no-evidence-of-use",
+        "tags": [],
+        "source": "wiktionary-kaikki",
+        "ref": "café"
+      },
+      {
+        "term": "café",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "caffè",
+        "reason": "no-evidence-of-use",
+        "tags": [],
+        "source": "wiktionary-kaikki",
+        "ref": "café"
+      },
+      {
+        "term": "café",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "caffé",
+        "reason": "no-evidence-of-use",
+        "tags": [],
+        "source": "wiktionary-kaikki",
+        "ref": "café"
+      },
+      {
+        "term": "café",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "caff",
+        "reason": "non-standard",
+        "tags": [
+          "alternative",
+          "UK",
+          "informal"
+        ],
+        "source": "wiktionary-kaikki",
+        "ref": "café"
+      },
+      {
+        "term": "color",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "usage notes",
+        "reason": "editorial-note",
+        "tags": [
+          "alternative"
+        ],
+        "source": "wiktionary-kaikki",
+        "ref": "color"
+      },
+      {
+        "term": "toilet",
+        "partOfSpeech": "noun",
+        "sourcePartOfSpeech": "noun",
+        "variant": "toilette",
+        "reason": "no-evidence-of-use",
+        "tags": [],
+        "source": "wiktionary-kaikki",
+        "ref": "toilet"
+      }
+    ],
+    "examples": [
+      {
+        "term": "breakfast",
+        "partOfSpeech": "verb",
+        "sourcePartOfSpeech": "verb",
+        "definition": "To eat the morning meal.",
+        "example": "May 14, 1689, Matthew Prior, epistle to Fleetwood Shephard Esq.\nFirst, sir, I read, and then I breakfast.",
+        "reason": "citation",
+        "reference": null,
+        "source": "wiktionary-kaikki",
+        "ref": "breakfast"
+      }
+    ],
+    "pronunciations": []
+  },
+  "spellingRelations": [
+    {
+      "spelling": "colour",
+      "partOfSpeech": "noun",
+      "target": "color",
+      "region": null,
+      "labels": [
+        "Commonwealth",
+        "Ireland"
+      ],
+      "definition": "Commonwealth and Ireland standard spelling of color.",
+      "outcome": "variant-of-target"
+    }
+  ],
+  "spellingScopes": [],
+  "cefr": {
+    "sources": [
+      {
+        "id": "cefr-j-1.6",
+        "status": "approved_internal"
+      },
+      {
+        "id": "octanove-c1c2-1.0",
+        "status": "approved"
+      }
+    ],
+    "classifiedEntries": 8,
+    "unclassifiedEntries": 4,
+    "assessments": {
+      "cefr-j-1.6 A1": 4,
+      "cefr-j-1.6 A2": 3,
+      "octanove-c1c2-1.0 C1": 2,
+      "octanove-c1c2-1.0 C2": 1
+    },
+    "counts": {
+      "entries with more than one level": 2,
+      "of which between sources": 1,
+      "of which within one source": 1
+    },
+    "conflicts": [
+      {
+        "entryId": "en:breakfast:verb",
+        "levels": [
+          "C1",
+          "C2"
+        ],
+        "sources": [
+          "octanove-c1c2-1.0"
+        ],
+        "assessments": [
+          "octanove-c1c2-1.0 C1",
+          "octanove-c1c2-1.0 C2"
+        ]
+      },
+      {
+        "entryId": "en:fact:noun",
+        "levels": [
+          "A2",
+          "C1"
+        ],
+        "sources": [
+          "cefr-j-1.6",
+          "octanove-c1c2-1.0"
+        ],
+        "assessments": [
+          "cefr-j-1.6 A2",
+          "octanove-c1c2-1.0 C1"
+        ]
+      }
+    ]
+  }
+}

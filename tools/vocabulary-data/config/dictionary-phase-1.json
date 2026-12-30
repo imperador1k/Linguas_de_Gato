@@ -1,0 +1,1457 @@
+{
+ "$comment": "Dictionary expansion, phase 1 (docs/DICTIONARY.md §19). Read by select-expansion. Every item of a closed list must have a usable sense in the dump, or the selection fails.",
+ "id": "dictionary-phase-1",
+ "target": 5000,
+ "quotas": {
+  "function-words": null,
+  "phrasal-verbs": 150,
+  "expressions": 100,
+  "general": "fill"
+ },
+ "leaveOut": [
+  {
+   "lemma": "a",
+   "partOfSpeech": "numeral",
+   "reason": "The letter used as a number in lists, not a numeral a learner looks up."
+  },
+  {
+   "lemma": "abroad",
+   "partOfSpeech": "preposition",
+   "reason": "Its only sense, \"throughout\", is not in current use."
+  },
+  {
+   "lemma": "ad",
+   "partOfSpeech": "preposition",
+   "reason": "A Latin preposition, met only inside Latin phrases."
+  },
+  {
+   "lemma": "being",
+   "partOfSpeech": "conjunction",
+   "reason": "A dialectal use of the participle (\"being that\")."
+  },
+  {
+   "lemma": "buddy",
+   "partOfSpeech": "pronoun",
+   "reason": "A regional use (\"buddy over there\"); the translations filed under it are those of the noun."
+  },
+  {
+   "lemma": "cross",
+   "partOfSpeech": "preposition",
+   "reason": "A clipped or archaic form of \"across\"."
+  },
+  {
+   "lemma": "le",
+   "partOfSpeech": "article",
+   "reason": "The French article, met only inside names."
+  },
+  {
+   "lemma": "man",
+   "partOfSpeech": "pronoun",
+   "reason": "A dialectal pronoun."
+  },
+  {
+   "lemma": "par",
+   "partOfSpeech": "preposition",
+   "reason": "A French preposition, met only inside set phrases."
+  },
+  {
+   "lemma": "pre",
+   "partOfSpeech": "preposition",
+   "reason": "The prefix written as a word."
+  },
+  {
+   "lemma": "real",
+   "partOfSpeech": "noun",
+   "reason": "Several currencies and mathematical uses, two of them with the same definition, so a reader cannot tell them apart."
+  },
+  {
+   "lemma": "sub",
+   "partOfSpeech": "preposition",
+   "reason": "A Latin preposition, met only inside Latin phrases."
+  }
+ ],
+ "closedLists": {
+  "months": {
+   "category": "month",
+   "partsOfSpeech": [
+    "noun"
+   ],
+   "criterion": "The twelve months of the Gregorian calendar.",
+   "items": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+   ]
+  },
+  "days": {
+   "category": null,
+   "partsOfSpeech": [
+    "noun"
+   ],
+   "criterion": "The seven days of the week (common nouns in Wiktionary).",
+   "items": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+   ]
+  },
+  "countries": {
+   "category": "country",
+   "partsOfSpeech": [
+    "noun"
+   ],
+   "criterion": "The everyday English name of each United Nations member, of Kosovo, Palestine, Taiwan and Vatican City, and of the United Kingdom's constituent countries and Great Britain. A name is listed because a learner meets it; the list takes no position on status. Official long names, former names, abbreviations and dependent territories are left out.",
+   "items": [
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "Andorra",
+    "Angola",
+    "Antigua and Barbuda",
+    "Argentina",
+    "Armenia",
+    "Australia",
+    "Austria",
+    "Azerbaijan",
+    "Bahamas",
+    "Bahrain",
+    "Bangladesh",
+    "Barbados",
+    "Belarus",
+    "Belgium",
+    "Belize",
+    "Benin",
+    "Bhutan",
+    "Bolivia",
+    "Bosnia and Herzegovina",
+    "Botswana",
+    "Brazil",
+    "Brunei",
+    "Bulgaria",
+    "Burkina Faso",
+    "Burundi",
+    "Cambodia",
+    "Cameroon",
+    "Canada",
+    "Cape Verde",
+    "Central African Republic",
+    "Chad",
+    "Chile",
+    "China",
+    "Colombia",
+    "Comoros",
+    "Costa Rica",
+    "Croatia",
+    "Cuba",
+    "Cyprus",
+    "Czech Republic",
+    "Côte d'Ivoire",
+    "Democratic Republic of the Congo",
+    "Denmark",
+    "Djibouti",
+    "Dominica",
+    "Dominican Republic",
+    "East Timor",
+    "Ecuador",
+    "Egypt",
+    "El Salvador",
+    "England",
+    "Equatorial Guinea",
+    "Eritrea",
+    "Estonia",
+    "Eswatini",
+    "Ethiopia",
+    "Federated States of Micronesia",
+    "Fiji",
+    "Finland",
+    "France",
+    "Gabon",
+    "Gambia",
+    "Georgia",
+    "Germany",
+    "Ghana",
+    "Great Britain",
+    "Greece",
+    "Grenada",
+    "Guatemala",
+    "Guinea",
+    "Guinea-Bissau",
+    "Guyana",
+    "Haiti",
+    "Honduras",
+    "Hungary",
+    "Iceland",
+    "India",
+    "Indonesia",
+    "Iran",
+    "Iraq",
+    "Ireland",
+    "Israel",
+    "Italy",
+    "Ivory Coast",
+    "Jamaica",
+    "Japan",
+    "Jordan",
+    "Kazakhstan",
+    "Kenya",
+    "Kiribati",
+    "Kosovo",
+    "Kuwait",
+    "Kyrgyzstan",
+    "Laos",
+    "Latvia",
+    "Lebanon",
+    "Lesotho",
+    "Liberia",
+    "Libya",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Madagascar",
+    "Malawi",
+    "Malaysia",
+    "Maldives",
+    "Mali",
+    "Malta",
+    "Marshall Islands",
+    "Mauritania",
+    "Mauritius",
+    "Mexico",
+    "Moldova",
+    "Monaco",
+    "Mongolia",
+    "Montenegro",
+    "Morocco",
+    "Mozambique",
+    "Myanmar",
+    "Namibia",
+    "Nauru",
+    "Nepal",
+    "Netherlands",
+    "New Zealand",
+    "Nicaragua",
+    "Niger",
+    "Nigeria",
+    "North Korea",
+    "North Macedonia",
+    "Northern Ireland",
+    "Norway",
+    "Oman",
+    "Pakistan",
+    "Palau",
+    "Palestine",
+    "Panama",
+    "Papua New Guinea",
+    "Paraguay",
+    "Peru",
+    "Philippines",
+    "Poland",
+    "Portugal",
+    "Qatar",
+    "Republic of the Congo",
+    "Romania",
+    "Russia",
+    "Rwanda",
+    "Saint Kitts and Nevis",
+    "Saint Lucia",
+    "Saint Vincent and the Grenadines",
+    "Samoa",
+    "San Marino",
+    "Saudi Arabia",
+    "Scotland",
+    "Senegal",
+    "Serbia",
+    "Seychelles",
+    "Sierra Leone",
+    "Singapore",
+    "Slovakia",
+    "Slovenia",
+    "Solomon Islands",
+    "Somalia",
+    "South Africa",
+    "South Korea",
+    "South Sudan",
+    "Spain",
+    "Sri Lanka",
+    "Sudan",
+    "Suriname",
+    "Sweden",
+    "Switzerland",
+    "Syria",
+    "São Tomé and Príncipe",
+    "Taiwan",
+    "Tajikistan",
+    "Tanzania",
+    "Thailand",
+    "Togo",
+    "Tonga",
+    "Trinidad and Tobago",
+    "Tunisia",
+    "Turkey",
+    "Turkmenistan",
+    "Tuvalu",
+    "Uganda",
+    "Ukraine",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States",
+    "Uruguay",
+    "Uzbekistan",
+    "Vanuatu",
+    "Vatican City",
+    "Venezuela",
+    "Vietnam",
+    "Wales",
+    "Yemen",
+    "Zambia",
+    "Zimbabwe"
+   ]
+  },
+  "languages": {
+   "category": "language",
+   "partsOfSpeech": [
+    "noun",
+    "adjective"
+   ],
+   "criterion": "The national languages of Europe, the other most spoken languages, Latin, and the languages of Portugal and Spain. Mirandese is official in Portugal. The noun holds the language and, as a separate sense, the people; the adjective is its own entry.",
+   "onlyNoun": [
+    "Mandarin",
+    "Swahili"
+   ],
+   "items": [
+    "Afrikaans",
+    "Albanian",
+    "Arabic",
+    "Armenian",
+    "Basque",
+    "Bengali",
+    "Bulgarian",
+    "Cantonese",
+    "Catalan",
+    "Chinese",
+    "Croatian",
+    "Czech",
+    "Danish",
+    "Dutch",
+    "English",
+    "Estonian",
+    "Finnish",
+    "French",
+    "Galician",
+    "German",
+    "Greek",
+    "Hebrew",
+    "Hindi",
+    "Hungarian",
+    "Icelandic",
+    "Indonesian",
+    "Irish",
+    "Italian",
+    "Japanese",
+    "Korean",
+    "Latin",
+    "Latvian",
+    "Lithuanian",
+    "Malay",
+    "Mandarin",
+    "Mirandese",
+    "Norwegian",
+    "Persian",
+    "Polish",
+    "Portuguese",
+    "Romanian",
+    "Russian",
+    "Serbian",
+    "Slovak",
+    "Slovene",
+    "Spanish",
+    "Swahili",
+    "Swedish",
+    "Thai",
+    "Turkish",
+    "Ukrainian",
+    "Urdu",
+    "Vietnamese",
+    "Welsh"
+   ]
+  },
+  "nationalities": {
+   "category": null,
+   "partsOfSpeech": [
+    "noun",
+    "adjective"
+   ],
+   "criterion": "Common nationalities that share no name with a language above.",
+   "items": [
+    "American",
+    "Angolan",
+    "Argentinian",
+    "Australian",
+    "Austrian",
+    "Belgian",
+    "Brazilian",
+    "British",
+    "Canadian",
+    "Egyptian",
+    "Indian",
+    "Israeli",
+    "Mexican",
+    "Moroccan",
+    "Mozambican",
+    "Scottish",
+    "Swiss"
+   ]
+  }
+ },
+ "contractions": {
+  "criterion": "Current standard contractions of a pronoun, 'there', 'here' or a question word with be, have, will or would; of an auxiliary with not or have; 'let's', and 'ain't' (nonstandard, but met everywhere). Rare, dialectal, historical and double contractions are left out, and so are \"mightn't\" and \"shan't\", which the source marks archaic, and \"might've\", whose record never gives the expanded form. \"Could\" has no entry of its own (it is a form of \"can\"), so its contractions link to \"can\". 'expansions' is what the gates look for in the definitions; 'links' are the entries shown under See also.",
+  "items": {
+   "I'm": {
+    "expansions": [
+     "I am"
+    ],
+    "links": [
+     [
+      "I",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "I've": {
+    "expansions": [
+     "I have"
+    ],
+    "links": [
+     [
+      "I",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "I'll": {
+    "expansions": [
+     "I will"
+    ],
+    "links": [
+     [
+      "I",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "I'd": {
+    "expansions": [
+     "I had",
+     "I would"
+    ],
+    "links": [
+     [
+      "I",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "you're": {
+    "expansions": [
+     "you are"
+    ],
+    "links": [
+     [
+      "you",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "you've": {
+    "expansions": [
+     "you have"
+    ],
+    "links": [
+     [
+      "you",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "you'll": {
+    "expansions": [
+     "you will"
+    ],
+    "links": [
+     [
+      "you",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "you'd": {
+    "expansions": [
+     "you had",
+     "you would"
+    ],
+    "links": [
+     [
+      "you",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "he's": {
+    "expansions": [
+     "he is",
+     "he has"
+    ],
+    "links": [
+     [
+      "he",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "he'll": {
+    "expansions": [
+     "he will"
+    ],
+    "links": [
+     [
+      "he",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "he'd": {
+    "expansions": [
+     "he had",
+     "he would"
+    ],
+    "links": [
+     [
+      "he",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "she's": {
+    "expansions": [
+     "she is",
+     "she has"
+    ],
+    "links": [
+     [
+      "she",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "she'll": {
+    "expansions": [
+     "she will"
+    ],
+    "links": [
+     [
+      "she",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "she'd": {
+    "expansions": [
+     "she had",
+     "she would"
+    ],
+    "links": [
+     [
+      "she",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "it's": {
+    "expansions": [
+     "it is",
+     "it has"
+    ],
+    "links": [
+     [
+      "it",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "it'll": {
+    "expansions": [
+     "it will"
+    ],
+    "links": [
+     [
+      "it",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "it'd": {
+    "expansions": [
+     "it had",
+     "it would"
+    ],
+    "links": [
+     [
+      "it",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "we're": {
+    "expansions": [
+     "we are"
+    ],
+    "links": [
+     [
+      "we",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "we've": {
+    "expansions": [
+     "we have"
+    ],
+    "links": [
+     [
+      "we",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "we'll": {
+    "expansions": [
+     "we will"
+    ],
+    "links": [
+     [
+      "we",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "we'd": {
+    "expansions": [
+     "we had",
+     "we would"
+    ],
+    "links": [
+     [
+      "we",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "they're": {
+    "expansions": [
+     "they are"
+    ],
+    "links": [
+     [
+      "they",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "they've": {
+    "expansions": [
+     "they have"
+    ],
+    "links": [
+     [
+      "they",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "they'll": {
+    "expansions": [
+     "they will"
+    ],
+    "links": [
+     [
+      "they",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "they'd": {
+    "expansions": [
+     "they had",
+     "they would"
+    ],
+    "links": [
+     [
+      "they",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "that's": {
+    "expansions": [
+     "that is",
+     "that has"
+    ],
+    "links": [
+     [
+      "that",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "that'll": {
+    "expansions": [
+     "that will"
+    ],
+    "links": [
+     [
+      "that",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "that'd": {
+    "expansions": [
+     "that would"
+    ],
+    "links": [
+     [
+      "that",
+      "pronoun"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "there's": {
+    "expansions": [
+     "there is",
+     "there has"
+    ],
+    "links": [
+     [
+      "there",
+      "adverb"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "there'll": {
+    "expansions": [
+     "there will"
+    ],
+    "links": [
+     [
+      "there",
+      "adverb"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "there'd": {
+    "expansions": [
+     "there had",
+     "there would"
+    ],
+    "links": [
+     [
+      "there",
+      "adverb"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "here's": {
+    "expansions": [
+     "here is"
+    ],
+    "links": [
+     [
+      "here",
+      "adverb"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "who's": {
+    "expansions": [
+     "who is",
+     "who has"
+    ],
+    "links": [
+     [
+      "who",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "who've": {
+    "expansions": [
+     "who have"
+    ],
+    "links": [
+     [
+      "who",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "who'll": {
+    "expansions": [
+     "who will"
+    ],
+    "links": [
+     [
+      "who",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "who'd": {
+    "expansions": [
+     "who had",
+     "who would"
+    ],
+    "links": [
+     [
+      "who",
+      "pronoun"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "would",
+      "verb"
+     ]
+    ]
+   },
+   "what's": {
+    "expansions": [
+     "what is"
+    ],
+    "links": [
+     [
+      "what",
+      "pronoun"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "what'll": {
+    "expansions": [
+     "what will"
+    ],
+    "links": [
+     [
+      "what",
+      "pronoun"
+     ],
+     [
+      "will",
+      "verb"
+     ]
+    ]
+   },
+   "where's": {
+    "expansions": [
+     "where is"
+    ],
+    "links": [
+     [
+      "where",
+      "adverb"
+     ],
+     [
+      "be",
+      "verb"
+     ]
+    ]
+   },
+   "how's": {
+    "expansions": [
+     "how is",
+     "how has"
+    ],
+    "links": [
+     [
+      "how",
+      "adverb"
+     ],
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "let's": {
+    "expansions": [
+     "let us"
+    ],
+    "links": [
+     [
+      "let",
+      "verb"
+     ],
+     [
+      "us",
+      "pronoun"
+     ]
+    ]
+   },
+   "isn't": {
+    "expansions": [
+     "is not"
+    ],
+    "links": [
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "aren't": {
+    "expansions": [
+     "are not"
+    ],
+    "links": [
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "wasn't": {
+    "expansions": [
+     "was not"
+    ],
+    "links": [
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "weren't": {
+    "expansions": [
+     "were not"
+    ],
+    "links": [
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "don't": {
+    "expansions": [
+     "do not"
+    ],
+    "links": [
+     [
+      "do",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "doesn't": {
+    "expansions": [
+     "does not"
+    ],
+    "links": [
+     [
+      "do",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "didn't": {
+    "expansions": [
+     "did not"
+    ],
+    "links": [
+     [
+      "do",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "haven't": {
+    "expansions": [
+     "have not"
+    ],
+    "links": [
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "hasn't": {
+    "expansions": [
+     "has not"
+    ],
+    "links": [
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "hadn't": {
+    "expansions": [
+     "had not"
+    ],
+    "links": [
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "can't": {
+    "expansions": [
+     "cannot"
+    ],
+    "links": [
+     [
+      "can",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "couldn't": {
+    "expansions": [
+     "could not"
+    ],
+    "links": [
+     [
+      "can",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "won't": {
+    "expansions": [
+     "will not"
+    ],
+    "links": [
+     [
+      "will",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "wouldn't": {
+    "expansions": [
+     "would not"
+    ],
+    "links": [
+     [
+      "would",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "shouldn't": {
+    "expansions": [
+     "should not"
+    ],
+    "links": [
+     [
+      "should",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "mustn't": {
+    "expansions": [
+     "must not"
+    ],
+    "links": [
+     [
+      "must",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "needn't": {
+    "expansions": [
+     "need not"
+    ],
+    "links": [
+     [
+      "need",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "ain't": {
+    "expansions": [
+     "am not",
+     "are not",
+     "is not",
+     "have not",
+     "has not"
+    ],
+    "links": [
+     [
+      "be",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ],
+     [
+      "not",
+      "adverb"
+     ]
+    ]
+   },
+   "could've": {
+    "expansions": [
+     "could have"
+    ],
+    "links": [
+     [
+      "can",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "should've": {
+    "expansions": [
+     "should have"
+    ],
+    "links": [
+     [
+      "should",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "would've": {
+    "expansions": [
+     "would have"
+    ],
+    "links": [
+     [
+      "would",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   },
+   "must've": {
+    "expansions": [
+     "must have"
+    ],
+    "links": [
+     [
+      "must",
+      "verb"
+     ],
+     [
+      "have",
+      "verb"
+     ]
+    ]
+   }
+  }
+ }
+}

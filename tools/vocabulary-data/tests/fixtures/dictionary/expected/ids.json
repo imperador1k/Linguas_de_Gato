@@ -1,0 +1,975 @@
+{
+  "format": "linguas-de-gato-dictionary-ids",
+  "schemaVersion": 1,
+  "dictionaryId": "en-pt",
+  "lastVersion": "0.1.0",
+  "entries": [
+    {
+      "id": "en:book:noun",
+      "lemma": "book",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 22,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "A collection of sheets of paper bound together to hinge at one edge, containing printed or written material, pictures, etc.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A long work fit for publication, typically prose, such as a novel or textbook, and typically published as such a bound collection of sheets, but now sometimes electronically as an e-book.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "A major division of a long work.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "A record of betting (from the use of a notebook to record what each person has bet).",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "A bookmaker (a person who takes bets on sporting events and similar); bookie; turf accountant.",
+          "labels": [
+            "informal"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "A convenient collection, in a form resembling a book, of small paper items for individual use.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s7",
+          "gloss": "The script of a musical or opera.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s8",
+          "gloss": "Records of the accounts of a business.",
+          "labels": [
+            "plural-normally"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s9",
+          "gloss": "A book award, a recognition for receiving the highest grade in a class (traditionally an actual book, but recently more likely a letter or certificate acknowledging the achievement).",
+          "labels": [
+            "colloquial",
+            "informal"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s10",
+          "gloss": "Six tricks taken by one side.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s11",
+          "gloss": "Four of a kind.",
+          "labels": [
+            "informal",
+            "slang"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s12",
+          "gloss": "A document, held by the referee, of the incidents that happened in a game.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s13",
+          "gloss": "A list of all players who have been booked (received a warning) in a game.",
+          "labels": [
+            "broadly"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s14",
+          "gloss": "The list of mares that a stallion will breed in a given season.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s15",
+          "gloss": "A list of the races that a jockey is scheduled to ride in.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s16",
+          "gloss": "The twenty-sixth Lenormand card.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s17",
+          "gloss": "Any source of instruction.",
+          "labels": [
+            "figuratively"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s18",
+          "gloss": "The accumulated body of knowledge passed down among black pimps.",
+          "labels": [
+            "with-definite-article"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s19",
+          "gloss": "A portfolio of one's previous work in the industry.",
+          "labels": [
+            "informal"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s20",
+          "gloss": "The sum of chess knowledge in the opening or endgame.",
+          "labels": [
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s21",
+          "gloss": "A package of silk.",
+          "labels": [
+            "historical"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:book:verb",
+      "lemma": "book",
+      "partOfSpeech": "verb",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 10,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "To reserve (something) for future use.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "To write down, to register or record in a book or as in a book.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "To add a name to the list of people who are participating in something.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "To record the name and other details of a suspected offender and the offence for later judicial action.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "To issue a caution to, usually a yellow card, or a red card if a yellow card has already been issued.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "To travel very fast.",
+          "labels": [
+            "informal",
+            "intransitive",
+            "slang"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s7",
+          "gloss": "To record bets as bookmaker.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s8",
+          "gloss": "To receive the highest grade in a class.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s9",
+          "gloss": "To move or leave, often hurriedly and abruptly.",
+          "labels": [
+            "informal",
+            "intransitive",
+            "slang"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:break-a-leg:interjection",
+      "lemma": "break a leg",
+      "partOfSpeech": "interjection",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 2,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "Good luck!; Do your best!; Said to someone wishing they perform well in a theatrical production or comparable endeavor.",
+          "labels": [
+            "idiomatic"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:breakfast:noun",
+      "lemma": "breakfast",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 5,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "The first meal of the day, usually eaten in the morning.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A meal consisting of food normally eaten in the morning, which may typically include eggs, sausages, toast, bacon, etc.",
+          "labels": [
+            "broadly",
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "The celebratory meal served after a wedding (and occasionally after other solemnities e.g. a funeral).",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "A meal eaten after a period of (now often religious) fasting.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:breakfast:verb",
+      "lemma": "breakfast",
+      "partOfSpeech": "verb",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "To eat the morning meal.",
+          "labels": [
+            "intransitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "To serve breakfast to.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:bus:noun",
+      "lemma": "bus",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 9,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "A motor vehicle for transporting large numbers of people along roads.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A coach, a bus used for long travels.",
+          "labels": [
+            "Canada",
+            "US"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "Any motorized vehicle, such as a motorbike or car.",
+          "labels": [
+            "UK",
+            "dated"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "An electrical conductor or interface serving as a common connection for two or more circuits or components.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "Part of a MIRV missile, having on-board motors used to deliver the warhead to a target.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "An ambulance.",
+          "labels": [
+            "informal",
+            "slang"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s7",
+          "gloss": "An aeroplane.",
+          "labels": [
+            "informal",
+            "slang"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s8",
+          "gloss": "A network topology with each computer connected to a single cable.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:bus:verb",
+      "lemma": "bus",
+      "partOfSpeech": "verb",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 6,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "To transport via a motor bus.",
+          "labels": [
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "To transport students to school, often to a more distant school for the purposes of achieving racial integration.",
+          "labels": [
+            "US",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "To travel by bus.",
+          "labels": [
+            "intransitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "To clear meal remains from.",
+          "labels": [
+            "US",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "To work at clearing the remains of meals from tables or counters; to work as a busboy.",
+          "labels": [
+            "US",
+            "intransitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:cafe:noun",
+      "lemma": "café",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 3,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "A coffee shop; an establishment selling coffee and sometimes other non-alcoholic beverages, simple meals or snacks, with a facility to consume them on the premises.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A small restaurant of any genre.",
+          "labels": [
+            "CA",
+            "Canada"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:color:noun",
+      "lemma": "color",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 6,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "The spectral composition of visible light.",
+          "labels": [
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A particular set of visible spectral compositions, perceived or named as a class.",
+          "labels": [
+            "countable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "Hue as opposed to achromatic colors (black, white and grays).",
+          "labels": [
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "These hues as used in color television or films, color photographs, etc (as opposed to the shades of grey used in black-and-white television).",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "Any of the standard dark tinctures used in a coat of arms, including azure, gules, sable, and vert.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:fact:noun",
+      "lemma": "fact",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 10,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "Something actual as opposed to invented.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "Something which is real.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "Something concrete used as a basis for further interpretation.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "An objective consensus on a fundamental reality that has been agreed upon by a substantial number of experts.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "Information about a particular subject, especially actual conditions and/or circumstances.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "An individual value or measurement at the lowest level of granularity in a data warehouse.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s7",
+          "gloss": "Action; the realm of action.",
+          "labels": [
+            "archaic",
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s8",
+          "gloss": "A wrongful or criminal deed.",
+          "labels": [
+            "countable",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s9",
+          "gloss": "A feat or meritorious deed.",
+          "labels": [
+            "countable",
+            "obsolete",
+            "uncountable"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:look-up:verb",
+      "lemma": "look up",
+      "partOfSpeech": "verb",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 7,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "Used other than figuratively or idiomatically: see look, up.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "To have better prospects.",
+          "labels": [
+            "idiomatic",
+            "intransitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "To obtain, or seek to obtain, information about something.",
+          "labels": [
+            "idiomatic",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "To obtain information about something from a reference book.",
+          "labels": [
+            "idiomatic",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "To enter a query into a database or search engine.",
+          "labels": [
+            "idiomatic",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "To reconnect or meet with someone that one used to know.",
+          "labels": [
+            "idiomatic",
+            "transitive"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    },
+    {
+      "id": "en:toilet:noun",
+      "lemma": "toilet",
+      "partOfSpeech": "noun",
+      "status": "active",
+      "introducedIn": "0.1.0",
+      "retiredIn": null,
+      "nextSense": 12,
+      "senses": [
+        {
+          "id": "s1",
+          "gloss": "A room, enclosed area or single-purpose building containing a fixture or fixtures used for urination and defecation; a bathroom or water closet.",
+          "labels": [
+            "Australia",
+            "Hong-Kong",
+            "India",
+            "UK"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s2",
+          "gloss": "A small secondary lavatory having a fixture used for urination and defecation and sink but no bathtub or shower.",
+          "labels": [
+            "Australia",
+            "Hong-Kong",
+            "India",
+            "New-Zealand",
+            "UK"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s3",
+          "gloss": "A fixture used for urination and defecation, particularly one with a large bowl and ring-shaped seat which uses water to flush the waste material into a septic tank or sewer system.",
+          "labels": [],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s4",
+          "gloss": "A very shabby or dirty place.",
+          "labels": [
+            "figuratively"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s5",
+          "gloss": "A covering of linen, silk, or tapestry, spread over a dressing table in a chamber or dressing room.",
+          "labels": [
+            "obsolete"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s6",
+          "gloss": "The table covered by such a cloth; a dressing table.",
+          "labels": [
+            "obsolete"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s7",
+          "gloss": "Personal grooming; the process of washing, dressing and arranging the hair.",
+          "labels": [
+            "archaic",
+            "historical"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s8",
+          "gloss": "One's style of dressing: dress, outfit.",
+          "labels": [
+            "archaic"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s9",
+          "gloss": "A dressing room.",
+          "labels": [
+            "archaic"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s10",
+          "gloss": "A chamber pot.",
+          "labels": [
+            "obsolete"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        },
+        {
+          "id": "s11",
+          "gloss": "A woman.",
+          "labels": [
+            "derogatory"
+          ],
+          "status": "active",
+          "introducedIn": "0.1.0",
+          "retiredIn": null
+        }
+      ]
+    }
+  ]
+}

@@ -107,7 +107,7 @@
         "share_alike": false
       },
       "attribution": "Lexical data from Open English WordNet 2025 (https://github.com/globalwordnet/english-wordnet), Copyright (c) 2019-present The Open English WordNet Team, CC BY 4.0. This work is based on or incorporates elements of the Princeton University WordNet database; the original Princeton WordNet license terms apply to the underlying data (WNDB_License.txt in the Open English WordNet repository).",
-      "role": "Lexical reference: lemmas and parts of speech (nouns, verbs, adjectives, adverbs), explicit irregular forms, British/American spelling markers and lexicographer files.",
+      "role": "Lexical reference: lemmas and parts of speech (nouns, verbs, adjectives, adverbs), explicit irregular forms, British/American spelling markers and lexicographer files. In the Dictionary it only validates lemmas and parts of speech; its senses are never merged with Wiktionary's.",
       "limitations": [
         "No function words (prepositions, pronouns, determiners, conjunctions).",
         "No regular inflections: only irregular or exceptional forms are listed.",
@@ -186,27 +186,210 @@
       }
     },
     {
-      "id": "cefr-j-octanove",
-      "name": "CEFR-J Wordlist 1.5 and Octanove Vocabulary Profile C1/C2 1.0",
+      "id": "cefr-j-1.6",
+      "name": "CEFR-J Wordlist Version 1.6",
+      "url": "https://www.cefr-j.org/download.html",
+      "publisher": "Tono Laboratory, Tokyo University of Foreign Studies (compiled by Yukio Tono)",
+      "version": "1.6 (updated 2020-03-24)",
+      "accessed": "2026-12-07",
+      "status": "approved_internal",
+      "distribution": "restricted",
+      "profiles": ["restricted"],
+      "licence": {
+        "id": "CEFR-J Wordlist terms of use (custom terms, not a Creative Commons licence)",
+        "url": "https://www.cefr-j.org/download.html",
+        "evidence": "Official download page, read 2026-12-07: the copyright belongs to Tono Laboratory at TUFS; the list 'can be used for both research and commercial purposes with a proper acknowledgement of the source', free of charge (supervision of commercial work is charged separately); a modified wordlist may be made if this one is properly cited. The page does not address redistributing the file or its levels inside other products or datasets. Version 1.6: 7,801 items (6,868 headwords), A1-B2. Supersedes the 1.5 copy in openlanguageprofiles/olp-en-cefrj. Re-read 2026-12-09 (download page, and the README sheet of the pinned workbook, which carries the same terms in Japanese and English): unchanged, 1.6 is still the newest version; neither text addresses redistribution, and neither names a contact for a permission about the wordlist (the page's licence form is for the CEFR-J framework document). The olp-en-cefrj README (read 2026-12-09) repeats the same terms and states no permission from the Tono Laboratory to redistribute.",
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": null,
+        "attribution_required": true,
+        "share_alike": null
+      },
+      "attribution": "The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Retrieved from https://www.cefr-j.org/download.html on 07/12/26.",
+      "distribution_note": "The terms allow research, educational and commercial use with the citation above and allow modified lists, but do not address redistributing the levels inside another dataset. The Dictionary keeps them in their own CEFR layer (cefr.json) with the citation and terms; a build with this layer is a development build until the owner confirms redistribution (ask the Tono Laboratory).",
+      "role": "Dictionary CEFR layer (docs/DICTIONARY.md): listed levels A1-B2 per lemma and part of speech, in a separate file with its own citation and terms; never relicensed as CC BY-SA.",
+      "decision": "2026-12-07: the owner chose version 1.6 from the official site, used under its own terms in a separate layer. 2026-12-07: file downloaded and pinned; used internally for the CEFR layer of development builds.",
+      "verification": "Downloaded 2026-12-07 from https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip (linked from the download page as 'Version 1.6 (2020.3.24 更新版)'): 1,089,155 bytes, equal to the Content-Length, Last-Modified 2020-03-24 08:27:54 GMT; the zip passes its CRC check and holds one workbook, 'CEFR-J Wordlist Ver1.6.xlsx' (sheets README, ALL, A1-B2, ALL_sep, A1_sep-B2_sep). ALL: 7,801 rows (A1 1,166, A2 1,411, B1 2,445, B2 2,779); ALL_sep (slash headwords split by the authors): 7,988 rows. Not version 1.5.",
+      "limitations": [
+        "Built for Japanese learners; one level per headword and part of speech, not per sense.",
+        "Parts of speech include 'modal auxiliary', 'be-verb', 'do-verb', 'have-verb' and 'infinitive-to', mapped to the dictionary's verb and particle.",
+        "The README sheet says the list was compared with the English Vocabulary Profile (Cambridge) and the words it lacked were added as a supplement; it does not say where those words' levels come from. A request for a redistribution permission should cover this point (docs/DICTIONARY.md §17)."
+      ],
+      "kind": "files",
+      "files": [
+        {
+          "name": "CEFRJ_wordlist_ver1.6.zip",
+          "url": "https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip",
+          "sha256": "c837d2c00ab8954ed8db48e79afd8ef37099570295fec36950dbf9322303a37a",
+          "bytes": 1089155
+        }
+      ]
+    },
+    {
+      "id": "octanove-c1c2-1.0",
+      "name": "Octanove Vocabulary Profile C1/C2 1.0",
       "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
-      "publisher": "Tono Laboratory, Tokyo University of Foreign Studies; Octanove Labs",
-      "version": "commit d4e45b75b38f27b30dfc5c44d8c571aec7e7092f",
-      "accessed": "2026-11-21",
-      "status": "deferred",
+      "publisher": "Octanove Labs",
+      "version": "1.0 (repository commit d4e45b75b38f27b30dfc5c44d8c571aec7e7092f)",
+      "accessed": "2026-12-07",
+      "status": "approved",
+      "distribution": "attribution",
+      "profiles": ["restricted", "redistributable"],
+      "licence": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "evidence": "README 'Terms of use' of openlanguageprofiles/olp-en-cefrj (commit d4e45b7, read 2026-11-21): the Octanove Vocabulary Profile C1/C2 is licensed CC BY-SA 4.0. 2,136 rows: C1 1,111, C2 1,025.",
+        "commercial_use": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": true
+      },
+      "attribution": "Octanove Vocabulary Profile C1/C2 version 1.0, by Octanove Labs (https://github.com/openlanguageprofiles/olp-en-cefrj), licensed under CC BY-SA 4.0. The changes made are listed in LICENSE.txt, distributed with the dictionary.",
+      "role": "Dictionary CEFR layer (docs/DICTIONARY.md): listed levels C1-C2 per lemma and part of speech.",
+      "decision": "2026-12-07: the owner approved version 1.0 for C1-C2, with attribution and a record of the changes made. 2026-12-07: file downloaded and pinned.",
+      "verification": "Downloaded 2026-12-07 from raw.githubusercontent.com at commit d4e45b75b38f27b30dfc5c44d8c571aec7e7092f: 46,462 bytes, 2,136 rows (C1 1,111, C2 1,025). README.md of the same commit (terms of use): 1,956 bytes, sha256 8b69f7366fa3c7be328cb9ba02ceb7b3725697f36125bb75b85131d664b5e359.",
+      "limitations": [
+        "Methodology not documented in the repository; minor defects corrected and listed as changes (part of speech 'vern' read as verb, the empty part of speech of 'batter' as noun, trailing spaces).",
+        "46 slash headwords (favorably/favourably) split into one row per spelling.",
+        "58 headword and part of speech pairs appear more than once, one row per meaning; 21 of them at both C1 and C2 (relinquish, tedium): every level is kept."
+      ],
+      "kind": "files",
+      "files": [
+        {
+          "name": "octanove-vocabulary-profile-c1c2-1.0.csv",
+          "url": "https://raw.githubusercontent.com/openlanguageprofiles/olp-en-cefrj/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f/octanove-vocabulary-profile-c1c2-1.0.csv",
+          "sha256": "18c33a407f2f89f7b8de9671c6d45fe3ea0bce45e7d2d7dcaab48d73e0f7b380",
+          "bytes": 46462
+        }
+      ]
+    },
+    {
+      "id": "english-vocabulary-profile",
+      "name": "English Vocabulary Profile (EVP)",
+      "url": "https://www.englishprofile.org/",
+      "publisher": "Cambridge University Press & Assessment (English Profile)",
+      "version": null,
+      "accessed": "2026-12-09",
+      "status": "rejected",
       "distribution": "not_used",
       "licence": {
-        "id": "CEFR-J custom terms (free for research and commercial use with citation); Octanove CC-BY-SA-4.0",
-        "url": "https://github.com/openlanguageprofiles/olp-en-cefrj#terms-of-use",
-        "evidence": "README 'Terms of use'. Redistribution of CEFR-J levels inside other datasets is not addressed explicitly.",
-        "commercial_use": true,
+        "id": "proprietary (no open licence found)",
+        "url": null,
+        "evidence": "Assessed 2026-12-09 as a CEFR source (docs/DICTIONARY.md §17). The word-list page (englishprofile.org/wordlists) returned 404 to an automated read; no open licence was found in a search. The EVP is a Cambridge product consulted online; a derived dataset on Hugging Face (miesepeter/CEFR_vocab_tokens, read 2026-12-09) declares 'license: other' and points to the English Profile terms of use. Free consultation is not a permission to copy its levels.",
+        "commercial_use": null,
+        "modification": null,
+        "redistribution": null,
+        "attribution_required": null,
+        "share_alike": null
+      },
+      "attribution": null,
+      "role": "Candidate CEFR source (A1-C2 per sense), assessed in stage 9; not used.",
+      "deferred_reason": "No licence that allows copying or redistributing its levels. Datasets copied or derived from it are not used either.",
+      "limitations": [],
+      "kind": "none",
+      "files": []
+    },
+    {
+      "id": "oxford-3000-5000",
+      "name": "Oxford 3000 and Oxford 5000 (by CEFR level)",
+      "url": "https://www.oxfordlearnersdictionaries.com/about/wordlists/oxford3000-5000",
+      "publisher": "Oxford University Press",
+      "version": null,
+      "accessed": "2026-12-09",
+      "status": "rejected",
+      "distribution": "not_used",
+      "licence": {
+        "id": "proprietary (no open licence found)",
+        "url": null,
+        "evidence": "Assessed 2026-12-09 as a CEFR source (docs/DICTIONARY.md §17). The site refused an automated read (403); copies of the lists carry a copyright notice of Oxford University Press, and no open licence was found in a search. OUP describes the Oxford 3000 as A1-B2 and the Oxford 5000 as adding B2-C1. Repositories that copy the lists (for example datpmt/cefr-words, MIT for its code, citing the Oxford PDFs) do not give OUP's permission.",
+        "commercial_use": null,
+        "modification": null,
+        "redistribution": null,
+        "attribution_required": null,
+        "share_alike": null
+      },
+      "attribution": null,
+      "role": "Candidate CEFR source (A1-C1), assessed in stage 9; not used.",
+      "deferred_reason": "No licence that allows copying or redistributing its levels; no C2. Copies in third-party repositories are not used.",
+      "limitations": [],
+      "kind": "none",
+      "files": []
+    },
+    {
+      "id": "efllex",
+      "name": "EFLLex (CEFRLex)",
+      "url": "https://cental.uclouvain.be/cefrlex/efllex/download/",
+      "publisher": "CENTAL, UCLouvain (Luise Dürlich and Thomas François)",
+      "version": null,
+      "accessed": "2026-12-09",
+      "status": "rejected",
+      "distribution": "not_used",
+      "licence": {
+        "id": "CC-BY-NC-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "evidence": "Download page, read 2026-12-09: 'This work is licensed under a ... (CC BY-NC-SA 4.0) License'; cite Dürlich and François, LREC 2018. 15,280 lemmas; normalised frequencies per level A1-C1 (no C2) from 13 EFL textbooks and 8 online resources; no version or date stated.",
+        "commercial_use": false,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": true
+      },
+      "attribution": null,
+      "role": "Candidate CEFR source, assessed in stage 9; not used.",
+      "deferred_reason": "NonCommercial: the register approves only sources that allow commercial use, and an NC layer could not be mixed with the CC BY-SA files. It gives a frequency per level, not a level: turning it into one level would be an estimate, which the CEFR rules do not allow without a named estimator. No C2.",
+      "limitations": [],
+      "kind": "none",
+      "files": []
+    },
+    {
+      "id": "kelly-english",
+      "name": "Kelly project English word list",
+      "url": "https://ssharoff.github.io/kelly/",
+      "publisher": "KELLY project (Kilgarriff et al., Language Resources and Evaluation 48, 2014)",
+      "version": null,
+      "accessed": "2026-12-09",
+      "status": "rejected",
+      "distribution": "not_used",
+      "licence": {
+        "id": "unclear (conflicting statements)",
+        "url": null,
+        "evidence": "Read 2026-12-09: ssharoff.github.io/kelly states CC BY-NC-SA 2.0 for the lists it describes and links the English list (en_m3.xls) without a licence of its own; the University of Oslo page states CC BY-SA 4.0 for 'the frequency lists'; Språkbanken offers only the Swedish list (CC BY 4.0 in its download table, CC BY-SA 3.0 and LGPL 3.0 in its text). Levels come from corpus frequency, the list being cut into CEFR bands (a secondary source describes six equal parts; the paper was not read).",
+        "commercial_use": null,
         "modification": null,
         "redistribution": null,
         "attribution_required": true,
         "share_alike": null
       },
       "attribution": null,
-      "role": "Future CEFR metadata (listed levels with source).",
-      "deferred_reason": "CEFR assignment is out of scope for this milestone; CEFR-J redistribution scope needs confirmation from the publisher.",
+      "role": "Candidate CEFR source (A1-C2 by frequency band), assessed in stage 9; not used.",
+      "deferred_reason": "The licence of the English list is not established (NC in one statement), and its levels are frequency bands, not a pedagogical classification.",
+      "limitations": [],
+      "kind": "none",
+      "files": []
+    },
+    {
+      "id": "words-cefr-dataset",
+      "name": "Words-CEFR-Dataset and cefrpy",
+      "url": "https://github.com/Maximax67/Words-CEFR-Dataset",
+      "publisher": "Maximax67",
+      "version": null,
+      "accessed": "2026-12-09",
+      "status": "rejected",
+      "distribution": "not_used",
+      "licence": {
+        "id": "MIT (repository); upstream levels from CEFR-J",
+        "url": "https://github.com/Maximax67/Words-CEFR-Dataset",
+        "evidence": "README read 2026-12-09: MIT for the repository; levels are computed for every word and part of speech from CEFR-J, extended with lemma and stem levels, Google Books 1-gram frequencies and averages. The MIT licence of the repository cannot grant rights CEFR-J's terms do not grant.",
+        "commercial_use": null,
+        "modification": null,
+        "redistribution": null,
+        "attribution_required": true,
+        "share_alike": null
+      },
+      "attribution": null,
+      "role": "Candidate CEFR source (A1-C2, estimated), assessed in stage 9; not used.",
+      "deferred_reason": "Derived from CEFR-J, so CEFR-J's open question carries over; most levels are estimates by extrapolation, not listed levels.",
       "limitations": [],
       "kind": "none",
       "files": []
@@ -240,28 +423,42 @@
     {
       "id": "wiktionary-kaikki",
       "name": "English Wiktionary via Kaikki (wiktextract)",
-      "url": "https://kaikki.org/",
-      "publisher": "Wiktionary contributors; extraction by Tatu Ylonen",
-      "version": null,
-      "accessed": "2026-11-21",
-      "status": "deferred",
-      "distribution": "not_used",
+      "url": "https://kaikki.org/dictionary/rawdata.html",
+      "publisher": "Wiktionary contributors; extraction by Tatu Ylonen (Kaikki, wiktextract)",
+      "version": "enwiktionary dump 2026-10-01, extracted 2026-10-30 (wiktextract 19f9a30, 6f96ddf)",
+      "accessed": "2026-12-07",
+      "status": "approved",
+      "distribution": "attribution",
+      "profiles": ["restricted", "redistributable"],
       "licence": {
         "id": "CC-BY-SA-4.0 and GFDL (Wiktionary)",
         "url": "https://en.wiktionary.org/wiki/Wiktionary:Copyrights",
-        "evidence": "Wiktionary is dual-licensed CC BY-SA 4.0 / GFDL; Kaikki states no separate licence for the extracted data.",
+        "evidence": "Wiktionary is dual-licensed CC BY-SA 4.0 / GFDL (https://en.wiktionary.org/wiki/Wiktionary:Copyrights). The Kaikki pages read 2026-12-07 (rawdata.html, home page, English index) state no separate licence for the extracted data; rawdata.html asks academic users to cite Tatu Ylonen, 'Wiktextract: Wiktionary as Machine-Readable Structured Data', LREC 2022, pp. 1317-1325, and to link kaikki.org. rawdata.html, read 2026-12-07: 'extracted on 2026-10-30 from the enwiktionary dump dated 2026-10-01 using wiktextract (19f9a30 and 6f96ddf)'; 'Download raw Wiktextract data (JSONL, one object per line) (24.8GB) or compressed .gz (2.9GB)'; the English-only file is marked deprecated.",
         "commercial_use": true,
         "modification": true,
         "redistribution": true,
         "attribution_required": true,
         "share_alike": true
       },
-      "attribution": null,
-      "role": "Future: inflection tables, form-of relations, usage labels (obsolete, archaic) and translation hints.",
-      "deferred_reason": "Multi-gigabyte dump and share-alike content; not needed to generate candidates. Evaluate for the enrichment pilot.",
-      "limitations": [],
-      "kind": "none",
-      "files": []
+      "attribution": "Content from the English Wiktionary (https://en.wiktionary.org/) by Wiktionary contributors, licensed under CC BY-SA 4.0, from the enwiktionary dump of 2026-10-01 as extracted by Kaikki (https://kaikki.org/) with wiktextract (Tatu Ylonen, 'Wiktextract: Wiktionary as Machine-Readable Structured Data', LREC 2022, pp. 1317-1325). The changes made are listed in LICENSE.txt, distributed with the dictionary.",
+      "role": "Dictionary (docs/DICTIONARY.md): main lexical inventory (senses, labels, forms, IPA, examples, synonyms, antonyms, Portuguese translation candidates). Derived dictionary data is distributed under CC BY-SA 4.0.",
+      "decision": "2026-12-07: the owner approved it as the Dictionary's main source, with derived data distributed under CC BY-SA 4.0. 2026-12-07: approved for use after the download was verified (sha256, size, full gzip read) and its provenance recorded.",
+      "verification": "Downloaded 2026-12-07 from the URL below: raw-wiktextract-data.jsonl.gz, Last-Modified 2026-10-30 20:48:24 GMT, 3,082,476,978 bytes, equal to the server's Content-Length (ETag \"6ae50298-b7baddb2\"). (Stage 9: these file details moved here from `version`, which is published in the Dictionary manifest and limited to 120 characters.) Read to the end as a gzip stream (CRC and length checked): 11,121,531 JSON lines, 26,613,558,507 bytes decompressed. Never decompressed to disk.",
+      "limitations": [
+        "Portuguese translations often name no variety and some are Brazilian; translation tables are tied to senses by a gloss, not an id.",
+        "Sense glosses change between dumps; no stable sense ids are assumed.",
+        "The download URL is not versioned: it serves the latest weekly extraction, so a later download will not match the pinned sha256. Keep the raw file; pin a new one deliberately.",
+        "The file holds every language Wiktionary describes; the pipeline reads only English records (lang_code en)."
+      ],
+      "kind": "files",
+      "files": [
+        {
+          "name": "raw-wiktextract-data.jsonl.gz",
+          "url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz",
+          "sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+          "bytes": 3082476978
+        }
+      ]
     }
   ]
 }

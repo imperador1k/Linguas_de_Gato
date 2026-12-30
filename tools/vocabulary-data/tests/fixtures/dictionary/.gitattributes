@@ -1,0 +1,2 @@
+# Byte-exact fixtures: the expected build is compared byte for byte and its checksums are in its manifest.
+* -text

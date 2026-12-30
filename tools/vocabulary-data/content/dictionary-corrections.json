@@ -1,0 +1,5661 @@
+{
+ "format": "linguas-de-gato-dictionary-corrections",
+ "formatVersion": 1,
+ "translations": [
+  {
+   "lemma": "a",
+   "partOfSpeech": "article",
+   "gloss": null,
+   "sense": "An unspecified example of (something); the indefinite article.",
+   "remove": [],
+   "add": [
+    {
+     "text": "um",
+     "evidence": {
+      "page": "um",
+      "language": "pt",
+      "partOfSpeech": "article",
+      "gloss": "a, an"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "a few",
+   "partOfSpeech": "pronoun",
+   "gloss": "A small number of things.",
+   "remove": [
+    "um pouco"
+   ],
+   "add": [],
+   "reason": "«Um pouco» is for things that are not counted; the page of «alguns» only says it is a form of «algum».",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "able",
+   "partOfSpeech": "adjective",
+   "gloss": "permitted to",
+   "remove": [
+    "possível"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "accepted",
+   "partOfSpeech": "adjective",
+   "gloss": "Generally approved, believed, or recognized.",
+   "remove": [
+    "aceitado"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "across",
+   "partOfSpeech": "preposition",
+   "gloss": "perpendicularly",
+   "remove": [
+    "perpendicularmente"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "advantage",
+   "partOfSpeech": "noun",
+   "gloss": "any condition, circumstance, opportunity, or means, particularly favorable to success",
+   "remove": [
+    "vantajoso"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "advise",
+   "partOfSpeech": "verb",
+   "gloss": "to give advice to; to offer an opinion; to counsel; to warn",
+   "remove": [
+    "opiniar"
+   ],
+   "add": [
+    {
+     "text": "opinar",
+     "evidence": {
+      "page": "opinar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to opine (to have or express an opinion)"
+     }
+    }
+   ],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "afford",
+   "partOfSpeech": "verb",
+   "gloss": "to incur, stand, or bear",
+   "remove": [
+    "lidar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "afraid",
+   "partOfSpeech": "adjective",
+   "gloss": "regretful, sorry",
+   "remove": [
+    "temer"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "ahead",
+   "partOfSpeech": "adverb",
+   "gloss": "at an earlier time",
+   "remove": [
+    "ahdiantado"
+   ],
+   "add": [
+    {
+     "text": "adiantado",
+     "evidence": {
+      "page": "adiantado",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "in advance"
+     }
+    }
+   ],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "all",
+   "partOfSpeech": "noun",
+   "gloss": "everything possible",
+   "remove": [
+    "todo"
+   ],
+   "add": [],
+   "reason": "«Todo» is the whole of a thing; \"give one's all\" is not said with it.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "all",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "sense": "Everything.",
+   "remove": [],
+   "add": [
+    {
+     "text": "tudo",
+     "evidence": {
+      "page": "tudo",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "everything (all the things)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "all",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "sense": "Everyone.",
+   "remove": [],
+   "add": [
+    {
+     "text": "todos",
+     "evidence": {
+      "page": "todos",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "everyone (all people)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "allow",
+   "partOfSpeech": "verb",
+   "gloss": "to grant as a deduction or an addition",
+   "remove": [
+    "considerar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "along",
+   "partOfSpeech": "adverb",
+   "gloss": "in company, together",
+   "remove": [
+    "comigo",
+    "conosco"
+   ],
+   "add": [],
+   "reason": "\"With me\" and \"with us\" (the second in the Brazilian spelling), not \"together\".",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "also known as",
+   "partOfSpeech": "preposition",
+   "gloss": "Used to introduce an alternative name.",
+   "remove": [
+    "álias"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "American",
+   "partOfSpeech": "adjective",
+   "gloss": "of or pertaining to the U.S., its people or its culture",
+   "remove": [
+    "estado-unidens"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "and/or",
+   "partOfSpeech": "conjunction",
+   "gloss": "Joins two alternatives to mean either or both; indicates that inclusive or is meant where or alone might be taken to mean exclusive or.",
+   "remove": [
+    "e",
+    "ou"
+   ],
+   "add": [],
+   "reason": "Each is one half of the conjunction. «e/ou» cannot be published: a translation holds one alternative, without slashes.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "annual",
+   "partOfSpeech": "noun",
+   "gloss": "annual publication",
+   "remove": [
+    "anal"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "another",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "sense": "An additional one of the same kind.",
+   "remove": [],
+   "add": [
+    {
+     "text": "outro",
+     "evidence": {
+      "page": "outro",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "another (one more)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "another",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "sense": "One that is different from the current one.",
+   "remove": [],
+   "add": [
+    {
+     "text": "outro",
+     "evidence": {
+      "page": "outro",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "another (not the same)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "anxious",
+   "partOfSpeech": "adjective",
+   "gloss": "Nervous and worried.",
+   "remove": [
+    "desconfortável"
+   ],
+   "add": [
+    {
+     "text": "ansioso",
+     "evidence": {
+      "page": "ansioso",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "anxious"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "anyone",
+   "partOfSpeech": "pronoun",
+   "gloss": "Any person; anybody.",
+   "remove": [
+    "alguma"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "apart",
+   "partOfSpeech": "preposition",
+   "gloss": "Excluded from consideration.",
+   "remove": [
+    "afastado",
+    "de lado",
+    "distante"
+   ],
+   "add": [],
+   "reason": "Filed under the preposition by mistake: they translate the adverb.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Argentinian",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "argentino",
+     "evidence": {
+      "page": "argentino",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "Argentinian, Argentine (pertaining to Argentina)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "Argentinian",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "argentino",
+     "evidence": {
+      "page": "argentino",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "Argentinian (person from Argentina)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "Armenia",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Arménia",
+     "evidence": {
+      "page": "Arménia",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "Armenia (a country in the South Caucasus region of Asia, considered to belong politically to Europe; official name: República da Arménia; capital: Erevã)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "art",
+   "partOfSpeech": "noun",
+   "gloss": "nonscientific branch of learning",
+   "remove": [
+    "humana"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "as",
+   "partOfSpeech": "conjunction",
+   "gloss": null,
+   "sense": "In the (same) way or manner that; to the (same) degree that.",
+   "remove": [],
+   "add": [
+    {
+     "text": "como",
+     "evidence": {
+      "page": "como",
+      "language": "pt",
+      "partOfSpeech": "conj",
+      "gloss": "like; as (in the same way that; according to what)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "as of",
+   "partOfSpeech": "preposition",
+   "gloss": "from a specified time",
+   "remove": [
+    "começando"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "assembly",
+   "partOfSpeech": "noun",
+   "gloss": "set of pieces",
+   "remove": [
+    "produto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "baby",
+   "partOfSpeech": "noun",
+   "gloss": "form of address to a man or a woman considered to be attractive",
+   "remove": [
+    "belo",
+    "bela"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "back",
+   "partOfSpeech": "noun",
+   "gloss": "a position behind most players on the team",
+   "remove": [
+    "beque"
+   ],
+   "add": [],
+   "reason": "The source gives «beque» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "beque",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "back (a position behind most players on the team)"
+   }
+  },
+  {
+   "lemma": "bad",
+   "partOfSpeech": "adjective",
+   "gloss": "faulty; not functional",
+   "remove": [],
+   "add": [
+    {
+     "text": "avariado",
+     "evidence": {
+      "page": "avariado",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "damaged, broken, out of order"
+     }
+    }
+   ],
+   "reason": "«avariado» was missing, the usual word for a machine in Portugal.",
+   "finding": "review-01 #115"
+  },
+  {
+   "lemma": "ball",
+   "partOfSpeech": "noun",
+   "gloss": "mathematics: set of points in a metric space lying within a given distance of a given point",
+   "remove": [
+    "círculo"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "ball",
+   "partOfSpeech": "noun",
+   "gloss": "mildly vulgar slang: nonsense",
+   "remove": [
+    "besteira"
+   ],
+   "add": [],
+   "reason": "The source gives «besteira» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "besteira",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "nonsense"
+   }
+  },
+  {
+   "lemma": "base",
+   "partOfSpeech": "noun",
+   "gloss": "9.1. safe zone in children's game",
+   "remove": [
+    "pique"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "pique",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "hide-and-seek (game)"
+   },
+   "reason": "Its page gives the game itself (hide-and-seek), not the place where players are safe.",
+   "finding": "review-01 #105"
+  },
+  {
+   "lemma": "become",
+   "partOfSpeech": "verb",
+   "gloss": "to begin to be",
+   "remove": [
+    "virar"
+   ],
+   "add": [],
+   "reason": "The source gives «virar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "virar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to become, to turn into, to transform, to convert"
+   }
+  },
+  {
+   "lemma": "beginning",
+   "partOfSpeech": "noun",
+   "gloss": "that which begins or originates something",
+   "remove": [
+    "gerador"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "beneath",
+   "partOfSpeech": "preposition",
+   "gloss": null,
+   "sense": "Below.",
+   "remove": [],
+   "add": [
+    {
+     "text": "sob",
+     "evidence": {
+      "page": "sob",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "under"
+     }
+    }
+   ],
+   "reason": "«embaixo de» is marked Brazil on its page.",
+   "finding": "owner: beneath"
+  },
+  {
+   "lemma": "Bengali",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "bengali",
+     "evidence": {
+      "page": "bengali",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "Bengali, Bangla (of or relating to Bengal)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "beside",
+   "partOfSpeech": "preposition",
+   "gloss": null,
+   "sense": "Next to; at the side of.",
+   "remove": [],
+   "add": [
+    {
+     "text": "junto a",
+     "evidence": {
+      "page": "junto a",
+      "language": "pt",
+      "partOfSpeech": "conj",
+      "gloss": "next to, alongside"
+     }
+    }
+   ],
+   "reason": "«ao lado de» has no page in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "block",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "quadra"
+   ],
+   "add": [],
+   "reason": "The source gives «quadra» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "quadra",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "block of buildings"
+   }
+  },
+  {
+   "lemma": "blow",
+   "partOfSpeech": "verb",
+   "gloss": "to leave",
+   "remove": [
+    "vazar"
+   ],
+   "add": [],
+   "reason": "The source gives «vazar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "vazar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to go away; to leave"
+   }
+  },
+  {
+   "lemma": "blue",
+   "partOfSpeech": "adjective",
+   "gloss": "pornographic",
+   "remove": [
+    "profano"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "board",
+   "partOfSpeech": "noun",
+   "gloss": "A rebound.",
+   "remove": [
+    "taco"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "bond",
+   "partOfSpeech": "noun",
+   "gloss": "finance: documentary obligation to pay a sum or to perform a contract",
+   "remove": [
+    "vínculo"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "borrow",
+   "partOfSpeech": "verb",
+   "gloss": "receive temporarily",
+   "remove": [
+    "emprestar"
+   ],
+   "add": [],
+   "reason": "The source gives «emprestar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "emprestar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to borrow (to obtain temporarily)"
+   }
+  },
+  {
+   "lemma": "borrow",
+   "partOfSpeech": "verb",
+   "gloss": "receive temporarily",
+   "remove": [
+    "pegar emprestado"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "emprestar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to borrow (to obtain temporarily)"
+   },
+   "reason": "Built on «emprestar» in its Brazilian sense \"to borrow\".",
+   "finding": "audit: Brazilian sense"
+  },
+  {
+   "lemma": "both",
+   "partOfSpeech": "conjunction",
+   "gloss": "both...and...",
+   "remove": [
+    "ambos ... e ..."
+   ],
+   "add": [],
+   "reason": "Not a lexical unit: the parts do not mean this in Portuguese.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "box",
+   "partOfSpeech": "noun",
+   "gloss": "(slang, vulgar) the vagina",
+   "remove": [
+    "boceta"
+   ],
+   "add": [],
+   "reason": "The source gives «boceta» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "boceta",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "pussy; the female sexual organs"
+   }
+  },
+  {
+   "lemma": "boy",
+   "partOfSpeech": "noun",
+   "gloss": "male friend",
+   "remove": [
+    "galera",
+    "meninada",
+    "turma"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "branch",
+   "partOfSpeech": "noun",
+   "gloss": "part that divides like the branch of a tree",
+   "remove": [
+    "broto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "broken",
+   "partOfSpeech": "adjective",
+   "gloss": "having no money",
+   "remove": [
+    "duro"
+   ],
+   "add": [],
+   "reason": "The source gives «duro» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "duro",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "broke, penniless (with little or no money)"
+   }
+  },
+  {
+   "lemma": "bureau",
+   "partOfSpeech": "noun",
+   "gloss": "chest of drawers for clothes",
+   "remove": [
+    "cômodas"
+   ],
+   "add": [
+    {
+     "text": "cómoda",
+     "evidence": {
+      "page": "cómoda",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "chest of drawers"
+     }
+    }
+   ],
+   "reason": "A plural in the Brazilian spelling.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "but",
+   "partOfSpeech": "preposition",
+   "gloss": null,
+   "sense": "Apart from, except (for), excluding.",
+   "remove": [],
+   "add": [
+    {
+     "text": "menos",
+     "evidence": {
+      "page": "menos",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "except; but"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "by",
+   "partOfSpeech": "adverb",
+   "gloss": "along a path",
+   "remove": [
+    "por mim",
+    "por nós"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "call",
+   "partOfSpeech": "noun",
+   "gloss": "prostitution: meeting with a client",
+   "remove": [
+    "programa"
+   ],
+   "add": [],
+   "reason": "The source gives «programa» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "programa",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "trick (act of prostitution; the time that a prostitute spends with a client in exchange for money)"
+   }
+  },
+  {
+   "lemma": "careful",
+   "partOfSpeech": "adjective",
+   "gloss": "cautious",
+   "remove": [
+    "tomar cuidado"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cast",
+   "partOfSpeech": "verb",
+   "gloss": "to throw forcefully",
+   "remove": [
+    "tacar"
+   ],
+   "add": [],
+   "reason": "The source gives «tacar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "tacar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to launch; to cast; to toss (throw forcefully)"
+   }
+  },
+  {
+   "lemma": "cat",
+   "partOfSpeech": "noun",
+   "gloss": "guy, fellow",
+   "remove": [
+    "cara"
+   ],
+   "add": [],
+   "reason": "The source gives «cara» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "cara",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "man, fellow, guy and any adult male"
+   }
+  },
+  {
+   "lemma": "catch a cold",
+   "partOfSpeech": "verb",
+   "gloss": "contract a cold",
+   "remove": [
+    "pegar um resfriado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "caution",
+   "partOfSpeech": "noun",
+   "gloss": "careful attention, prudence",
+   "remove": [
+    "caução"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cheap",
+   "partOfSpeech": "adjective",
+   "gloss": "low and/or reduced in price",
+   "remove": [
+    "barateado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "check out",
+   "partOfSpeech": "verb",
+   "gloss": "To leave in a hurry.",
+   "remove": [
+    "vazar"
+   ],
+   "add": [],
+   "reason": "The source gives «vazar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "vazar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to go away; to leave"
+   }
+  },
+  {
+   "lemma": "Chinese",
+   "partOfSpeech": "adjective",
+   "gloss": "of, from, or relating to China, its people, its culture, or its language",
+   "remove": [
+    "sino"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "club",
+   "partOfSpeech": "noun",
+   "gloss": "establishment that provides staged entertainment",
+   "remove": [
+    "balada"
+   ],
+   "add": [],
+   "reason": "The source gives «balada» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "balada",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "nightclub (a place of recreation, usually open at night, where one can listen to music, dance, have drinks, etc.)"
+   }
+  },
+  {
+   "lemma": "coffee",
+   "partOfSpeech": "noun",
+   "gloss": "plant",
+   "remove": [
+    "pé decafé"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cold",
+   "partOfSpeech": "noun",
+   "gloss": "illness",
+   "remove": [
+    "gripe"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cold",
+   "partOfSpeech": "noun",
+   "gloss": "illness",
+   "remove": [
+    "resfriado"
+   ],
+   "add": [],
+   "reason": "The source gives «resfriado» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "resfriado",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "common cold"
+   }
+  },
+  {
+   "lemma": "come up with",
+   "partOfSpeech": "verb",
+   "gloss": "to invent, create",
+   "remove": [
+    "pensar",
+    "alcançar"
+   ],
+   "add": [
+    {
+     "text": "inventar",
+     "evidence": {
+      "page": "inventar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to invent, devise"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "complete",
+   "partOfSpeech": "adjective",
+   "gloss": "with everything included",
+   "remove": [
+    "totalizado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "connection",
+   "partOfSpeech": "noun",
+   "gloss": "An acquaintance who is useful in a particular scenario, especially in a corrupt or criminal way.",
+   "remove": [
+    "cartucho"
+   ],
+   "add": [],
+   "reason": "The source gives «cartucho» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "cartucho",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "connections"
+   }
+  },
+  {
+   "lemma": "country",
+   "partOfSpeech": "adjective",
+   "gloss": "of, from or pertaining to the countryside (adjective)",
+   "remove": [
+    "grosseiro"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "court",
+   "partOfSpeech": "noun",
+   "gloss": "place for playing the game of tennis and some other ball games",
+   "remove": [
+    "quadra"
+   ],
+   "add": [
+    {
+     "text": "campo",
+     "evidence": {
+      "page": "campo",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "field (large open area, especially one where crops are grown or sports are played)"
+     }
+    }
+   ],
+   "reason": "The source gives «quadra» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "quadra",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "sport venue; court"
+   }
+  },
+  {
+   "lemma": "cover",
+   "partOfSpeech": "noun",
+   "gloss": "cover charge",
+   "remove": [
+    "taxa inclusa"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cover",
+   "partOfSpeech": "noun",
+   "gloss": "setting at a restaurant table",
+   "remove": [
+    "reserva"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "cover",
+   "partOfSpeech": "verb",
+   "gloss": "(music) make a cover version",
+   "remove": [
+    "tampar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "crack",
+   "partOfSpeech": "verb",
+   "gloss": "To make a cracking sound.",
+   "remove": [
+    "rachar"
+   ],
+   "add": [
+    {
+     "text": "estalar",
+     "evidence": {
+      "page": "estalar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to click, snap"
+     }
+    }
+   ],
+   "reason": "«Rachar» is to split; the sound is «estalar».",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "crash",
+   "partOfSpeech": "noun",
+   "gloss": "computer malfunction",
+   "remove": [
+    "colisão"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "crime",
+   "partOfSpeech": "noun",
+   "gloss": "specific act committed in violation of the law",
+   "remove": [
+    "delinquir"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Czech",
+   "partOfSpeech": "noun",
+   "gloss": "A person from the Czech Republic (Czechia) or of Czech descent.",
+   "remove": [
+    "tcheca"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "daily",
+   "partOfSpeech": "noun",
+   "gloss": "cleaner",
+   "remove": [
+    "diarista"
+   ],
+   "add": [],
+   "reason": "The source gives «diarista» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "diarista",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "daily (a cleaner who comes in daily)"
+   }
+  },
+  {
+   "lemma": "deal",
+   "partOfSpeech": "verb",
+   "gloss": "to administer in portions",
+   "remove": [
+    "lidar"
+   ],
+   "add": [
+    {
+     "text": "distribuir",
+     "evidence": {
+      "page": "distribuir",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to distribute (divide something into portions and dispense it)"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "deal",
+   "partOfSpeech": "verb",
+   "gloss": "to trade",
+   "remove": [
+    "trabalhar"
+   ],
+   "add": [
+    {
+     "text": "negociar",
+     "evidence": {
+      "page": "negociar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to negotiate (buy, sell or exchange)"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "die",
+   "partOfSpeech": "verb",
+   "gloss": "to become hated or utterly ignored",
+   "remove": [
+    "odiar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "do",
+   "partOfSpeech": "noun",
+   "gloss": "A syllable used in solfège to represent the first and eighth tonic of a major scale.",
+   "remove": [
+    "penteado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "do you speak English",
+   "partOfSpeech": "phrase",
+   "gloss": "Asks the interlocutor whether or not they are able to speak in the English language.",
+   "remove": [
+    "falas português?"
+   ],
+   "add": [],
+   "reason": "It asks about Portuguese, not English.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "dog",
+   "partOfSpeech": "noun",
+   "gloss": "animal",
+   "remove": [
+    "cachorro"
+   ],
+   "add": [],
+   "reason": "The source gives «cachorro» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "cachorro",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "dog (of any age)"
+   }
+  },
+  {
+   "lemma": "dog",
+   "partOfSpeech": "noun",
+   "gloss": "male canine",
+   "remove": [
+    "cachorro"
+   ],
+   "add": [],
+   "reason": "The source gives «cachorro» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "cachorro",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "dog (of any age)"
+   }
+  },
+  {
+   "lemma": "down",
+   "partOfSpeech": "adverb",
+   "gloss": "away from the city",
+   "remove": [
+    "fora"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "down",
+   "partOfSpeech": "adverb",
+   "gloss": "from a high to a low position, downwards",
+   "remove": [
+    "juso"
+   ],
+   "add": [],
+   "reason": "Out of use: no page of the source gives it as a current word.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "drop",
+   "partOfSpeech": "noun",
+   "gloss": "small, round piece of hard candy",
+   "remove": [],
+   "add": [
+    {
+     "text": "rebuçado",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "rebuçado",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "candy (piece of sweet confectionery)"
+     }
+    }
+   ],
+   "reason": "The word used in Portugal was missing; «dropes» stays unmarked.",
+   "finding": "review-01 #120"
+  },
+  {
+   "lemma": "Dutch",
+   "partOfSpeech": "noun",
+   "gloss": "the Dutch language",
+   "remove": [
+    "batavo"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "each",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "cada um",
+     "evidence": {
+      "page": "cada um",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "each one (of)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "eat away",
+   "partOfSpeech": "verb",
+   "gloss": "to physically corrode or erode (something) gradually; (figurative) to destroy (something) gradually by an ongoing process",
+   "remove": [],
+   "add": [
+    {
+     "text": "corroer",
+     "evidence": {
+      "page": "corroer",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to corrode, erode"
+     }
+    }
+   ],
+   "reason": "«corroer» was missing. «comer» stays: its page gives \"to corrode; to eat away\".",
+   "finding": "review-01 #63"
+  },
+  {
+   "lemma": "editor",
+   "partOfSpeech": "noun",
+   "gloss": "newspaper editor",
+   "remove": [
+    "jornalista"
+   ],
+   "add": [
+    {
+     "text": "redator",
+     "evidence": {
+      "page": "redator",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "editor"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "else",
+   "partOfSpeech": "adverb",
+   "gloss": "Otherwise, if not.",
+   "remove": [
+    "em vez de",
+    "além disso"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "end up",
+   "partOfSpeech": "verb",
+   "gloss": "come to a final place, condition, or situation, sometimes unplanned or unexpected",
+   "remove": [
+    "resultante"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "enforcement",
+   "partOfSpeech": "noun",
+   "gloss": "act of enforcing; compulsion",
+   "remove": [
+    "observação"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Estonia",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Estónia",
+     "evidence": {
+      "page": "Estónia",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "Estonia (a country in northeastern Europe, on the southeastern coast of the Baltic Sea; official name: República da Estónia; capital: Taline)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "exercise",
+   "partOfSpeech": "verb",
+   "gloss": "take action, enforce",
+   "remove": [
+    "proceder"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "expect",
+   "partOfSpeech": "verb",
+   "gloss": "to look for, look forward to, anticipate",
+   "remove": [
+    "predizer"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "fabric",
+   "partOfSpeech": "noun",
+   "gloss": "texture of a cloth",
+   "remove": [
+    "tato"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "fall",
+   "partOfSpeech": "verb",
+   "gloss": "be allotted to",
+   "remove": [
+    "falhar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "farm",
+   "partOfSpeech": "noun",
+   "gloss": "place where agricultural activities take place",
+   "remove": [
+    "sítio"
+   ],
+   "add": [],
+   "reason": "The source gives «sítio» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "sítio",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "a farm or rural property, especially a small one"
+   }
+  },
+  {
+   "lemma": "female",
+   "partOfSpeech": "adjective",
+   "gloss": "belonging to the sex that typically produces eggs, or the gender typically associated with it",
+   "remove": [
+    "mulheril",
+    "femeal"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "few",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "poucos",
+     "evidence": {
+      "page": "poucos",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "few (not many things or people)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "fight",
+   "partOfSpeech": "verb",
+   "gloss": "(intransitive) to contend in physical conflict",
+   "remove": [
+    "contra"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "file",
+   "partOfSpeech": "verb",
+   "gloss": "to store computer data",
+   "remove": [
+    "salvar"
+   ],
+   "add": [],
+   "reason": "The source gives «salvar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "salvar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to save (to write a file to disk)"
+   }
+  },
+  {
+   "lemma": "fish",
+   "partOfSpeech": "noun",
+   "gloss": "derogatory slang: woman",
+   "remove": [
+    "rachada"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "flat",
+   "partOfSpeech": "adjective",
+   "gloss": "lower in pitch than it should be",
+   "remove": [
+    "raso"
+   ],
+   "add": [],
+   "reason": "«Raso» is shallow or level; it is not said of a note.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "float",
+   "partOfSpeech": "noun",
+   "gloss": "sort of trowel",
+   "remove": [
+    "broquel"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "following",
+   "partOfSpeech": "preposition",
+   "gloss": null,
+   "sense": "After, subsequent to.",
+   "remove": [],
+   "add": [
+    {
+     "text": "na sequência de",
+     "evidence": {
+      "page": "na sequência de",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "in the wake of; following"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "former",
+   "partOfSpeech": "noun",
+   "gloss": "The first of aforementioned two items.",
+   "remove": [
+    "ex-",
+    "anterior"
+   ],
+   "add": [],
+   "reason": "Filed under the noun by mistake: they translate the adjective.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "get",
+   "partOfSpeech": "verb",
+   "gloss": "To find as an answer.",
+   "remove": [
+    "dar para alguém"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "get",
+   "partOfSpeech": "verb",
+   "gloss": "to obtain",
+   "remove": [
+    "arrumar"
+   ],
+   "add": [],
+   "reason": "The source gives «arrumar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "arrumar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to get, obtain, acquire"
+   }
+  },
+  {
+   "lemma": "gift",
+   "partOfSpeech": "noun",
+   "gloss": "talent or natural ability",
+   "remove": [
+    "mão",
+    "dedo"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "go away",
+   "partOfSpeech": "interjection",
+   "gloss": "A command demanding someone to leave.",
+   "remove": [
+    "cai fora!"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "cai fora",
+    "language": "pt",
+    "partOfSpeech": "intj",
+    "gloss": "piss off! leave! go away!"
+   },
+   "reason": "The source gives «cai fora» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense"
+  },
+  {
+   "lemma": "God forbid",
+   "partOfSpeech": "interjection",
+   "gloss": "indicating that the occurrence of something is very undesirable",
+   "remove": [
+    "Deus me perdoe"
+   ],
+   "add": [],
+   "reason": "It asks for forgiveness; it does not wish that something may not happen.",
+   "finding": "review-01 #74"
+  },
+  {
+   "lemma": "gone",
+   "partOfSpeech": "adjective",
+   "gloss": "Away, having left.",
+   "remove": [
+    "ir-se"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "good evening",
+   "partOfSpeech": "interjection",
+   "gloss": "Used as a greeting in the evening.",
+   "remove": [
+    "boa tarde"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "grade",
+   "partOfSpeech": "noun",
+   "gloss": "performance expressed by a number, letter, or other symbol",
+   "remove": [
+    "conceito"
+   ],
+   "add": [],
+   "reason": "The source gives «conceito» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "conceito",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "a grade expressed as a letter or word"
+   }
+  },
+  {
+   "lemma": "grade",
+   "partOfSpeech": "noun",
+   "gloss": "level of pre-collegiate education",
+   "remove": [
+    "série"
+   ],
+   "add": [],
+   "reason": "The source gives «série» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "série",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "grade (a level of pre-collegiate education)"
+   }
+  },
+  {
+   "lemma": "half",
+   "partOfSpeech": "adjective",
+   "gloss": "consisting of some indefinite portion resembling a half",
+   "remove": [
+    "parte"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "hand",
+   "partOfSpeech": "noun",
+   "gloss": "side; part; direction, either right or left",
+   "remove": [
+    "direção"
+   ],
+   "add": [
+    {
+     "text": "lado",
+     "evidence": {
+      "page": "lado",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "side"
+     }
+    }
+   ],
+   "reason": "\"On the right hand\" is «do lado direito».",
+   "finding": "review-01 #104"
+  },
+  {
+   "lemma": "hand",
+   "partOfSpeech": "noun",
+   "gloss": "servant, laborer, workman, trained for special duty; a performer",
+   "remove": [
+    "mão de obra"
+   ],
+   "add": [
+    {
+     "text": "trabalhador",
+     "evidence": {
+      "page": "trabalhador",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "worker, laborer"
+     }
+    }
+   ],
+   "reason": "A collective (the labour force); the person is a «trabalhador».",
+   "finding": "review-01 #104"
+  },
+  {
+   "lemma": "have",
+   "partOfSpeech": "verb",
+   "gloss": "10. auxiliary used in forming the perfect and the past perfect tenses",
+   "remove": [
+    "with or without the adverb já"
+   ],
+   "add": [],
+   "reason": "Not a translation: text from another field or an example.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "have to",
+   "partOfSpeech": "verb",
+   "gloss": "obligation",
+   "remove": [],
+   "add": [
+    {
+     "text": "ter de",
+     "evidence": {
+      "page": "ter de",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to have to (indicates obligation)"
+     }
+    }
+   ],
+   "reason": "«ter de» was missing, the usual form in Portugal. «haver de» stays: its page gives it as \"indicates duty\".",
+   "finding": "review-01 #56"
+  },
+  {
+   "lemma": "head",
+   "partOfSpeech": "noun",
+   "gloss": "headmaster, headmistress",
+   "remove": [
+    "directora"
+   ],
+   "add": [],
+   "reason": "Pre-reform spelling: its page is the feminine of «director», which the source marks as the spelling before the reform.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "hi",
+   "partOfSpeech": "interjection",
+   "gloss": "friendly, informal greeting",
+   "remove": [
+    "e ai?"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "high",
+   "partOfSpeech": "adjective",
+   "gloss": "slang: under the influence of drugs",
+   "remove": [
+    "lombrado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "high",
+   "partOfSpeech": "adjective",
+   "gloss": "slang: under the influence of drugs",
+   "remove": [
+    "chapado"
+   ],
+   "add": [],
+   "reason": "The source gives «chapado» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "chapado",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "stoned (high on drugs)"
+   }
+  },
+  {
+   "lemma": "him",
+   "partOfSpeech": "pronoun",
+   "gloss": "noteworthy person",
+   "remove": [
+    "o cara",
+    "bom",
+    "bambambã"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "hindrance",
+   "partOfSpeech": "noun",
+   "gloss": "something which hinders",
+   "remove": [
+    "obice"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "history",
+   "partOfSpeech": "noun",
+   "gloss": "record or narrative description of past events",
+   "remove": [
+    "documentário"
+   ],
+   "add": [
+    {
+     "text": "história",
+     "evidence": {
+      "page": "história",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "history"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "hold out",
+   "partOfSpeech": "verb",
+   "gloss": "endure",
+   "remove": [
+    "prevalecer"
+   ],
+   "add": [
+    {
+     "text": "aguentar",
+     "evidence": {
+      "page": "aguentar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to hold out; to hold on"
+     }
+    }
+   ],
+   "reason": "It means \"to prevail\", not \"to endure\".",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "honor",
+   "partOfSpeech": "noun",
+   "gloss": "recognition of importance or spiritual value; respect",
+   "remove": [
+    "honor"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "hot",
+   "partOfSpeech": "adjective",
+   "gloss": "slang: physically very attractive",
+   "remove": [
+    "gostoso"
+   ],
+   "add": [],
+   "reason": "The source gives «gostoso» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "gostoso",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "attractive, hot, sexy"
+   }
+  },
+  {
+   "lemma": "how are you",
+   "partOfSpeech": "phrase",
+   "gloss": "greeting",
+   "remove": [
+    "como vai? como está?"
+   ],
+   "add": [],
+   "reason": "Not a translation: text from another field or an example.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "how are you",
+   "partOfSpeech": "phrase",
+   "gloss": "greeting",
+   "remove": [
+    "como você vai?"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "você",
+    "language": "pt",
+    "partOfSpeech": "pron",
+    "gloss": "second-person singular personal pronoun, formal or informal in Brazil, formal or semi-formal in Portugal; you"
+   },
+   "reason": "«você» is formal or semi-formal in Portugal (its page says so), and this is an everyday greeting.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "how many",
+   "partOfSpeech": "pronoun",
+   "gloss": "what number",
+   "remove": [
+    "quanto"
+   ],
+   "add": [
+    {
+     "text": "quantos",
+     "evidence": {
+      "page": "quantos",
+      "language": "pt",
+      "partOfSpeech": "det",
+      "gloss": "how many; what number"
+     }
+    }
+   ],
+   "reason": "The singular asks for an amount, not a number.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "how old are you",
+   "partOfSpeech": "phrase",
+   "gloss": "what is your age in years",
+   "remove": [
+    "quantos anos você tem?"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "você",
+    "language": "pt",
+    "partOfSpeech": "pron",
+    "gloss": "second-person singular personal pronoun, formal or informal in Brazil, formal or semi-formal in Portugal; you"
+   },
+   "reason": "«você» is formal or semi-formal in Portugal (its page says so), and the question is not. No page of the source gives «quantos anos tens?», so it is not added.",
+   "finding": "review-01 #79"
+  },
+  {
+   "lemma": "I love you",
+   "partOfSpeech": "phrase",
+   "gloss": "affirmation of affection or deep caring",
+   "remove": [
+    "amo você"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "você",
+    "language": "pt",
+    "partOfSpeech": "pron",
+    "gloss": "second-person singular personal pronoun, formal or informal in Brazil, formal or semi-formal in Portugal; you"
+   },
+   "reason": "«você» is formal or semi-formal in Portugal (its page says so), and this is said to family.",
+   "finding": "review-01 #47"
+  },
+  {
+   "lemma": "I love you",
+   "partOfSpeech": "phrase",
+   "gloss": "platonic expression of inclination or liking",
+   "remove": [
+    "gosto de você"
+   ],
+   "add": [],
+   "evidence": {
+    "page": "você",
+    "language": "pt",
+    "partOfSpeech": "pron",
+    "gloss": "second-person singular personal pronoun, formal or informal in Brazil, formal or semi-formal in Portugal; you"
+   },
+   "reason": "«você» is formal or semi-formal in Portugal (its page says so), and this is said to a friend.",
+   "finding": "review-01 #47"
+  },
+  {
+   "lemma": "idle",
+   "partOfSpeech": "adjective",
+   "gloss": "not turned to appropriate use, not occupied, of time with little activity",
+   "remove": [
+    "inapropriado",
+    "inutilizável"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "in case",
+   "partOfSpeech": "conjunction",
+   "gloss": "because event X might occur",
+   "remove": [
+    "para caso"
+   ],
+   "add": [],
+   "reason": "Not a lexical unit: the parts do not mean this in Portuguese.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "in case of",
+   "partOfSpeech": "preposition",
+   "gloss": "If there should be.",
+   "remove": [
+    "caso"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "in order to",
+   "partOfSpeech": "conjunction",
+   "gloss": "before an infinitive: As a means of achieving the specified end; to.",
+   "remove": [
+    "a fim de que"
+   ],
+   "add": [
+    {
+     "text": "a fim de",
+     "evidence": {
+      "page": "a fim de",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "in order to (for the purpose of)"
+     }
+    },
+    {
+     "text": "para",
+     "evidence": {
+      "page": "para",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "to; so; in order to (indicates purpose)"
+     }
+    }
+   ],
+   "reason": "It needs a whole clause; before an infinitive it is «a fim de» or «para».",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "inasmuch as",
+   "partOfSpeech": "conjunction",
+   "gloss": "to the extent that",
+   "remove": [
+    "no que",
+    "quando"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Indian",
+   "partOfSpeech": "adjective",
+   "gloss": "of India",
+   "remove": [
+    "hindu"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Indian",
+   "partOfSpeech": "noun",
+   "gloss": "a person from India",
+   "remove": [
+    "hindu"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "input",
+   "partOfSpeech": "verb",
+   "gloss": "To enter data.",
+   "remove": [
+    "entrar"
+   ],
+   "add": [
+    {
+     "text": "introduzir",
+     "evidence": {
+      "page": "enter",
+      "language": "en",
+      "partOfSpeech": "verb",
+      "gloss": "to type into a computer"
+     }
+    },
+    {
+     "text": "inserir",
+     "evidence": {
+      "page": "enter",
+      "language": "en",
+      "partOfSpeech": "verb",
+      "gloss": "to type into a computer"
+     }
+    }
+   ],
+   "reason": "«entrar» is to go in; data are «introduzidos» or «inseridos».",
+   "finding": "review-01 #145"
+  },
+  {
+   "lemma": "insofar as",
+   "partOfSpeech": "conjunction",
+   "gloss": "To the extent that.",
+   "remove": [
+    "enquanto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Iran",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Irão",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "Irão",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "European Portuguese standard form of Irã: Iran (a country in West Asia; official name: República Islâmica do Irão; capital: Teerão)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "iron",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "sense": "A tool or appliance made of metal, which is heated and then used to transfer heat to something else; most often a thick piece of metal fitted with a handle and having a flat, roughly triangular bottom, which is heated and used to press wrinkles from clothing, and now usually containing an electrical heating apparatus.",
+   "remove": [],
+   "add": [
+    {
+     "text": "ferro de engomar",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "ferro de engomar",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "iron (for pressing clothes)"
+     }
+    },
+    {
+     "text": "ferro",
+     "evidence": {
+      "page": "ferro",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "iron (appliance for pressing clothes)"
+     }
+    }
+   ],
+   "reason": "The appliance had no translation.",
+   "finding": "review-01 #93"
+  },
+  {
+   "lemma": "Italian",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [
+    "itálico"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Italian",
+   "partOfSpeech": "noun",
+   "gloss": "person from Italy",
+   "remove": [
+    "itálico"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Ivory Coast",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Costa do Marfim",
+     "evidence": {
+      "page": "Costa do Marfim",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "Ivory Coast, Côte d'Ivoire (a country in West Africa)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "jack",
+   "partOfSpeech": "noun",
+   "gloss": "surface mounted connector",
+   "remove": [
+    "soquete"
+   ],
+   "add": [],
+   "reason": "The source gives «soquete» with this meaning in Brazil alone.",
+   "finding": "review-01 #125",
+   "evidence": {
+    "page": "soquete",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "socket (computing interprocess communication channel)"
+   }
+  },
+  {
+   "lemma": "jack",
+   "partOfSpeech": "noun",
+   "gloss": "female ended electrical connector",
+   "remove": [
+    "soquete"
+   ],
+   "add": [],
+   "reason": "The source gives «soquete» with this meaning in Brazil alone.",
+   "finding": "review-01 #125",
+   "evidence": {
+    "page": "soquete",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "a light-bulb socket"
+   }
+  },
+  {
+   "lemma": "john",
+   "partOfSpeech": "noun",
+   "gloss": "prostitute's client",
+   "remove": [
+    "cabrito"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "judge",
+   "partOfSpeech": "verb",
+   "gloss": "to criticize or label another person or thing",
+   "remove": [
+    "ter"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "juice",
+   "partOfSpeech": "noun",
+   "gloss": "slang: electricity",
+   "remove": [
+    "vitalidade"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "juice",
+   "partOfSpeech": "noun",
+   "gloss": "liquid resembling juice",
+   "remove": [
+    "suco"
+   ],
+   "add": [
+    {
+     "text": "sumo",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "sumo",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "juice"
+     }
+    }
+   ],
+   "reason": "The source gives «suco» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "suco",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "juice (liquid from a plant, especially a fruit)"
+   }
+  },
+  {
+   "lemma": "key",
+   "partOfSpeech": "noun",
+   "gloss": "scale of musical notes",
+   "remove": [
+    "clave"
+   ],
+   "add": [
+    {
+     "text": "tonalidade",
+     "evidence": {
+      "page": "tonalidade",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "tonality, tone, shade, hue"
+     }
+    },
+    {
+     "text": "tom",
+     "evidence": {
+      "page": "tom",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "key"
+     }
+    }
+   ],
+   "evidence": {
+    "page": "clave",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "clef (symbol)"
+   },
+   "reason": "«clave» is the clef (its page: \"clef (symbol)\"); the scale is the «tonalidade» or the «tom».",
+   "finding": "review-01 #119"
+  },
+  {
+   "lemma": "know",
+   "partOfSpeech": "verb",
+   "gloss": "be informed about",
+   "remove": [
+    "aperceber-se"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "later",
+   "partOfSpeech": "adjective",
+   "gloss": "At some time in the future.",
+   "remove": [
+    "mais atrasado"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "later",
+   "partOfSpeech": "adverb",
+   "gloss": "more late",
+   "remove": [
+    "mais atrasado"
+   ],
+   "add": [
+    {
+     "text": "mais tarde",
+     "evidence": {
+      "page": "mais tarde",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "later"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "left",
+   "partOfSpeech": "adjective",
+   "gloss": "leftover, remaining",
+   "remove": [
+    "sobrar",
+    "restar"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "left",
+   "partOfSpeech": "adverb",
+   "gloss": "Towards the left side.",
+   "remove": [
+    "sestro"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "left",
+   "partOfSpeech": "adverb",
+   "gloss": "Towards the left side.",
+   "remove": [
+    "esquerdo"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "leg",
+   "partOfSpeech": "noun",
+   "gloss": "part of garment covering the leg",
+   "remove": [
+    "calça"
+   ],
+   "add": [
+    {
+     "text": "perna",
+     "evidence": {
+      "page": "perna",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "leg (part of garment)"
+     }
+    }
+   ],
+   "reason": "The whole garment; its leg is the «perna».",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "lest",
+   "partOfSpeech": "conjunction",
+   "gloss": "for fear that",
+   "remove": [
+    "para que"
+   ],
+   "add": [],
+   "reason": "It says the opposite without «não»; «a fim de que ... não» stays.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "let",
+   "partOfSpeech": "verb",
+   "gloss": "allow",
+   "remove": [
+    "ir"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "like",
+   "partOfSpeech": "conjunction",
+   "gloss": null,
+   "sense": "As, the way.",
+   "remove": [],
+   "add": [
+    {
+     "text": "como",
+     "evidence": {
+      "page": "como",
+      "language": "pt",
+      "partOfSpeech": "conj",
+      "gloss": "like; as (in the same way that; according to what)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "like",
+   "partOfSpeech": "noun",
+   "gloss": "Internet interaction",
+   "remove": [
+    "curtida"
+   ],
+   "add": [],
+   "reason": "The source gives «curtida» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "curtida",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "like (Internet interaction)"
+   }
+  },
+  {
+   "lemma": "like",
+   "partOfSpeech": "noun",
+   "gloss": "Internet interaction",
+   "remove": [
+    "joinha"
+   ],
+   "add": [],
+   "reason": "The source gives «joinha» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "joinha",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "like (Internet interaction)"
+   }
+  },
+  {
+   "lemma": "likely",
+   "partOfSpeech": "adjective",
+   "gloss": "Plausible; within the realm of credibility.",
+   "remove": [
+    "verossímel"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "log out",
+   "partOfSpeech": "verb",
+   "gloss": "to exit an account in a computing system",
+   "remove": [
+    "deslogar"
+   ],
+   "add": [],
+   "reason": "The source gives «deslogar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "deslogar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to log out (to exit an account in a computing system)"
+   }
+  },
+  {
+   "lemma": "long",
+   "partOfSpeech": "adverb",
+   "gloss": "for a long duration",
+   "remove": [
+    "demorar"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "maintenance",
+   "partOfSpeech": "noun",
+   "gloss": "process of keeping an organism alive",
+   "remove": [
+    "mantimento"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "make out",
+   "partOfSpeech": "verb",
+   "gloss": "To engage in heavy petting or sexual intercourse.",
+   "remove": [
+    "atracar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "many",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "muitos",
+     "evidence": {
+      "page": "muitos",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "masculine plural of muito"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "mark",
+   "partOfSpeech": "verb",
+   "gloss": "indicate the correctness of and give a score to (a school assignment, exam answers, etc.)",
+   "remove": [
+    "nota"
+   ],
+   "add": [
+    {
+     "text": "corrigir",
+     "evidence": {
+      "page": "corrigir",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to correct"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "market",
+   "partOfSpeech": "noun",
+   "gloss": "total sum of trading",
+   "remove": [
+    "compra"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "market",
+   "partOfSpeech": "verb",
+   "gloss": "to make available and promote",
+   "remove": [
+    "mercar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "mass",
+   "partOfSpeech": "verb",
+   "gloss": "To celebrate mass.",
+   "remove": [
+    "missar"
+   ],
+   "add": [],
+   "reason": "Out of use: its page marks it archaic or obsolete.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "master",
+   "partOfSpeech": "noun",
+   "gloss": "master's degree",
+   "remove": [
+    "mestre"
+   ],
+   "add": [
+    {
+     "text": "mestrado",
+     "evidence": {
+      "page": "mestrado",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "master's degree"
+     }
+    }
+   ],
+   "reason": "«Mestre» is the person who holds the degree; the degree is the «mestrado».",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "medium",
+   "partOfSpeech": "noun",
+   "gloss": "means, channel or agency by which an aim is achieved",
+   "remove": [
+    "mediador"
+   ],
+   "add": [
+    {
+     "text": "meio",
+     "evidence": {
+      "page": "meio",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "way, mean (method by which something is done)"
+     }
+    }
+   ],
+   "reason": "A person who mediates; the means is the «meio».",
+   "finding": "review-01 #133"
+  },
+  {
+   "lemma": "medium",
+   "partOfSpeech": "noun",
+   "gloss": "nutrient solution for the growth of cells in vitro",
+   "remove": [
+    "médio"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "membership",
+   "partOfSpeech": "noun",
+   "gloss": "body of members",
+   "remove": [
+    "corpo do membro"
+   ],
+   "add": [],
+   "reason": "Not a lexical unit: the parts do not mean this in Portuguese.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "Mirandese",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "mirandês",
+     "evidence": {
+      "page": "mirandês",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "Mirandese (of Miranda do Douro)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "money",
+   "partOfSpeech": "noun",
+   "gloss": "means of exchange and measure of value",
+   "remove": [
+    "grana"
+   ],
+   "add": [],
+   "reason": "The source gives «grana» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "grana",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "money; cash; dough"
+   }
+  },
+  {
+   "lemma": "much",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "muito",
+     "evidence": {
+      "page": "muito",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "much; many; a lot; lots"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "name",
+   "partOfSpeech": "verb",
+   "gloss": "To mention, specify.",
+   "remove": [
+    "escolher"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "neither",
+   "partOfSpeech": "conjunction",
+   "gloss": "Not either (used with nor).",
+   "remove": [
+    "nem X nem Y"
+   ],
+   "add": [
+    {
+     "text": "nem",
+     "evidence": {
+      "page": "nem",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "neither … nor"
+     }
+    }
+   ],
+   "reason": "Not a translation: text from another field or an example.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "nevertheless",
+   "partOfSpeech": "adverb",
+   "gloss": "In spite of what preceded; yet.",
+   "remove": [
+    "apesar de"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "next",
+   "partOfSpeech": "adjective",
+   "gloss": "being closer to the present location than all other items",
+   "remove": [
+    "perto"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "next",
+   "partOfSpeech": "adverb",
+   "gloss": null,
+   "remove": [
+    "perto",
+    "seguinte"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "next",
+   "partOfSpeech": "determiner",
+   "gloss": null,
+   "sense": "Denotes the one immediately following the current or most recent one.",
+   "remove": [],
+   "add": [
+    {
+     "text": "próximo",
+     "evidence": {
+      "page": "próximo",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "next"
+     }
+    },
+    {
+     "text": "seguinte",
+     "evidence": {
+      "page": "seguinte",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "next (following in a sequence)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "no",
+   "partOfSpeech": "determiner",
+   "gloss": "used to show an activity is forbidden",
+   "remove": [
+    "sem"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "no",
+   "partOfSpeech": "particle",
+   "gloss": "used to show agreement with a negative question (in some languages this response is the usual word for \"yes\")",
+   "remove": [
+    "né"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "nobody",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "ninguém",
+     "evidence": {
+      "page": "ninguém",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "no one; nobody (not one person)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "noise",
+   "partOfSpeech": "noun",
+   "gloss": "various sounds, usually unwanted",
+   "remove": [
+    "estrépido"
+   ],
+   "add": [
+    {
+     "text": "estrépito",
+     "evidence": {
+      "page": "estrépito",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "din; cacophony"
+     }
+    }
+   ],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "nope",
+   "partOfSpeech": "particle",
+   "gloss": "No.",
+   "remove": [
+    "nem"
+   ],
+   "add": [
+    {
+     "text": "não",
+     "evidence": {
+      "page": "não",
+      "language": "pt",
+      "partOfSpeech": "intj",
+      "gloss": "no (used to show disagreement or negation)"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "object",
+   "partOfSpeech": "noun",
+   "gloss": "4. person or thing to which an emotion is directed",
+   "remove": [
+    "objetivo"
+   ],
+   "add": [
+    {
+     "text": "objeto",
+     "evidence": {
+      "page": "objeto",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "that to which emotions or an action is directed towards"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "octillion",
+   "partOfSpeech": "numeral",
+   "gloss": "a thousand trillion trillion, 10",
+   "remove": [
+    "octilhão"
+   ],
+   "add": [],
+   "reason": "Its page gives 10²⁷ (short scale) and the Portuguese one has another value; the gloss of the source lost its exponent.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "officer",
+   "partOfSpeech": "noun",
+   "gloss": "contraction of the term \"commissioned officer\"",
+   "remove": [
+    "executor"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "often",
+   "partOfSpeech": "adverb",
+   "gloss": "Frequently; many times on different occasions.",
+   "remove": [
+    "seguido"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "on",
+   "partOfSpeech": "adjective",
+   "gloss": "destined",
+   "remove": [
+    "destinar"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "once again",
+   "partOfSpeech": "adverb",
+   "gloss": "Again, once more, one more time.",
+   "remove": [
+    "denovo"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "one",
+   "partOfSpeech": "numeral",
+   "gloss": "cardinal number 1",
+   "remove": [],
+   "add": [
+    {
+     "text": "uma",
+     "evidence": {
+      "page": "uma",
+      "language": "pt",
+      "partOfSpeech": "num",
+      "gloss": "feminine of um"
+     }
+    }
+   ],
+   "reason": "The feminine was missing.",
+   "finding": "review-01 #27"
+  },
+  {
+   "lemma": "one",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "sense": "One thing (among a group of others); one member of a group.",
+   "remove": [],
+   "add": [
+    {
+     "text": "um",
+     "evidence": {
+      "page": "um",
+      "language": "pt",
+      "partOfSpeech": "pron",
+      "gloss": "element(s) of a previously mentioned class: one; some (in the plural)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "only",
+   "partOfSpeech": "adverb",
+   "gloss": null,
+   "sense": "Without others or anything further; exclusively.",
+   "remove": [],
+   "add": [
+    {
+     "text": "só",
+     "evidence": {
+      "page": "só",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "only; just (indicates that no other action is/was/will be performed)"
+     }
+    }
+   ],
+   "reason": "The everyday word was missing.",
+   "finding": "review-01 #30"
+  },
+  {
+   "lemma": "only",
+   "partOfSpeech": "adverb",
+   "gloss": "no more than",
+   "remove": [],
+   "add": [
+    {
+     "text": "só",
+     "evidence": {
+      "page": "só",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "only; just (no more than)"
+     }
+    }
+   ],
+   "reason": "The everyday word was missing.",
+   "finding": "review-01 #30"
+  },
+  {
+   "lemma": "opposite",
+   "partOfSpeech": "adverb",
+   "gloss": "In an opposite position.",
+   "remove": [
+    "oposto"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "otherwise",
+   "partOfSpeech": "adverb",
+   "gloss": "Differently, in another way.",
+   "remove": [
+    "diferente"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "party",
+   "partOfSpeech": "noun",
+   "gloss": "social gathering",
+   "remove": [
+    "balada"
+   ],
+   "add": [],
+   "reason": "The source gives «balada» with this meaning in Brazil alone.",
+   "finding": "review-01 #128",
+   "evidence": {
+    "page": "balada",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "nightclub (a place of recreation, usually open at night, where one can listen to music, dance, have drinks, etc.)"
+   }
+  },
+  {
+   "lemma": "path",
+   "partOfSpeech": "noun",
+   "gloss": "computing: a specification for a location within a hierarchical or tree-like structure",
+   "remove": [
+    "endereço"
+   ],
+   "add": [
+    {
+     "text": "caminho",
+     "evidence": {
+      "page": "caminho",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "path"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "penny",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "sense": "In the United Kingdom, a unit of currency worth ¹⁄₁₀₀ of a pound sterling, or a copper coin worth this amount. Abbreviation: p.",
+   "remove": [],
+   "add": [
+    {
+     "text": "péni",
+     "evidence": {
+      "page": "péni",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "penny (1/100 of a pound sterling or British pound)"
+     }
+    }
+   ],
+   "reason": "«pêni» is the Brazilian spelling; «péni» was written with a bracket, which the build does not read.",
+   "finding": "owner: penny"
+  },
+  {
+   "lemma": "piece",
+   "partOfSpeech": "noun",
+   "gloss": "single item belonging to a class of similar items",
+   "remove": [
+    "parte"
+   ],
+   "add": [
+    {
+     "text": "peça",
+     "evidence": {
+      "page": "peça",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "piece (single item belonging to a class of similar items)"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "plate",
+   "partOfSpeech": "noun",
+   "gloss": "vehicle license plate",
+   "remove": [
+    "placa"
+   ],
+   "add": [
+    {
+     "text": "matrícula",
+     "evidence": {
+      "page": "matrícula",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "number plate, license plate"
+     }
+    }
+   ],
+   "reason": "The source gives «placa» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "placa",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "license plate"
+   }
+  },
+  {
+   "lemma": "please",
+   "partOfSpeech": "verb",
+   "gloss": "to make happy or satisfy",
+   "remove": [
+    "prazer"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "point",
+   "partOfSpeech": "noun",
+   "gloss": "tiny amount of time",
+   "remove": [
+    "milésimo"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "post",
+   "partOfSpeech": "noun",
+   "gloss": "method of delivering mail",
+   "remove": [
+    "postagem"
+   ],
+   "add": [],
+   "reason": "The source gives «postagem» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "postagem",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "the act of posting mail"
+   }
+  },
+  {
+   "lemma": "prick",
+   "partOfSpeech": "noun",
+   "gloss": "(slang) a penis",
+   "remove": [
+    "pica"
+   ],
+   "add": [],
+   "reason": "The source gives «pica» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "pica",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "dick; prick; penis"
+   }
+  },
+  {
+   "lemma": "proof",
+   "partOfSpeech": "noun",
+   "gloss": "quality or state of having been proved or tried",
+   "remove": [
+    "provado"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "put out",
+   "partOfSpeech": "verb",
+   "gloss": "to consent to sex",
+   "remove": [
+    "dar"
+   ],
+   "add": [],
+   "reason": "The source gives «dar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "dar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to put out, to allow to be sexually penetrated"
+   }
+  },
+  {
+   "lemma": "queer",
+   "partOfSpeech": "adjective",
+   "gloss": "slang: of sexual or gender minorities",
+   "remove": [
+    "panilas",
+    "panisga",
+    "abafa-palhinha",
+    "borboleta"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "race",
+   "partOfSpeech": "noun",
+   "gloss": "a group of organisms distinguished by common characteristics",
+   "remove": [
+    "categoria"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "raise",
+   "partOfSpeech": "noun",
+   "gloss": "shoulder excercise",
+   "remove": [
+    "agachamento"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "rather than",
+   "partOfSpeech": "preposition",
+   "gloss": "Instead of; in preference to.",
+   "remove": [
+    "a"
+   ],
+   "add": [
+    {
+     "text": "em vez de",
+     "evidence": {
+      "page": "em vez de",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "instead of; in lieu of; in place of; rather than"
+     }
+    }
+   ],
+   "reason": "Only after «preferir»: it does not translate the preposition.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "really",
+   "partOfSpeech": "interjection",
+   "gloss": "indicating surprise at, or requesting confirmation of, some new information",
+   "remove": [],
+   "add": [
+    {
+     "text": "a sério",
+     "evidence": {
+      "page": "a sério",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "seriously; really"
+     }
+    }
+   ],
+   "reason": "The European Portuguese expression was missing. «sério?» stays unmarked: its page gives it no region.",
+   "finding": "review-01 #35"
+  },
+  {
+   "lemma": "red",
+   "partOfSpeech": "noun",
+   "gloss": "colour",
+   "remove": [
+    "vermelha",
+    "rubra"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "release",
+   "partOfSpeech": "noun",
+   "gloss": "event of setting free",
+   "remove": [
+    "libertar",
+    "liberar"
+   ],
+   "add": [
+    {
+     "text": "libertação",
+     "evidence": {
+      "page": "libertação",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "release, liberation"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "resist",
+   "partOfSpeech": "verb",
+   "gloss": "to oppose",
+   "remove": [
+    "abster"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "ring",
+   "partOfSpeech": "noun",
+   "gloss": "algebra: an algebraic structure",
+   "remove": [
+    "conjunto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "river",
+   "partOfSpeech": "noun",
+   "gloss": "large stream which drains a landmass",
+   "remove": [
+    "flume"
+   ],
+   "add": [],
+   "reason": "Out of use: its page marks it archaic or obsolete.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "rose",
+   "partOfSpeech": "noun",
+   "gloss": "flower",
+   "remove": [
+    "craveiro"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "rose",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "cravina"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "rose",
+   "partOfSpeech": "noun",
+   "gloss": "color",
+   "remove": [
+    "cravo",
+    "cor de rosa"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "rubber",
+   "partOfSpeech": "noun",
+   "gloss": "condom",
+   "remove": [
+    "camisinha"
+   ],
+   "add": [],
+   "reason": "The source gives «camisinha» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "camisinha",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "condom"
+   }
+  },
+  {
+   "lemma": "run",
+   "partOfSpeech": "noun",
+   "gloss": "fast gallop",
+   "remove": [
+    "galopar"
+   ],
+   "add": [
+    {
+     "text": "galope",
+     "evidence": {
+      "page": "galope",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "gallop (fastest gait of a horse)"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "said",
+   "partOfSpeech": "determiner",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "dito",
+     "evidence": {
+      "page": "dito",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "said (mentioned earlier)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "say",
+   "partOfSpeech": "verb",
+   "gloss": "to say, to tell",
+   "remove": [
+    "dire"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "section",
+   "partOfSpeech": "noun",
+   "gloss": "science: thin slice of material",
+   "remove": [
+    "seção"
+   ],
+   "add": [
+    {
+     "text": "secção",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "secção",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "European Portuguese standard form of seção"
+     }
+    }
+   ],
+   "reason": "The European spelling is «secção», as in the other glosses.",
+   "finding": "review-01 #49"
+  },
+  {
+   "lemma": "see",
+   "partOfSpeech": "interjection",
+   "gloss": "Introducing an explanation.",
+   "remove": [
+    "veja só"
+   ],
+   "add": [],
+   "reason": "It calls attention to something surprising; here the word introduces an explanation. No page of the source gives an equivalent.",
+   "finding": "review-01 #99"
+  },
+  {
+   "lemma": "see",
+   "partOfSpeech": "verb",
+   "gloss": "perceive with the eyes",
+   "remove": [
+    "olhar"
+   ],
+   "add": [],
+   "reason": "«Olhar» is to look; its page does not give \"to see\".",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "see you later",
+   "partOfSpeech": "phrase",
+   "gloss": "A phrase used at parting, and not necessarily implying that the person being addressed will be seen later by the speaker.",
+   "remove": [
+    "até mais"
+   ],
+   "add": [],
+   "reason": "The source gives «até mais» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "até mais",
+    "language": "pt",
+    "partOfSpeech": "phrase",
+    "gloss": "see you later (a farewell)"
+   }
+  },
+  {
+   "lemma": "set",
+   "partOfSpeech": "verb",
+   "gloss": "to compile, to make (a crossword)",
+   "remove": [
+    "completar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "set",
+   "partOfSpeech": "verb",
+   "gloss": "to solidify",
+   "remove": [
+    "solidificarse"
+   ],
+   "add": [
+    {
+     "text": "solidificar",
+     "evidence": {
+      "page": "solidificar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to solidify (to become solid)"
+     }
+    }
+   ],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "set off",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "sense": "To leave; to set out; to begin a journey or trip.",
+   "remove": [],
+   "add": [
+    {
+     "text": "partir",
+     "evidence": {
+      "page": "partir",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to depart; to leave; to go away"
+     }
+    }
+   ],
+   "reason": "The main meaning had no translation.",
+   "finding": "review-01 #67"
+  },
+  {
+   "lemma": "set off",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "sense": "To begin; to cause; to initiate.",
+   "remove": [],
+   "add": [
+    {
+     "text": "desencadear",
+     "evidence": {
+      "page": "desencadear",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to trigger (to initiate something; to spark a response)"
+     }
+    }
+   ],
+   "reason": "The main meaning had no translation.",
+   "finding": "review-01 #67"
+  },
+  {
+   "lemma": "set on fire",
+   "partOfSpeech": "verb",
+   "gloss": "arouse passionate feelings in",
+   "remove": [
+    "acalentar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "settlement",
+   "partOfSpeech": "noun",
+   "gloss": "The state of being settled.",
+   "remove": [
+    "estabelecer"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "several",
+   "partOfSpeech": "determiner",
+   "gloss": "Consisting of a number more than one (especially, more than two) but not very many.",
+   "remove": [
+    "distinto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "sex",
+   "partOfSpeech": "noun",
+   "gloss": "act of sexual intercourse",
+   "remove": [
+    "transa"
+   ],
+   "add": [],
+   "reason": "The source gives «transa» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "transa",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "sex (an act of sexual intercourse)"
+   }
+  },
+  {
+   "lemma": "sextillion",
+   "partOfSpeech": "numeral",
+   "gloss": null,
+   "remove": [
+    "sextilhão"
+   ],
+   "add": [],
+   "reason": "The source gives «sextilhão» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "sextilhão",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "sextillion (10²¹)"
+   }
+  },
+  {
+   "lemma": "shall",
+   "partOfSpeech": "verb",
+   "gloss": "indicating determination or obligation",
+   "remove": [
+    "precisar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "sharp",
+   "partOfSpeech": "adjective",
+   "gloss": "Illegal or dishonest.",
+   "remove": [
+    "injusto"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "side",
+   "partOfSpeech": "verb",
+   "gloss": "ally oneself",
+   "remove": [
+    "tomar parte"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "single",
+   "partOfSpeech": "adjective",
+   "gloss": "not accompanied by anything else",
+   "remove": [
+    "particular"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "sir",
+   "partOfSpeech": "noun",
+   "gloss": "title of a nobleman",
+   "remove": [
+    "dona"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "so that",
+   "partOfSpeech": "conjunction",
+   "gloss": "in order to",
+   "remove": [
+    "em tal guisa que"
+   ],
+   "add": [],
+   "reason": "Not a lexical unit: the parts do not mean this in Portuguese.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "sort",
+   "partOfSpeech": "verb",
+   "gloss": "separate according to certain criteria",
+   "remove": [
+    "coar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "speed",
+   "partOfSpeech": "noun",
+   "gloss": "slang: amphetamine",
+   "remove": [
+    "meta"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "square",
+   "partOfSpeech": "noun",
+   "gloss": "the # symbol on a telephone",
+   "remove": [],
+   "add": [
+    {
+     "text": "cardinal",
+     "evidence": {
+      "page": "cardinal",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "hash (the # symbol)"
+     }
+    }
+   ],
+   "reason": "The word used in Portugal was missing; «cerquilha» stays unmarked.",
+   "finding": "review-01 #113"
+  },
+  {
+   "lemma": "stand up",
+   "partOfSpeech": "verb",
+   "gloss": "rise from a sitting position",
+   "remove": [
+    "levantar"
+   ],
+   "add": [
+    {
+     "text": "levantar-se",
+     "evidence": {
+      "page": "arise",
+      "language": "en",
+      "partOfSpeech": "verb",
+      "gloss": "get up, stand up"
+     }
+    },
+    {
+     "text": "pôr-se de pé",
+     "evidence": {
+      "page": "get up",
+      "language": "en",
+      "partOfSpeech": "verb",
+      "gloss": "to move to a standing position"
+     }
+    }
+   ],
+   "reason": "To rise is the pronominal verb; «levantar» alone is to lift something.",
+   "finding": "review-01 #51"
+  },
+  {
+   "lemma": "staple",
+   "partOfSpeech": "noun",
+   "gloss": "wire fastener used to secure stacks of paper",
+   "remove": [
+    "grampo"
+   ],
+   "add": [
+    {
+     "text": "agrafo",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "agrafo",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "staple (wire fastener used to secure stacks of paper)"
+     }
+    }
+   ],
+   "reason": "The source gives «grampo» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "grampo",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "clip, staple, holdfast (U-shaped)"
+   }
+  },
+  {
+   "lemma": "step",
+   "partOfSpeech": "noun",
+   "gloss": "manner of walking",
+   "remove": [
+    "porte"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "stock",
+   "partOfSpeech": "noun",
+   "gloss": "store of goods for sale",
+   "remove": [
+    "estoque"
+   ],
+   "add": [],
+   "reason": "The source gives «estoque» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "estoque",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "stockpile (supply for future use)"
+   }
+  },
+  {
+   "lemma": "straight",
+   "partOfSpeech": "adjective",
+   "gloss": "conventional",
+   "remove": [
+    "almofadinha"
+   ],
+   "add": [],
+   "reason": "The source gives «almofadinha» with this meaning in Brazil alone.",
+   "finding": "review-01 #112",
+   "evidence": {
+    "page": "almofadinha",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "dandy (a man very concerned about his physical appearance, mannerisms, refined language, etc.)"
+   }
+  },
+  {
+   "lemma": "straight",
+   "partOfSpeech": "adjective",
+   "gloss": "conventional",
+   "remove": [
+    "coxinha"
+   ],
+   "add": [],
+   "reason": "The source gives «coxinha» with this meaning in Brazil alone.",
+   "finding": "review-01 #112",
+   "evidence": {
+    "page": "coxinha",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "reactionary, conservative"
+   }
+  },
+  {
+   "lemma": "straight",
+   "partOfSpeech": "adjective",
+   "gloss": "conventional",
+   "remove": [
+    "careta"
+   ],
+   "add": [],
+   "reason": "The source gives «careta» with this meaning in Brazil alone.",
+   "finding": "review-01 #112",
+   "evidence": {
+    "page": "careta",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "straightedge (avoiding drugs)"
+   }
+  },
+  {
+   "lemma": "strike",
+   "partOfSpeech": "verb",
+   "gloss": "nautical: to surrender",
+   "remove": [
+    "parecer"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "strike",
+   "partOfSpeech": "verb",
+   "gloss": "nautical: to surrender",
+   "remove": [
+    "impressionar"
+   ],
+   "add": [],
+   "reason": "Filed one line too low: it belongs to the gloss \"to impress\".",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "strike",
+   "partOfSpeech": "verb",
+   "gloss": "to impress, seem, appear",
+   "remove": [],
+   "add": [
+    {
+     "text": "impressionar",
+     "evidence": {
+      "page": "impressionar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to impress"
+     }
+    }
+   ],
+   "reason": "«impressionar» was filed under the next gloss.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "such is life",
+   "partOfSpeech": "phrase",
+   "gloss": "Used to express the acceptance of misfortune in one's life.",
+   "remove": [
+    "é foda"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "suffice",
+   "partOfSpeech": "verb",
+   "gloss": "furnish",
+   "remove": [
+    "suplementar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "sufficient",
+   "partOfSpeech": "determiner",
+   "gloss": null,
+   "sense": "An adequate quantity of; enough.",
+   "remove": [],
+   "add": [
+    {
+     "text": "suficiente",
+     "evidence": {
+      "page": "suficiente",
+      "language": "pt",
+      "partOfSpeech": "adj",
+      "gloss": "sufficient; enough"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "Tajikistan",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Tajiquistão",
+     "evidence": {
+      "page": "Tajiquistão",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "Tajikistan (a country in Central Asia)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "take",
+   "partOfSpeech": "verb",
+   "gloss": "To have sex with.",
+   "remove": [
+    "violar",
+    "violentar"
+   ],
+   "add": [],
+   "reason": "Both mean to rape; the gloss is only \"to have sex with\".",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "take away",
+   "partOfSpeech": "verb",
+   "gloss": "To remove something, either material or abstract, so that a person no longer has it.",
+   "remove": [
+    "segurar",
+    "reter"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "take back",
+   "partOfSpeech": "verb",
+   "gloss": "to regain possession of something",
+   "remove": [
+    "pegar de volta"
+   ],
+   "add": [
+    {
+     "text": "recuperar",
+     "evidence": {
+      "page": "recuperar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to recover"
+     }
+    }
+   ],
+   "reason": "A word-for-word rendering; the verb is «recuperar».",
+   "finding": "review-01 #68"
+  },
+  {
+   "lemma": "tap",
+   "partOfSpeech": "noun",
+   "gloss": "cylindrical tool used to cut an internal screw thread in a hole",
+   "remove": [
+    "torno"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "teacher",
+   "partOfSpeech": "noun",
+   "gloss": "indication; lesson",
+   "remove": [
+    "ensino"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "than",
+   "partOfSpeech": "conjunction",
+   "gloss": null,
+   "sense": "Used in comparisons, to introduce the basis of comparison.",
+   "remove": [],
+   "add": [
+    {
+     "text": "que",
+     "evidence": {
+      "page": "que",
+      "language": "pt",
+      "partOfSpeech": "conj",
+      "gloss": "than (used in comparisons, to introduce the basis of comparison)"
+     }
+    },
+    {
+     "text": "do que",
+     "evidence": {
+      "page": "do que",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "than (introduces a comparison)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "that",
+   "partOfSpeech": "determiner",
+   "gloss": "The (thing, person, idea, etc) indicated or understood from context, especially if more remote physically, temporally or mentally than one designated as \"this\", or if expressing distinction.",
+   "remove": [
+    "isso",
+    "aquilo"
+   ],
+   "add": [],
+   "reason": "A pronoun: it never goes before a noun.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "then",
+   "partOfSpeech": "adverb",
+   "gloss": "At that time.",
+   "remove": [
+    "entonces"
+   ],
+   "add": [],
+   "reason": "An old and regional word in Portuguese, offered next to «então»; a learner would take it for the Spanish one.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "this",
+   "partOfSpeech": "determiner",
+   "gloss": "the (thing) here",
+   "remove": [
+    "isto"
+   ],
+   "add": [],
+   "reason": "A pronoun: it never goes before a noun.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "this year",
+   "partOfSpeech": "adverb",
+   "gloss": "The current year. (This entry is a translation hub.)",
+   "remove": [
+    "ogano"
+   ],
+   "add": [],
+   "reason": "Out of use: its page marks it archaic or obsolete.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "throughout",
+   "partOfSpeech": "preposition",
+   "gloss": null,
+   "sense": "In every part of; all through.",
+   "remove": [],
+   "add": [
+    {
+     "text": "por",
+     "evidence": {
+      "page": "por",
+      "language": "pt",
+      "partOfSpeech": "prep",
+      "gloss": "throughout (in various parts of)"
+     }
+    }
+   ],
+   "reason": "The source gives no translation on this page; the Portuguese page of the word does.",
+   "finding": "audit: no Portuguese"
+  },
+  {
+   "lemma": "time",
+   "partOfSpeech": "noun",
+   "gloss": "person's experiences or biography",
+   "remove": [
+    "hora"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "toll",
+   "partOfSpeech": "noun",
+   "gloss": "fee for using roads and bridges",
+   "remove": [
+    "passagem"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "touch",
+   "partOfSpeech": "noun",
+   "gloss": "act of touching",
+   "remove": [
+    "tocar"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "toward",
+   "partOfSpeech": "preposition",
+   "gloss": "In the direction of.",
+   "remove": [
+    "até"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "turn",
+   "partOfSpeech": "verb",
+   "gloss": "position something by folding it back on itself, or using its folds",
+   "remove": [
+    "girar"
+   ],
+   "add": [
+    {
+     "text": "dobrar",
+     "evidence": {
+      "page": "dobrar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to fold, bend over"
+     }
+    }
+   ],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "turn",
+   "partOfSpeech": "verb",
+   "gloss": "transitive: change fundamentally",
+   "remove": [
+    "tornar-se"
+   ],
+   "add": [
+    {
+     "text": "transformar",
+     "evidence": {
+      "page": "transformar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to transform"
+     }
+    }
+   ],
+   "reason": "It is intransitive; to change something is «transformar».",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "turn into",
+   "partOfSpeech": "verb",
+   "gloss": "intransitive: become",
+   "remove": [
+    "virar"
+   ],
+   "add": [],
+   "reason": "The source gives «virar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "virar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to become, to turn into, to transform, to convert"
+   }
+  },
+  {
+   "lemma": "turn off",
+   "partOfSpeech": "verb",
+   "gloss": "repulse",
+   "remove": [
+    "broxar"
+   ],
+   "add": [],
+   "reason": "The source gives «broxar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "broxar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to turn off (lose or cause to lose sexual arousal or interest in general)"
+   }
+  },
+  {
+   "lemma": "twitter",
+   "partOfSpeech": "noun",
+   "gloss": "sound made by birds",
+   "remove": [
+    "piar"
+   ],
+   "add": [
+    {
+     "text": "gorjeio",
+     "evidence": {
+      "page": "gorjeio",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "warble, twitter, chirrup, chirp (trill of birds)"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "up",
+   "partOfSpeech": "adverb",
+   "gloss": null,
+   "sense": "To or at a physically higher or more elevated position.",
+   "remove": [],
+   "add": [
+    {
+     "text": "para cima",
+     "evidence": {
+      "page": "para cima",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "up; upwards"
+     }
+    }
+   ],
+   "reason": "The sense «to a higher position» had no translation. «aumentar» and «elevar» stay: they are tied to the glosses \"higher, louder\" and \"higher in pitch\", where Portuguese says with a verb what English says with \"up\" (\"turn it up\": aumentar).",
+   "finding": "review-01 #92"
+  },
+  {
+   "lemma": "up",
+   "partOfSpeech": "preposition",
+   "gloss": "toward the top",
+   "remove": [
+    "alto",
+    "no alto",
+    "para o alto"
+   ],
+   "add": [
+    {
+     "text": "acima",
+     "evidence": {
+      "page": "acima",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "upward (toward a higher place or part)"
+     }
+    }
+   ],
+   "reason": "«alto» is an adjective or a noun; with a noun after it, English \"up the hill\" is Portuguese «colina acima».",
+   "finding": "review-01 #88"
+  },
+  {
+   "lemma": "up to",
+   "partOfSpeech": "preposition",
+   "gloss": "5. the option or decision of",
+   "remove": [
+    "assistir"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "upper",
+   "partOfSpeech": "adjective",
+   "gloss": "at a higher level, rank or position",
+   "remove": [
+    "acima"
+   ],
+   "add": [],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "utter",
+   "partOfSpeech": "verb",
+   "gloss": "(transitive) to produce (a cry, speech, or other sounds) with the voice",
+   "remove": [
+    "memorar"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "utter",
+   "partOfSpeech": "verb",
+   "gloss": "(transitive) to produce (a cry, speech, or other sounds) with the voice",
+   "remove": [
+    "por em circulação"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "van",
+   "partOfSpeech": "noun",
+   "gloss": "a covered vehicle",
+   "remove": [],
+   "add": [
+    {
+     "text": "carrinha",
+     "variety": "pt-PT",
+     "evidence": {
+      "page": "carrinha",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "van (small commercial vehicle)"
+     }
+    }
+   ],
+   "reason": "«van» was left out because its page marks it Brazil; «carrinha» is the word its page marks Portugal.",
+   "finding": "owner: van"
+  },
+  {
+   "lemma": "Vietnam",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "Vietname",
+     "evidence": {
+      "page": "Vietname",
+      "language": "pt",
+      "partOfSpeech": "name",
+      "gloss": "Vietnam (a country in Southeast Asia)"
+     }
+    }
+   ],
+   "reason": "Its Portuguese page gives the European name.",
+   "finding": "review-01 #148"
+  },
+  {
+   "lemma": "vis-à-vis",
+   "partOfSpeech": "preposition",
+   "gloss": "in relation to",
+   "remove": [
+    "defronte"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "voice",
+   "partOfSpeech": "noun",
+   "gloss": "opinion or choice expressed; judgment; a vote",
+   "remove": [
+    "sentença"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "walk",
+   "partOfSpeech": "verb",
+   "gloss": "colloquial: to be stolen",
+   "remove": [
+    "estar robado"
+   ],
+   "add": [],
+   "reason": "Misspelled in the source.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "washboard",
+   "partOfSpeech": "noun",
+   "gloss": "stretch of ripples",
+   "remove": [
+    "costeleta"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "way",
+   "partOfSpeech": "noun",
+   "gloss": "roughly-defined geographical area",
+   "remove": [
+    "caminho"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "way",
+   "partOfSpeech": "noun",
+   "gloss": "state or condition",
+   "remove": [
+    "jeito"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "way",
+   "partOfSpeech": "noun",
+   "gloss": "degree, amount, sense",
+   "remove": [
+    "jeito"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "semantic audit 01"
+  },
+  {
+   "lemma": "way",
+   "partOfSpeech": "noun",
+   "gloss": "possibility",
+   "remove": [
+    "jeito"
+   ],
+   "add": [],
+   "reason": "The source gives «jeito» with this meaning in Brazil alone.",
+   "finding": "semantic audit 01",
+   "evidence": {
+    "page": "jeito",
+    "language": "pt",
+    "partOfSpeech": "noun",
+    "gloss": "a way or manner to solve a problem"
+   }
+  },
+  {
+   "lemma": "web",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "sense": "The silken structure which a spider builds using silk secreted from the spinnerets at the caudal tip of its abdomen; a spiderweb.",
+   "remove": [],
+   "add": [
+    {
+     "text": "teia",
+     "evidence": {
+      "page": "teia",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "web; spider web"
+     }
+    }
+   ],
+   "reason": "The main meanings had no translation.",
+   "finding": "review-01 #103"
+  },
+  {
+   "lemma": "web",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "sense": "Any interconnected set of persons, places, or things, which, when diagrammed, resembles a spider's web.",
+   "remove": [],
+   "add": [
+    {
+     "text": "teia",
+     "evidence": {
+      "page": "teia",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "network (any interconnected group or system)"
+     }
+    },
+    {
+     "text": "rede",
+     "evidence": {
+      "page": "rede",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "web; net; a trap"
+     }
+    }
+   ],
+   "reason": "The main meanings had no translation.",
+   "finding": "review-01 #103"
+  },
+  {
+   "lemma": "web",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "sense": "The Internet; the World Wide Web.",
+   "remove": [],
+   "add": [
+    {
+     "text": "rede",
+     "evidence": {
+      "page": "rede",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "the Net; the Web (the Internet)"
+     }
+    }
+   ],
+   "reason": "The main meanings had no translation.",
+   "finding": "review-01 #103"
+  },
+  {
+   "lemma": "well",
+   "partOfSpeech": "interjection",
+   "gloss": "exclamation of surprise",
+   "remove": [
+    "muito que bem"
+   ],
+   "add": [],
+   "reason": "Not a lexical unit: the parts do not mean this in Portuguese.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "well",
+   "partOfSpeech": "noun",
+   "gloss": "spring",
+   "remove": [
+    "vertedouro"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "what time is it",
+   "partOfSpeech": "phrase",
+   "gloss": "What is the time of day? (used to request for the current hour and approximate number of minutes after the hour)",
+   "remove": [
+    "quantas horas?"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "whereupon",
+   "partOfSpeech": "conjunction",
+   "gloss": "in consequence of which",
+   "remove": [
+    "do que"
+   ],
+   "add": [],
+   "reason": "It does not have this meaning.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "whole",
+   "partOfSpeech": "adverb",
+   "gloss": "In entirety; entirely; wholly.",
+   "remove": [
+    "inteiro"
+   ],
+   "add": [
+    {
+     "text": "inteiramente",
+     "evidence": {
+      "page": "inteiramente",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "entirely, fully, wholly"
+     }
+    },
+    {
+     "text": "completamente",
+     "evidence": {
+      "page": "completamente",
+      "language": "pt",
+      "partOfSpeech": "adv",
+      "gloss": "completely; fully; totally (to a complete extent or degree)"
+     }
+    }
+   ],
+   "reason": "«inteiro» is an adjective; the adverb is «inteiramente» or «completamente».",
+   "finding": "review-01 #89"
+  },
+  {
+   "lemma": "whom",
+   "partOfSpeech": "pronoun",
+   "gloss": null,
+   "remove": [
+    "o que"
+   ],
+   "add": [],
+   "reason": "\"whom\" asks about people: «quem», which is already there, and not «o que».",
+   "finding": "review-01 #126"
+  },
+  {
+   "lemma": "wonder",
+   "partOfSpeech": "noun",
+   "gloss": "Someone very talented at something, a genius.",
+   "remove": [
+    "genial"
+   ],
+   "add": [
+    {
+     "text": "génio",
+     "evidence": {
+      "page": "génio",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "genius (someone possessing extraordinary intelligence or skill)"
+     }
+    }
+   ],
+   "reason": "Another word class: it cannot stand for the English word here.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "work out",
+   "partOfSpeech": "verb",
+   "gloss": "to exercise",
+   "remove": [
+    "malhar"
+   ],
+   "add": [],
+   "reason": "The source gives «malhar» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "malhar",
+    "language": "pt",
+    "partOfSpeech": "verb",
+    "gloss": "to work out (to exercise rigorously)"
+   }
+  },
+  {
+   "lemma": "would",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [
+    "We sat on the bench",
+    "In the winters",
+    "Poderia desligar a televisão",
+    "por favor",
+    "por favor?"
+   ],
+   "add": [],
+   "reason": "Not a translation: text from another field or an example.",
+   "finding": "audit: translations"
+  },
+  {
+   "lemma": "yellow",
+   "partOfSpeech": "adjective",
+   "gloss": "Lacking courage.",
+   "remove": [
+    "amarelão"
+   ],
+   "add": [],
+   "reason": "The source gives «amarelão» with this meaning in Brazil alone.",
+   "finding": "audit: Brazilian sense",
+   "evidence": {
+    "page": "amarelão",
+    "language": "pt",
+    "partOfSpeech": "adj",
+    "gloss": "yellow; cowardly (lacking courage)"
+   }
+  }
+ ],
+ "senses": [
+  {
+   "lemma": "fewer",
+   "partOfSpeech": "determiner",
+   "keep": "comparative degree of few; a smaller number.",
+   "reason": "The standard meaning of the word. The source files it as a form of \"few\", which left only the disputed use for \"less\".",
+   "finding": "review-01 #139"
+  }
+ ],
+ "variants": [
+  {
+   "lemma": "ain't",
+   "partOfSpeech": "verb",
+   "remove": [
+    "a'n't",
+    "arn't"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "air",
+   "partOfSpeech": "noun",
+   "remove": [
+    "ayr"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "air",
+   "partOfSpeech": "verb",
+   "remove": [
+    "ayr"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "antiquary",
+   "partOfSpeech": "noun",
+   "remove": [
+    "antiquitary"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "astringent",
+   "partOfSpeech": "noun",
+   "remove": [
+    "adstringent"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Azerbaijan",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Adharbaijan",
+    "Adharbayjan",
+    "Azarbaijan",
+    "Azarbayjan"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Bahrain",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Bahrayn"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "bogie",
+   "partOfSpeech": "noun",
+   "remove": [
+    "boagie"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Bosnia and Herzegovina",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Herzeg-Bosnia"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "boy",
+   "partOfSpeech": "noun",
+   "remove": [
+    "boi"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "chili",
+   "partOfSpeech": "noun",
+   "remove": [
+    "chile"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "clutch",
+   "partOfSpeech": "verb",
+   "remove": [
+    "clitch"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "coolie",
+   "partOfSpeech": "noun",
+   "remove": [
+    "koelie"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Cyprus",
+   "partOfSpeech": "noun",
+   "remove": [
+    "cypress"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "doesn't",
+   "partOfSpeech": "verb",
+   "remove": [
+    "does n't"
+   ],
+   "reason": "An old way of setting the contraction in type.",
+   "finding": "review-01 #7"
+  },
+  {
+   "lemma": "earth",
+   "partOfSpeech": "noun",
+   "remove": [
+    "airth"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "eccentric",
+   "partOfSpeech": "noun",
+   "remove": [
+    "excentric"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "eleven",
+   "partOfSpeech": "numeral",
+   "remove": [
+    "'leven"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "form",
+   "partOfSpeech": "noun",
+   "remove": [
+    "forme"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "form",
+   "partOfSpeech": "verb",
+   "remove": [
+    "forme"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "gender",
+   "partOfSpeech": "noun",
+   "remove": [
+    "gendèr"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "go figure",
+   "partOfSpeech": "phrase",
+   "remove": [
+    "go fig"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "grand",
+   "partOfSpeech": "adjective",
+   "remove": [
+    "grande"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Guyana",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Gayana",
+    "Guayana"
+   ],
+   "reason": "Not in use in English.",
+   "finding": "review-01 #18"
+  },
+  {
+   "lemma": "in spite of",
+   "partOfSpeech": "preposition",
+   "remove": [
+    "inspite of"
+   ],
+   "reason": "A misspelling.",
+   "finding": "review-01 #72"
+  },
+  {
+   "lemma": "jack",
+   "partOfSpeech": "noun",
+   "remove": [
+    "jak"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Jamaica",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Jomayca"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "key",
+   "partOfSpeech": "noun",
+   "remove": [
+    "ki"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Kuwait",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Kuwayt"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "la",
+   "partOfSpeech": "noun",
+   "remove": [
+    "lah"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "lake",
+   "partOfSpeech": "noun",
+   "remove": [
+    "laik"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Lesotho",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Lesuto",
+    "Lesutho"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "line",
+   "partOfSpeech": "noun",
+   "remove": [
+    "lyne"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "line",
+   "partOfSpeech": "verb",
+   "remove": [
+    "lyne"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "little",
+   "partOfSpeech": "adjective",
+   "remove": [
+    "littel"
+   ],
+   "reason": "An old spelling.",
+   "finding": "review-01 #135"
+  },
+  {
+   "lemma": "mail",
+   "partOfSpeech": "noun",
+   "remove": [
+    "maille"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "master",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Massa",
+    "massah"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "master",
+   "partOfSpeech": "verb",
+   "remove": [
+    "Massa",
+    "massah"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Mexico",
+   "partOfSpeech": "noun",
+   "remove": [
+    "México"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Moldova",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Moldovia"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "mommy",
+   "partOfSpeech": "noun",
+   "remove": [
+    "mommie"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "notwithstanding",
+   "partOfSpeech": "preposition",
+   "remove": [
+    "nonwithstanding"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "of",
+   "partOfSpeech": "preposition",
+   "remove": [
+    "o"
+   ],
+   "reason": "Only \"o'\" is used, inside fixed words.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "oh dark thirty",
+   "partOfSpeech": "noun",
+   "remove": [
+    "dark thirty"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "on",
+   "partOfSpeech": "preposition",
+   "remove": [
+    "ohn"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Panama",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Panamá"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "pe",
+   "partOfSpeech": "noun",
+   "remove": [
+    "pey"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "proletariat",
+   "partOfSpeech": "noun",
+   "remove": [
+    "proletariate"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Romania",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Rhomania"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "southeast",
+   "partOfSpeech": "noun",
+   "remove": [
+    "sou'-east"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "spirit",
+   "partOfSpeech": "noun",
+   "remove": [
+    "spir't"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "sum",
+   "partOfSpeech": "noun",
+   "remove": [
+    "somon",
+    "sumon",
+    "sumu"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "supreme",
+   "partOfSpeech": "adjective",
+   "remove": [
+    "suprême"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Taiwan",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Taïwan"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "take up",
+   "partOfSpeech": "verb",
+   "remove": [
+    "take one up"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "traffic",
+   "partOfSpeech": "noun",
+   "remove": [
+    "traffick"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "trolley",
+   "partOfSpeech": "noun",
+   "remove": [
+    "trolly"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "Turkmenistan",
+   "partOfSpeech": "noun",
+   "remove": [
+    "Türkmenistan"
+   ],
+   "reason": "Not the name in use in English.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "upside down",
+   "partOfSpeech": "adjective",
+   "remove": [
+    "downside up"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "upside down",
+   "partOfSpeech": "adverb",
+   "remove": [
+    "downside up"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "weren't",
+   "partOfSpeech": "verb",
+   "remove": [
+    "worn't"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "work",
+   "partOfSpeech": "noun",
+   "remove": [
+    "werk",
+    "werq"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "work",
+   "partOfSpeech": "verb",
+   "remove": [
+    "werk",
+    "werq"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "world",
+   "partOfSpeech": "noun",
+   "remove": [
+    "vurld"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "you",
+   "partOfSpeech": "determiner",
+   "remove": [
+    "yow"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "you",
+   "partOfSpeech": "pronoun",
+   "remove": [
+    "yow"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  },
+  {
+   "lemma": "you",
+   "partOfSpeech": "verb",
+   "remove": [
+    "yow"
+   ],
+   "reason": "Not a current spelling of the word: old, dialectal or another word.",
+   "finding": "audit: variants"
+  }
+ ],
+ "links": [
+  {
+   "lemma": "be",
+   "partOfSpeech": "verb",
+   "remove": [
+    "beer"
+   ],
+   "reason": "The source means \"be\" with \"-er\" (one who is), not the drink.",
+   "finding": "review-01 #131"
+  }
+ ],
+ "labels": [
+  {
+   "lemma": "good afternoon",
+   "partOfSpeech": "phrase",
+   "sense": "A greeting or farewell said in the afternoon.",
+   "remove": [
+    "Canada"
+   ],
+   "reason": "The greeting is used wherever English is spoken: Open English WordNet gives it with no region.",
+   "finding": "review-01 #71"
+  }
+ ]
+}

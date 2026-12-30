@@ -215,9 +215,16 @@ The source register records, for every source evaluated:
 | `oewn-2025` | approved · A, B | CC BY 4.0; credit Princeton WordNet and the Open English WordNet team | Lemmas, parts of speech, irregular forms, spelling variants |
 | `wordfreq` 3.1.1 | approved_internal · A | Apache-2.0 code; CC BY-SA 4.0 data built from several corpora | Everyday frequency |
 | `esdb-2026.02.25` (ESDB, formerly SCOWLv2; tag rel-2026.02.25, commit 7e99eda) | approved_internal · A | ESDB/SCOWL permission notice with conditional notices | Explicit inflections, parts of speech for function words, spelling variants |
-| `cefr-j-octanove` | deferred | CEFR-J custom terms; Octanove CC BY-SA 4.0 | CEFR (out of scope) |
+| `cefr-j-1.6` (CEFR-J Wordlist 1.6, cefr-j.org) | approved_internal · file pinned (restricted: a Dictionary build with it is a development build) | CEFR-J terms of use: research and commercial use with citation; redistribution not addressed; not CC BY-SA | Dictionary CEFR layer, A1–B2, kept in its own cited file |
+| `octanove-c1c2-1.0` | approved · file pinned | CC BY-SA 4.0 | Dictionary CEFR layer, C1–C2 |
+| `english-vocabulary-profile`, `oxford-3000-5000` | rejected | proprietary; no open licence found | CEFR candidates assessed in stage 9 (`docs/DICTIONARY.md` §17) |
+| `efllex` | rejected | CC BY-NC-SA 4.0 | CEFR candidate: NonCommercial; frequencies per level, not levels |
+| `kelly-english` | rejected | unclear (conflicting statements) | CEFR candidate: levels are frequency bands |
+| `words-cefr-dataset` | rejected | MIT code; levels derived from CEFR-J | CEFR candidate: inherits CEFR-J's question; estimated levels |
 | `subtlex-us` | rejected | unclear | Reaches the pipeline only through wordfreq |
-| `wiktionary-kaikki` | deferred | CC BY-SA 4.0 / GFDL | Future forms, labels and translation hints |
+| `wiktionary-kaikki` | approved · `raw-wiktextract-data.jsonl.gz` pinned (enwiktionary dump 2026-10-01, extracted 2026-10-30) | CC BY-SA 4.0 / GFDL (Kaikki states no licence of its own) | Dictionary lexicon: senses, labels, forms, IPA, examples, Portuguese translation candidates |
+
+A `decision` field records what the owner decided about a source that is not usable yet: it stays `deferred` until its inputs are pinned by checksum, because only pinned inputs may be `approved`. The Dictionary's sources and layers are described in `docs/DICTIONARY.md`.
 
 **Why wordfreq is restricted:** its data is CC BY-SA 4.0, built from several corpora, and its README states that converting it to CSV "does not follow the CC-By-SA license", because attribution is lost.
 
@@ -316,6 +323,73 @@ Recommended format additions (not made):
 - form variants as arrays;
 - a `general` topic;
 - packs split by band.
+
+## 13. The Dictionary build
+
+The Dictionary is a separate reference library with its own sources and files (`docs/DICTIONARY.md`). Its pipeline is in this folder and reuses the source register. It shares nothing with the trainer's packs.
+
+```bash
+cd tools/vocabulary-data
+# The fixture (no download needed):
+python -X utf8 -m vocabulary_data build-dictionary --input tests/fixtures/dictionary/wiktextract-sample.jsonl --version 0.1.0 --out sample-1
+python -X utf8 -m vocabulary_data validate-dictionary sample-1
+
+# Stage 12: 5,000 entries, without CEFR-J (docs/DICTIONARY.md §19). Needs the pinned wiktionary-kaikki, google-books-top-wordlists and oewn-2025 files
+python -X utf8 -m vocabulary_data select-expansion --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --registry output/dictionary/release-check-02/ids.json --replace
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.0 --out expansion-01 --select content/dictionary-selection.json --registry output/dictionary/release-check-02/ids.json --frequency --development
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.0 --out expansion-01-rebuild --select content/dictionary-selection.json --registry output/dictionary/release-check-02/ids.json --frequency --development
+python -X utf8 -m vocabulary_data check-dictionary expansion-01 --previous release-check-02 --twin expansion-01-rebuild
+# Correction of phase 1 (docs/DICTIONARY.md §20): decisions on the 211 old entries, corrections file, no ranks in the files
+python -X utf8 -m vocabulary_data select-expansion --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --registry output/dictionary/release-check-02/ids.json --decisions content/dictionary-published-review.json --replace
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.2 --out expansion-03 --select content/dictionary-selection.json --corrections content/dictionary-corrections.json --registry output/dictionary/expansion-02/ids.json
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.2 --out expansion-03-rebuild --select content/dictionary-selection.json --corrections content/dictionary-corrections.json --registry output/dictionary/expansion-02/ids.json
+python -X utf8 -m vocabulary_data check-dictionary expansion-03 --previous release-check-02 --selection content/dictionary-selection.json --twin expansion-03-rebuild
+# Validation of the 5,000 entries (docs/DICTIONARY.md §21): list notes and web-address citations left out, pointer senses linked, semantic audit corrections
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.3 --out expansion-04 --select content/dictionary-selection.json --corrections content/dictionary-corrections.json --registry output/dictionary/expansion-03/ids.json
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.2.3 --out expansion-04-rebuild --select content/dictionary-selection.json --corrections content/dictionary-corrections.json --registry output/dictionary/expansion-03/ids.json
+python -X utf8 -m vocabulary_data check-dictionary expansion-04 --previous release-check-02 --selection content/dictionary-selection.json --twin expansion-04-rebuild
+
+# History, stages 3-10: the pilot's selection used CEFR-J, so with today's code these are development builds (needs the pinned files: python -m vocabulary_data fetch --source wiktionary-kaikki, cefr-j-1.6, octanove-c1c2-1.0):
+python -X utf8 -m vocabulary_data select-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --replace
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.1.0 --out pilot-02 --select output/dictionary/internal/selection-pilot-02-cefr.json --cefr
+python -X utf8 -m vocabulary_data validate-dictionary pilot-02
+python -X utf8 -m vocabulary_data report-dictionary pilot-02 --selection output/dictionary/internal/selection-pilot-02-cefr.json --review ../../docs/vocabulary-review/dictionary-pilot-01.md
+python -X utf8 -m vocabulary_data audit-dictionary pilot-03 --compare pilot-02-stage4 --review ../../docs/vocabulary-review/dictionary-audit-pilot-03.md
+# Stage 8: pilot 04 from pilot 03's registry (each rebuild with a registry needs a newer --version)
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.1.2 --out pilot-04 --select output/dictionary/internal/selection-pilot-02-cefr.json --cefr --registry output/dictionary/pilot-03/ids.json
+python -X utf8 -m vocabulary_data audit-dictionary pilot-04 --compare pilot-03 --review ../../docs/vocabulary-review/dictionary-audit-pilot-04.md
+# Stage 9: the same entries without --cefr give a release build (lexicon only); kept under output/, never published
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.1.3 --out release-check-01 --select output/dictionary/internal/selection-pilot-02-cefr.json --registry output/dictionary/pilot-04/ids.json
+# Stage 10: the release build checked for the first publication (docs/DICTIONARY.md §18); also kept under output/
+python -X utf8 -m vocabulary_data build-dictionary --input raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz --version 0.1.4 --out release-check-02 --select output/dictionary/internal/selection-pilot-02-cefr.json --registry output/dictionary/release-check-01/ids.json
+python -X utf8 -m vocabulary_data validate-dictionary release-check-02
+```
+
+**Input** is Wiktextract JSONL (plain or `.gz`), read line by line; the 26 GB the Kaikki file holds are never written to disk. Options:
+- `--registry` takes the `ids.json` of the previous version, so ids stay stable;
+- `--select` limits the build to a selection: `content/dictionary-selection.json`, or a text list of lemmas. With a selection, lines whose `"word"` values include no selected lemma are counted without being parsed;
+- `--cefr` adds the CEFR layer from the pinned CEFR-J 1.6 and Octanove C1/C2 1.0 files in `raw/` (refused if a file's sha256 is not the pinned one);
+- `--frequency` publishes each single word's Google Books rank and credits the list;
+- `--development` never gives a release build, even when every source is approved.
+
+**Output** goes to `output/dictionary/<name>/`:
+- `content/dictionary/`: the manifest, search indexes, entries files, `cefr.json` (with `--cefr`) and `LICENSE.txt` (the app links to it: `validate-dictionary` refuses a missing one, or one that is not this manifest's);
+- `ids.json`: the updated id registry;
+- `build-report.json` and `.md`: counts, id changes, CEFR conflicts, spelling relations, and every excluded entry, sense, Portuguese translation, spelling variant and example, with its reason and the Dictionary part of speech (joinable to the selection);
+- `quality-report.json` and `.md` from `report-dictionary`: coverage, Portuguese varieties and repeated translations, CEFR, enrichment and excluded citations, spelling variants and relations, inflected forms, sizes and ids;
+- `audit-report.json` and `.md` from `audit-dictionary` (stage 7): problem checks, each naming the entries it found (duplicates, labels by category and unknown labels, pointer-only senses, entries whose senses are all obsolete, variety hints such as Brazilian accent patterns or place labels the variety rules do not read, missing provenance), the counts asked for by a review (entries by part of speech, translations by variety, tied or not, forms and lemmas, homonyms), and sizes per entry. `--compare` lists the metrics that changed against another build; `--review` writes a few findings per check for a person to mark. The audit changes nothing in a build. Labels are sorted into categories by `vocabulary_data/dictionary_labels.py`: add a label there once a person has checked it.
+
+**Selection** (`select-expansion`, stage 12): published entries, closed lists, then groups filled in order, from approved sources only. The target, quotas and lists are in `config/dictionary-phase-1.json`; the rules are in `docs/DICTIONARY.md` §19.1. One pass over the dump takes about 10 minutes and is cached in `output/dictionary/inventory-expansion.jsonl.gz`. It needs about 1.5 GB of memory.
+
+**Decisions and corrections** (§20): `--decisions content/dictionary-published-review.json` keeps or retires each old entry with a reason; `leaveOut` in the config leaves a candidate out with a reason; `--corrections content/dictionary-corrections.json` removes or adds a translation, a variant, a sense, a link or a label, each with its reason, finding and, for an addition, the Portuguese page that supports it. A correction that no longer matches the source stops the build.
+
+**Gates** (`check-dictionary`): 15 checks of a build against the previous version. Any failure, such as a change to a published entry that no rule explains, gives a non-zero exit. The result is in `gate-report.json` and `.md`.
+
+**The pilot's selection** (`select-dictionary`, internal, uses CEFR-J): one streamed inventory pass over the Kaikki file (cached in `output/dictionary/inventory.tsv` with the input's sha256), then strata filled in a fixed order, each in a sha256 order, never alphabetical. Two closing strata add the main entry of every chosen spelling ("colour" → "color") and the lemma of every chosen inflected form ("went" → "go"), because the build publishes those through them. The strata, their targets and what each chose are recorded in the selection file itself.
+
+**Release or development build.** A release build needs `wiktionary-kaikki` approved with the input being its pinned file, and every CEFR source approved. CEFR-J 1.6 is `approved_internal` (its terms do not address redistribution), so a build with `--cefr` is a development build, not for publication. A fixture or any other input also gives a development build. The manifest records it (`release`, and `distribution: public | internal` per source), and `build-dictionary` refuses to write a development build into any folder named `public`: never copy one into `apps/client/public`.
+
+**Tests:** `tests/test_dictionary.py`, `tests/test_dictionary_audit.py` and `tests/test_dictionary_expansion.py`, with the fixtures described in `tests/fixtures/dictionary/README.md` (the CEFR fixtures are synthetic). Run them with `python -m unittest discover -s tests -t .` (without `-t .` the relative imports fail).
 
 ## Candidate fields
 

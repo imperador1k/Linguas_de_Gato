@@ -26,3 +26,6 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Local review sample that lists CEFR-J levels (approved_internal; not for a public repository)
+docs/vocabulary-review/dictionary-pilot-01.md
