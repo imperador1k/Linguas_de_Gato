@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build, type Rolldown } from 'vite';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -45,8 +46,11 @@ describe('the production build', () => {
     expect(files.some((file) => /dictionary-page-.*\.js$/.test(file.fileName))).toBe(true);
   });
 
-  it('holds no Dictionary data and no trace of the local pilot, in code or source maps', () => {
+  it('holds no pilot trace in code or source maps, and what it ships under public/ is a release Dictionary', () => {
+    // Public files are copied to the output folder outside the bundle, so they are read from disk here.
     expect(files.filter((file) => file.fileName.startsWith('content/dictionary'))).toEqual([]);
+    const manifest = JSON.parse(readFileSync(fileURLToPath(new URL('../public/content/dictionary/manifest.json', import.meta.url)), 'utf8')) as { release: boolean };
+    expect(manifest.release).toBe(true);
     for (const marker of ['__dev/dictionary-pilot', 'dictionary-pilot', 'vocabulary-data', 'pilot-02', 'pilot-03', 'pilot-04', 'release-check', 'cefr-j-1.6', 'allowDevelopmentBuild: true']) {
       const found = files.filter((file) => file.text.includes(marker)).map((file) => file.fileName);
       expect(found, marker).toEqual([]);
