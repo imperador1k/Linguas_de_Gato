@@ -1,3 +1,4 @@
+import { SaveMeaningButton } from './save-meaning-button';
 import { wiktionaryPage, type DictionaryEntry, type DictionaryManifest, type DictionarySense, type TranslationVariety } from '@ldg/shared';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -80,7 +81,7 @@ function WordList({ label, words }: { label: string; words: readonly string[] })
   );
 }
 
-function SenseItem({ sense, number, match, focusRef }: { sense: DictionarySense; number: number; match: PortugueseMatch | null; focusRef?: (element: HTMLLIElement | null) => void }) {
+function SenseItem({ entry, manifest, sense, number, match, focusRef }: { entry: DictionaryEntry; manifest: DictionaryManifest; sense: DictionarySense; number: number; match: PortugueseMatch | null; focusRef?: (element: HTMLLIElement | null) => void }) {
   const matched = match?.senses.some((candidate) => candidate.id === sense.id) ?? false;
   const translations = byVariety(sense.translations);
   // A register can also be one of the labels ("informal"), and the region's code ("US") too: each tag once.
@@ -143,6 +144,7 @@ function SenseItem({ sense, number, match, focusRef }: { sense: DictionarySense;
         ) : null}
         <WordList label="Synonyms" words={sense.synonyms} />
         <WordList label="Antonyms" words={sense.antonyms} />
+        <SaveMeaningButton key={entry.id + sense.id} entry={entry} manifest={manifest} sense={sense} />
       </div>
     </li>
   );
@@ -307,6 +309,8 @@ export function EntryDetail({ entry, index, manifest, consulted, match = null, l
         <ol id={sensesId} className="flex flex-col divide-y">
           {senses.map((sense, position) => (
             <SenseItem
+              entry={entry}
+              manifest={manifest}
               key={sense.id}
               sense={sense}
               number={position + 1}

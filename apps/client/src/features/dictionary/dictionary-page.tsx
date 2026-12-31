@@ -235,7 +235,7 @@ export function DictionaryPage() {
       {missing ? (
         <EmptyState title="The dictionary isn’t available yet.">
           No dictionary is published with this version of the app. Its first release will appear here; your other modules are not affected.
-          {import.meta.env.DEV ? <span className="mt-2 block">{DEV_MISSING_HINT}</span> : null}
+          {import.meta.env.DEV && import.meta.env.VITE_DICTIONARY_PILOT === 'true' ? <span className="mt-2 block">{DEV_MISSING_HINT}</span> : null}
         </EmptyState>
       ) : indexState.status === 'error' ? (
         <LoadProblem error={indexState.error} onRetry={retryIndex} />

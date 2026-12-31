@@ -302,3 +302,33 @@ describe('Vocabulary Trainer records', () => {
     expect(await counts(target)).toEqual(await counts(source).then((value) => ({ ...value, media: 0 })));
   });
 });
+
+describe('personal dictionary meanings', () => {
+  it('keeps senses separate, ignores repeat saves after an update and restores the original context', async () => {
+    const { fixtureDictionary } = await import('../dictionary/dictionary-entries.test-helpers');
+    const { saveMeaning } = await import('../dictionary/save-meaning');
+    const { entries, manifest } = await fixtureDictionary();
+    const entry = entries.get('en:book:noun')!;
+    const sense = entry.senses[0]!;
+    const db = await openAppDatabase(new IDBFactory());
+    const repository = indexedDbVocabularyRepository(db);
+    const reading = { textId: 'original', sentence: 'I opened the book.' };
+    const first = await saveMeaning(repository, { manifest, entry, sense, reading });
+    expect(first.duplicate).toBe(false);
+    const duplicate = await saveMeaning(repository, { manifest: { ...manifest, version: '2.0.0' }, entry, sense: { ...sense, definition: 'Updated definition' } });
+    expect(duplicate).toEqual({ id: first.id, duplicate: true });
+    const another = await saveMeaning(repository, { manifest, entry, sense: { ...sense, id: 's99', definition: 'Another meaning' } });
+    expect(another).toEqual({ id: first.id, duplicate: false });
+    await expect(saveMeaning(repository, { manifest, entry, sense: { ...sense, id: 's98' } }, 'unrelated')).rejects.toThrow('translation');
+    const target = await openAppDatabase(new IDBFactory());
+    await applyImport(target, await exported(db, false), 'merge', { storage: null });
+    const restored = await indexedDbVocabularyRepository(target).entries.get(first.id);
+    expect(restored?.senses).toHaveLength(2);
+    expect(restored?.senses[0]).toMatchObject({
+      dictionaryMeaning: sense.definition, context: reading.sentence, translations: [],
+      source: { kind: 'dictionary', entryId: entry.id, senseId: sense.id, dictionaryVersion: manifest.version, readingTextId: reading.textId },
+    });
+    db.close();
+    target.close();
+  });
+});

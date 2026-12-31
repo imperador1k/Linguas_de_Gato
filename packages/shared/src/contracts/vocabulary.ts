@@ -101,6 +101,15 @@ export type VocabularyLookupResponse = z.infer<typeof vocabularyLookupResponseSc
 export const vocabularySourceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('reading'), textId: z.string().min(1).max(128), title: z.string().max(160), paragraphIndex: z.number().int().nonnegative() }).strict(),
   z.object({ kind: z.literal('manual') }).strict(),
+  z.object({
+    kind: z.literal('dictionary'),
+    dictionaryId: line(40),
+    dictionaryVersion: line(40),
+    entryId: line(160),
+    senseId: line(16),
+    licence: line(64),
+    readingTextId: line(128).optional(),
+  }).strict(),
   /** A sense added from a static vocabulary pack by training it (Vocabulary Trainer). */
   z
     .object({
@@ -167,8 +176,8 @@ const term = (max: number) => z.string().trim().min(1).max(max);
 export const vocabularySenseSchema = z
   .object({
     id: z.string().min(1).max(64),
-    contextualMeaning: line(400),
-    dictionaryMeaning: line(400),
+    contextualMeaning: line(600),
+    dictionaryMeaning: line(600),
     /** Empty when the learner did not say (manual entries). */
     partOfSpeech: z.string().trim().max(40),
     /** The sentence where the learner met this sense. */
@@ -178,7 +187,7 @@ export const vocabularySenseSchema = z
     collocations: z.array(line(80)).max(8),
     synonyms: z.array(line(80)).max(8),
     antonyms: z.array(line(80)).max(6),
-    register: z.enum(VOCABULARY_REGISTERS),
+    register: z.enum(VOCABULARY_REGISTERS).nullable(),
     patterns: z.array(line(120)).max(5),
     /** The AI's estimate (lookups); null when there is none (library senses carry `cefr` instead). */
     cefrEstimate: cefrEstimateSchema.nullable(),

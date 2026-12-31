@@ -308,3 +308,14 @@ describe('Portuguese \u2192 English search', () => {
     expect(searchPortuguese(portuguese, '')).toEqual([]);
   });
 });
+
+it('accepts infinitives without removing an actual expression or returning a noun', () => {
+  const index = englishIndex([
+    { entry: ['en:take-off:verb', 'take off', 'verb', 'phrasal_verb', 0, 3], keys: [['take off', 'lemma']] },
+    { entry: ['en:book:noun', 'book', 'noun', 'word', 0, 1], keys: [['book', 'lemma']] },
+    { entry: ['en:to-be-honest:phrase', 'to be honest', 'phrase', 'expression', 0, 1], keys: [['to be honest', 'lemma']] },
+  ]);
+  expect(searchEnglish(index, 'To take off')[0]?.lemma).toBe('take off');
+  expect(searchEnglish(index, 'to book')).toEqual([]);
+  expect(searchEnglish(index, 'to be honest')[0]?.lemma).toBe('to be honest');
+});
