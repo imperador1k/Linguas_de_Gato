@@ -1,3 +1,4 @@
+import { NextSpeakingStep } from './next-speaking-step';
 import { MAX_STORED_RECORDING_BYTES, formatBytes, formatSpokenDuration, formatTimestamp, type ExerciseResponse, type RecordingState, type SpeakingAttempt } from '@ldg/shared';
 import { HardDrive, MessageSquareText, RotateCcw, Trash, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -344,6 +345,8 @@ export function SpeakingAttemptPage() {
           {saveError}
         </Notice>
       ) : null}
+
+      {attempt.prompt.source === 'library' && <NextSpeakingStep key={attempt.id} attempt={attempt} storage={storage} />}
 
       {/* Your answer first: recording (first on small screens) and transcript, then the feedback on it. */}
       <div className="flex flex-col gap-6 xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start">
