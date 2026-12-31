@@ -411,3 +411,23 @@ python -X utf8 -m vocabulary_data validate-dictionary release-check-02
 ### Public dictionary levels (0.2.4)
 
 Use `build-dictionary --cefr-source octanove` with the usual build arguments and the pinned CSV under `raw/octanove-c1c2-1.0/`. The older `--cefr` includes the internal CEFR-J list and is for development only. Release 0.2.4 reuses the 0.2.3 lexicon and search indexes with updated version headers and checksums. The new CEFR layer joins exact spelling and part of speech. Both levels are retained when listed. An unlisted word has no inferred level.
+
+### Phase 2 candidate workflow
+
+The second configuration inherits the phase 1 closed lists. It reserves places for expressions, compounds, phrasal verbs, well-attested capitalised entries, common untranslated words with examples and 400 additional advanced headwords if available. The Octanove signal is restricted to approved, checksum-verified data with matching spelling and part of speech. Short pools leave room for more common entries. Frequency and WordNet signals stay in the working selection.
+
+Run from this directory after fetching the pinned Wiktextract, Google Books lower-case list, Open English WordNet and Octanove files. Keep the candidate outside the public directory.
+
+```sh
+dump=raw/wiktionary-kaikki/raw-wiktextract-data.jsonl.gz
+selection=output/dictionary/phase-2-selection.json
+mkdir -p output/dictionary
+python3 -m vocabulary_data select-expansion --input "$dump" --lists config/dictionary-phase-2.json --registry content/dictionary-ids.json --decisions content/dictionary-published-review.json --out "$selection"
+for build in phase-2 phase-2-repeat
+do
+  python3 -m vocabulary_data build-dictionary --input "$dump" --version 0.3.0 --out "$build" --registry content/dictionary-ids.json --select "$selection" --cefr-source octanove --corrections content/dictionary-corrections.json
+done
+python3 -m vocabulary_data check-dictionary phase-2 --previous ../../apps/client/public --selection "$selection" --twin phase-2-repeat
+```
+
+A candidate still needs a review of 150 new entries and the audit findings before publication. For a paired check use `freeze_pair` with `REVIEW_GROUPS` and the prior active IDs. The adapted `REMAINDER_GROUPS` only applies to the exhausted 0.2.5 pool. The odd and even positions within each saved group are the two review lists.

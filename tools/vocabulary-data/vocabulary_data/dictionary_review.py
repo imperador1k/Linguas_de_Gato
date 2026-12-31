@@ -46,6 +46,7 @@ def review_sample(entries: list[dict[str, Any]], published: set[str], categories
         "homonyms": lambda entry: homographs[entry["lemma"].casefold()] >= 3,
         "many-senses": lambda entry: len(entry["senses"]) >= 20,
         "ambiguous-translations": lambda entry: len(entry["unassignedTranslations"]) >= 3 and len({item["text"] for item in _translations(entry)}) >= 5,
+        "polysemy": lambda entry: entry["partOfSpeech"] in {"noun", "verb", "adjective"} and len(entry["senses"]) >= 5 and len(_translations(entry)) >= 2,
         "general": lambda entry: True,
     }
     taken: set[str] = set()
@@ -81,3 +82,24 @@ def freeze_review(directory: Path, version: str, salt: str, entries: list[dict[s
         json.dump(record, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
     return sample
+
+# Only for the remaining 0.2.5 pool. Keep the original protocol for future expansions.
+REMAINDER_GROUPS = {
+    "contractions": 5, "proper-nouns": 15, "phrasal-verbs": 20,
+    "many-senses": 15, "ambiguous-translations": 20, "homonyms": 15,
+    "pronunciations": 10, "polysemy": 25, "general": 25,
+}
+
+
+def freeze_pair(directory: Path, version: str, salt: str, entries: list[dict[str, Any]], published: set[str],
+                categories: dict[tuple[str, str], str], groups: dict[str, int]) -> tuple[dict, dict]:
+    """Reserve both samples before reading either one. Within a group, alternate by hash order.
+
+    One snapshot keeps the existing exclusion format. A shortage fails before writing either half.
+    """
+    if not groups or any(type(n) is not int or n < 1 for n in groups.values()):
+        raise ValueError("A pair requires positive group sizes.")
+    if len({e["id"] for e in entries}) != len(entries):
+        raise ValueError("Duplicate dictionary entry ids.")
+    combined = freeze_review(directory, version, salt, entries, published, categories, {k: 2 * n for k, n in groups.items()})
+    return ({k: rows[::2] for k, rows in combined.items()}, {k: rows[1::2] for k, rows in combined.items()})

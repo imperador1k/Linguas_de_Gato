@@ -1,0 +1,16 @@
+{
+ "id": "dictionary-phase-2",
+ "base": "dictionary-phase-1.json",
+ "target": 10000,
+ "quotas": {
+  "function-words": 0,
+  "phrasal-verbs": 350,
+  "expressions": 400,
+  "compounds": 250,
+  "capitalised": 100,
+  "advanced": 400,
+  "without-portuguese": 500,
+  "general": "fill"
+ },
+ "generalMaxRank": 10000
+}

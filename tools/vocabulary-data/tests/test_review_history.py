@@ -39,3 +39,22 @@ class ReviewHistoryTests(unittest.TestCase):
                 self.assertEqual(rule["remove"], [row["removed"]])
                 self.assertEqual(rule["reason"], row["reason"])
         self.assertFalse(rules)
+
+    def test_pair_04_is_disjoint_and_matches_the_review_ledger(self):
+        from vocabulary_data.dictionary_review import REMAINDER_GROUPS
+        pair = HISTORY / "dictionary-expansion-pair-04.json"
+        groups = json.loads(pair.read_text(encoding="utf-8"))["groups"]
+        self.assertEqual({name: len(ids) for name, ids in groups.items()}, {k: 2 * n for k, n in REMAINDER_GROUPS.items()})
+        ids = {eid for group in groups.values() for eid in group}
+        self.assertEqual(len(ids), 300)
+        for name in ("legacy", "dictionary-expansion-review-03"):
+            prior = json.loads((HISTORY / f"{name}.json").read_text(encoding="utf-8"))
+            self.assertFalse(ids.intersection(eid for group in prior["groups"].values() for eid in group))
+        registry = json.loads((CONTENT / "dictionary-ids.json").read_text(encoding="utf-8"))
+        self.assertFalse(ids.intersection(e["id"] for e in registry["entries"] if e["introducedIn"] == "0.1.0"))
+        path = ROOT.parents[1] / "docs/vocabulary-review/dictionary-expansion-pair-04.tsv"
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        for index, name in enumerate(("a", "b")):
+            expected = [(key, eid) for key, items in groups.items() for eid in items[index::2]]
+            self.assertEqual([(r["group"], r["entryId"]) for r in rows if r["sample"] == name], expected)
