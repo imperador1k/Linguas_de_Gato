@@ -167,14 +167,14 @@ export interface EntryDetailProps {
    * Portuguese look-up names one, otherwise to the heading.
    */
   readonly focusOnShow?: boolean;
+  readonly levelLabel?: string | null;
 }
 
 /**
  * One dictionary entry: the word, its spellings and pronunciations, then each sense on its own with only the
  * translations tied to it. Translations the source did not tie to a sense are listed apart, with its glosses.
- * No CEFR level is shown: the only level list in the build is not cleared for redistribution.
  */
-export function EntryDetail({ entry, index, manifest, consulted, match = null, linkTo, licenceUrl, focusOnShow = false }: EntryDetailProps) {
+export function EntryDetail({ entry, levelLabel, index, manifest, consulted, match = null, linkTo, licenceUrl, focusOnShow = false }: EntryDetailProps) {
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstMatchRef = useRef<HTMLLIElement | null>(null);
@@ -212,6 +212,7 @@ export function EntryDetail({ entry, index, manifest, consulted, match = null, l
             {kind ? ` · ${kind}` : null}
           </span>
         </div>
+        {levelLabel && <p className="text-sm text-muted-foreground">CEFR · {levelLabel} · Octanove</p>}
         {entry.pronunciations.length > 0 ? (
           <ul aria-label="Pronunciation" className="flex flex-wrap gap-x-4 gap-y-1">
             {pronunciationGroups(entry.pronunciations).map(({ ipa, accents }) => (

@@ -1,4 +1,4 @@
-import { searchEnglish, searchPortuguese, type DictionaryEnglishIndex, type DictionaryPortugueseIndex, type EnglishSearchResult, type PortugueseSearchResult } from '@ldg/shared';
+import { cefrLevels, type DictionaryCefrLayer, searchEnglish, searchPortuguese, type DictionaryEnglishIndex, type DictionaryPortugueseIndex, type EnglishSearchResult, type PortugueseSearchResult } from '@ldg/shared';
 import { ArrowLeft, Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
@@ -12,7 +12,7 @@ import { TabList, tabPanelProps } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { DEV_BUILD_NOTICE, DEV_MISSING_HINT } from './data/dev-dictionary-source';
 import { dictionaryLoader } from './data/dictionary-loader';
-import { DictionaryLoadError } from './data/dictionary-manifest';
+import { publicCefrFile, DictionaryLoadError } from './data/dictionary-manifest';
 import {
   DIRECTIONS,
   RESULT_LIMIT,
@@ -49,10 +49,24 @@ import { useDictionaryEntry, useDictionaryIndex, type IndexState } from './use-d
 type SearchResults = { readonly direction: 'en-pt'; readonly results: readonly EnglishSearchResult[] } | { readonly direction: 'pt-en'; readonly results: readonly PortugueseSearchResult[] };
 
 /** Runs the shared search of the index's own direction (the index says which it is). */
-function search(index: DictionaryEnglishIndex | DictionaryPortugueseIndex, query: string): SearchResults {
-  return index.direction === 'pt-en'
-    ? { direction: 'pt-en', results: searchPortuguese(index, query, { limit: RESULT_LIMIT }) }
-    : { direction: 'en-pt', results: searchEnglish(index, query, { limit: RESULT_LIMIT }) };
+function search(index: DictionaryEnglishIndex | DictionaryPortugueseIndex, query: string, levels: Map<string, string[]> | null, level: string): SearchResults {
+  const include = ({ entryId }: { entryId: string }) => !level || !levels || (levels.get(entryId) ?? ['Unclassified']).includes(level);
+  // Apply the limit after filtering, otherwise common prefixes hide advanced words.
+  const limit = level ? index.entries.length : RESULT_LIMIT;
+  if (index.direction === 'pt-en') {
+    return { direction: 'pt-en', results: searchPortuguese(index, query, { limit }).filter(include).slice(0, RESULT_LIMIT) };
+  }
+  if (!query) {
+    const results = index.entries.map(([entryId, lemma, partOfSpeech, kind, shard, breadth]): EnglishSearchResult => ({
+      entryId, lemma, partOfSpeech, kind, shard, breadth, exact: false, key: lemma, match: 'lemma',
+    })).filter(include);
+    return { direction: 'en-pt', results };
+  }
+  return { direction: 'en-pt', results: searchEnglish(index, query, { limit }).filter(include).slice(0, RESULT_LIMIT) };
+}
+
+function levelMap(layer: DictionaryCefrLayer) {
+  return new Map<string, string[]>(layer.entries.map(row => [row.entryId, cefrLevels(row.assessments)]));
 }
 
 const ROW = 'flex min-h-11 flex-col justify-center gap-0.5 rounded-md px-3 py-2 transition-colors duration-150 hover:bg-accent/50 motion-reduce:transition-none';
@@ -149,7 +163,7 @@ function AboutDictionary({ state }: { state: IndexState }) {
           </span>
           : no source names a variety, so it may not be the usual word in Portugal. Translations a source marks as Brazilian are left out.
         </p>
-        <p>This version of the dictionary has no CEFR levels.</p>
+        {manifest && publicCefrFile(manifest) && <p>Octanove lists levels for a word and its part of speech. Individual meanings can differ. Unclassified means the list has no match.</p>}
         {manifest ? <SourceCredits manifest={manifest} licenceUrl={dictionaryLoader.licenceUrl} /> : null}
       </div>
     </HelpDisclosure>
@@ -179,8 +193,22 @@ export function DictionaryPage() {
     setText((current) => (current === query ? current : query));
   }, [query]);
 
+  const [levels, setLevels] = useState<Map<string, string[]> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [selected, setSelected] = useState('');
+  useEffect(() => {
+    let active = true;
+    setFailed(false);
+    void dictionaryLoader.cefr().then(layer => {
+      if (active && layer) setLevels(levelMap(layer));
+    }, () => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [retry]);
+  const level = levels ? selected : '';
+  const browse = direction === 'en-pt' && (level === 'C1' || level === 'C2');
   const trimmed = query.trim();
-  const found = useMemo<SearchResults | null>(() => (index && trimmed ? search(index, trimmed) : null), [index, trimmed]);
+  const found = useMemo<SearchResults | null>(() => (index && (trimmed || browse) ? search(index, trimmed, levels, level) : null), [index, trimmed, levels, level, browse]);
   const results = found?.results ?? [];
   const cacheNote = describeCacheProblem(entryCacheProblem ?? indexCacheProblem);
 
@@ -208,7 +236,7 @@ export function DictionaryPage() {
     // The text typed, not the URL: the router applies a URL change as a transition, so an Enter pressed right after
     // typing could otherwise open the first result of the previous query.
     const typed = text.trim();
-    const first = index && typed ? search(index, typed).results[0] : undefined;
+    const first = index && typed ? search(index, typed, levels, level).results[0] : undefined;
     if (!first) return;
     setFocusEntry(true);
     go({ direction, query: text, entryId: first.entryId });
@@ -257,6 +285,19 @@ export function DictionaryPage() {
           <div {...tabPanelProps(tabsId, otherDirection)} hidden />
           <div {...tabPanelProps(tabsId, direction)} className="grid gap-8 outline-none lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)] lg:gap-10">
             <div className="flex min-w-0 flex-col gap-3">
+              {levels && (
+                <label className="flex items-center gap-3 text-sm font-medium">
+                  CEFR
+                  <select className="min-w-0 flex-1 rounded-md border bg-card p-2" value={selected}
+                    onChange={event => { setSelected(event.target.value); changeQuery(text); }}>
+                    <option value="">All levels</option>
+                    <option>C1</option>
+                    <option>C2</option>
+                    <option>Unclassified</option>
+                  </select>
+                </label>
+              )}
+              {failed && <button className="text-sm underline" onClick={() => setRetry(n => n + 1)}>Levels unavailable. Retry</button>}
               <form role="search" onSubmit={submit} className="relative">
                 <label htmlFor={inputId} className="sr-only">
                   {copy.label}
@@ -285,7 +326,7 @@ export function DictionaryPage() {
               </form>
 
               <p id={statusId} role="status" className="min-h-5 text-sm text-muted-foreground">
-                {!index && indexState.status !== 'error' ? 'Loading the dictionary…' : index && trimmed ? resultSummary(trimmed, results.length) : null}
+                {!index && indexState.status !== 'error' ? 'Loading the dictionary…' : index && trimmed ? resultSummary(trimmed, results.length) : browse && found ? `${results.length} entries · Octanove` : null}
               </p>
 
               {entryOpen ? (
@@ -299,19 +340,21 @@ export function DictionaryPage() {
                 <ul aria-label="Results" className={cn('flex flex-col gap-0.5', entryOpen && 'max-lg:hidden')}>
                   {found.direction === 'pt-en'
                     ? found.results.map((result) => (
-                        <li key={result.entryId}>
+                        <li key={result.entryId} className="relative">
+                          {levels?.has(result.entryId) && <span className="ml-3 text-xs font-medium text-brand">{levels.get(result.entryId)?.join(' / ')}</span>}
                           <PortugueseResultRow result={result} query={query} current={result.entryId === entryId} onOpen={openResult} />
                         </li>
                       ))
                     : found.results.map((result) => (
-                        <li key={result.entryId}>
+                        <li key={result.entryId} className="relative">
+                          {levels?.has(result.entryId) && <span className="ml-3 text-xs font-medium text-brand">{levels.get(result.entryId)?.join(' / ')}</span>}
                           <ResultRow result={result} query={query} current={result.entryId === entryId} onOpen={openResult} />
                         </li>
                       ))}
                 </ul>
               ) : null}
 
-              {index && !trimmed && !entryOpen ? (
+              {index && !trimmed && !browse && !entryOpen ? (
                 <EmptyState title={copy.emptyTitle} className="lg:hidden">
                   <SearchHelp direction={direction} />
                 </EmptyState>
@@ -320,7 +363,7 @@ export function DictionaryPage() {
 
             <div className={cn('min-w-0', !entryOpen && 'max-lg:hidden')}>
               {entryState.status === 'idle' && index ? (
-                <EmptyState title={trimmed && results.length > 0 ? 'Choose a result to see its meanings.' : copy.emptyTitle}>
+                <EmptyState title={results.length > 0 ? 'Choose a result to see its meanings.' : copy.emptyTitle}>
                   <SearchHelp direction={direction} />
                 </EmptyState>
               ) : null}
@@ -347,6 +390,7 @@ export function DictionaryPage() {
                   entry={entryState.entry}
                   index={index}
                   manifest={manifest}
+                  levelLabel={levels ? levels.get(entryState.entry.id)?.join(' / ') ?? 'Unclassified' : null}
                   consulted={found?.direction === 'en-pt' ? consultedSpelling(entryState.entry, found.results.find((result) => result.entryId === entryState.entryId)) : null}
                   match={found?.direction === 'pt-en' ? portugueseMatch(entryState.entry, found.results.find((result) => result.entryId === entryState.entryId)) : null}
                   linkTo={linkTo}
