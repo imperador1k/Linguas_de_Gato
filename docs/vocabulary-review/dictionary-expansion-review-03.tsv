@@ -1,151 +1,151 @@
 number	group	entryId	removed	reason
-1	contractions	en:they-d:abbreviation
-2	contractions	en:where-s:abbreviation
-3	contractions	en:i-m:abbreviation
-4	contractions	en:what-s:abbreviation
-5	contractions	en:he-ll:abbreviation
-6	contractions	en:who-d:abbreviation
-7	contractions	en:didn-t:verb
-8	contractions	en:you-ll:abbreviation
-9	contractions	en:she-ll:abbreviation
-10	contractions	en:i-ve:abbreviation
-11	proper-nouns	en:france:noun
-12	proper-nouns	en:eritrea:noun
-13	proper-nouns	en:cambodia:noun
-14	proper-nouns	en:swahili:noun
-15	proper-nouns	en:great-britain:noun
-16	proper-nouns	en:denmark:noun
-17	proper-nouns	en:liberia:noun
-18	proper-nouns	en:ivory-coast:noun
-19	proper-nouns	en:april:noun
-20	proper-nouns	en:slovak:noun
-21	proper-nouns	en:laos:noun
-22	proper-nouns	en:ethiopia:noun
-23	proper-nouns	en:canada:noun
-24	proper-nouns	en:luxembourg:noun
-25	proper-nouns	en:slovenia:noun
-26	pronunciations	en:mozambique:noun
-27	pronunciations	en:interesting:adjective
-28	pronunciations	en:origin:noun
-29	pronunciations	en:taiwan:noun
-30	pronunciations	en:tuesday:noun
-31	pronunciations	en:matrix:noun
-32	pronunciations	en:advance:verb
-33	pronunciations	en:because:conjunction
-34	pronunciations	en:engine:noun
-35	pronunciations	en:dry:adjective
-36	regional	en:stress:verb
-37	regional	en:characteristic:noun
-38	regional	en:trillion:numeral
-39	regional	en:very:adverb
-40	regional	en:van:noun
-41	regional	en:control:noun
-42	regional	en:sixteen:numeral
-43	regional	en:fifty:numeral
-44	regional	en:marriage:noun
+1	contractions	en:they-d:abbreviation	—	—
+2	contractions	en:where-s:abbreviation	—	—
+3	contractions	en:i-m:abbreviation	—	—
+4	contractions	en:what-s:abbreviation	—	—
+5	contractions	en:he-ll:abbreviation	—	—
+6	contractions	en:who-d:abbreviation	—	—
+7	contractions	en:didn-t:verb	—	—
+8	contractions	en:you-ll:abbreviation	—	—
+9	contractions	en:she-ll:abbreviation	—	—
+10	contractions	en:i-ve:abbreviation	—	—
+11	proper-nouns	en:france:noun	—	—
+12	proper-nouns	en:eritrea:noun	—	—
+13	proper-nouns	en:cambodia:noun	—	—
+14	proper-nouns	en:swahili:noun	—	—
+15	proper-nouns	en:great-britain:noun	—	—
+16	proper-nouns	en:denmark:noun	—	—
+17	proper-nouns	en:liberia:noun	—	—
+18	proper-nouns	en:ivory-coast:noun	—	—
+19	proper-nouns	en:april:noun	—	—
+20	proper-nouns	en:slovak:noun	—	—
+21	proper-nouns	en:laos:noun	—	—
+22	proper-nouns	en:ethiopia:noun	—	—
+23	proper-nouns	en:canada:noun	—	—
+24	proper-nouns	en:luxembourg:noun	—	—
+25	proper-nouns	en:slovenia:noun	—	—
+26	pronunciations	en:mozambique:noun	—	—
+27	pronunciations	en:interesting:adjective	—	—
+28	pronunciations	en:origin:noun	—	—
+29	pronunciations	en:taiwan:noun	—	—
+30	pronunciations	en:tuesday:noun	—	—
+31	pronunciations	en:matrix:noun	—	—
+32	pronunciations	en:advance:verb	—	—
+33	pronunciations	en:because:conjunction	—	—
+34	pronunciations	en:engine:noun	—	—
+35	pronunciations	en:dry:adjective	—	—
+36	regional	en:stress:verb	—	—
+37	regional	en:characteristic:noun	—	—
+38	regional	en:trillion:numeral	—	—
+39	regional	en:very:adverb	—	—
+40	regional	en:van:noun	—	—
+41	regional	en:control:noun	—	—
+42	regional	en:sixteen:numeral	—	—
+43	regional	en:fifty:numeral	—	—
+44	regional	en:marriage:noun	—	—
 45	regional	en:understand:verb	compreender	Believing a report is different from comprehending its meaning.
-46	regional	en:academic:adjective
-47	regional	en:concrete:noun
-48	regional	en:well:interjection
-49	phrasal-verbs	en:fill-up:verb
-50	phrasal-verbs	en:cheer-up:verb
-51	phrasal-verbs	en:go-down:verb
-52	phrasal-verbs	en:get-by:verb
-53	phrasal-verbs	en:log-in:verb
-54	phrasal-verbs	en:fuck-up:verb
-55	phrasal-verbs	en:tear-off:verb
+46	regional	en:academic:adjective	—	—
+47	regional	en:concrete:noun	—	—
+48	regional	en:well:interjection	—	—
+49	phrasal-verbs	en:fill-up:verb	—	—
+50	phrasal-verbs	en:cheer-up:verb	—	—
+51	phrasal-verbs	en:go-down:verb	—	—
+52	phrasal-verbs	en:get-by:verb	—	—
+53	phrasal-verbs	en:log-in:verb	—	—
+54	phrasal-verbs	en:fuck-up:verb	—	—
+55	phrasal-verbs	en:tear-off:verb	—	—
 56	phrasal-verbs	en:set-out:verb	dispor	Starting a task requires a different construction from arranging objects.
-57	phrasal-verbs	en:hold-on:verb
-58	phrasal-verbs	en:cut-off:verb
-59	phrasal-verbs	en:count-on:verb
-60	phrasal-verbs	en:keep-up:verb
-61	phrasal-verbs	en:break-up:verb
-62	phrasal-verbs	en:check-in:verb
-63	phrasal-verbs	en:name-after:verb
-64	phrasal-verbs	en:take-away:verb
-65	phrasal-verbs	en:fall-for:verb
-66	phrasal-verbs	en:ask-for:verb
-67	phrasal-verbs	en:knock-down:verb
-68	phrasal-verbs	en:beat-up:verb
-69	expressions	en:right-away:adverb
-70	expressions	en:at-home:phrase
-71	expressions	en:i-think-therefore-i-am:phrase
-72	expressions	en:all-roads-lead-to-rome:phrase
+57	phrasal-verbs	en:hold-on:verb	—	—
+58	phrasal-verbs	en:cut-off:verb	—	—
+59	phrasal-verbs	en:count-on:verb	—	—
+60	phrasal-verbs	en:keep-up:verb	—	—
+61	phrasal-verbs	en:break-up:verb	—	—
+62	phrasal-verbs	en:check-in:verb	—	—
+63	phrasal-verbs	en:name-after:verb	—	—
+64	phrasal-verbs	en:take-away:verb	—	—
+65	phrasal-verbs	en:fall-for:verb	—	—
+66	phrasal-verbs	en:ask-for:verb	—	—
+67	phrasal-verbs	en:knock-down:verb	—	—
+68	phrasal-verbs	en:beat-up:verb	—	—
+69	expressions	en:right-away:adverb	—	—
+70	expressions	en:at-home:phrase	—	—
+71	expressions	en:i-think-therefore-i-am:phrase	—	—
+72	expressions	en:all-roads-lead-to-rome:phrase	—	—
 73	expressions	en:catch-a-cold:verb	gripar	A common cold and influenza are different illnesses.
-74	expressions	en:take-part:verb
-75	expressions	en:bit-by-bit:adverb
-76	expressions	en:on-account-of:preposition
-77	expressions	en:at-all:adverb
-78	expressions	en:as-of:preposition
-79	homonyms	en:long:adjective
-80	homonyms	en:past:preposition
-81	homonyms	en:enough:adverb
-82	homonyms	en:or:conjunction
-83	homonyms	en:fit:verb
-84	homonyms	en:like:adjective
-85	homonyms	en:ground:adjective
-86	homonyms	en:a:preposition
-87	homonyms	en:initial:adjective
-88	homonyms	en:major:noun
-89	homonyms	en:right:interjection
-90	homonyms	en:out:verb
-91	homonyms	en:down:adverb
-92	homonyms	en:man:noun
-93	homonyms	en:double:verb
-94	many-senses	en:core:noun
-95	many-senses	en:body:noun
-96	many-senses	en:term:noun
-97	many-senses	en:element:noun
-98	many-senses	en:load:noun
-99	many-senses	en:low:adjective
-100	many-senses	en:form:noun
+74	expressions	en:take-part:verb	—	—
+75	expressions	en:bit-by-bit:adverb	—	—
+76	expressions	en:on-account-of:preposition	—	—
+77	expressions	en:at-all:adverb	—	—
+78	expressions	en:as-of:preposition	—	—
+79	homonyms	en:long:adjective	—	—
+80	homonyms	en:past:preposition	—	—
+81	homonyms	en:enough:adverb	—	—
+82	homonyms	en:or:conjunction	—	—
+83	homonyms	en:fit:verb	—	—
+84	homonyms	en:like:adjective	—	—
+85	homonyms	en:ground:adjective	—	—
+86	homonyms	en:a:preposition	—	—
+87	homonyms	en:initial:adjective	—	—
+88	homonyms	en:major:noun	—	—
+89	homonyms	en:right:interjection	—	—
+90	homonyms	en:out:verb	—	—
+91	homonyms	en:down:adverb	—	—
+92	homonyms	en:man:noun	—	—
+93	homonyms	en:double:verb	—	—
+94	many-senses	en:core:noun	—	—
+95	many-senses	en:body:noun	—	—
+96	many-senses	en:term:noun	—	—
+97	many-senses	en:element:noun	—	—
+98	many-senses	en:load:noun	—	—
+99	many-senses	en:low:adjective	—	—
+100	many-senses	en:form:noun	—	—
 101	many-senses	en:heavy:adjective	sério	A heavy smoker smokes a lot. This sense is about intensity, not seriousness.
-102	many-senses	en:set:verb
-103	many-senses	en:place:noun
-104	many-senses	en:point:verb
-105	many-senses	en:note:noun
-106	many-senses	en:white:adjective
-107	many-senses	en:state:noun
-108	many-senses	en:check:verb
-109	ambiguous-translations	en:check:noun
-110	ambiguous-translations	en:around:preposition
-111	ambiguous-translations	en:break:verb
-112	ambiguous-translations	en:warm-up:verb
-113	ambiguous-translations	en:proper:adjective
-114	ambiguous-translations	en:stone:noun
+102	many-senses	en:set:verb	—	—
+103	many-senses	en:place:noun	—	—
+104	many-senses	en:point:verb	—	—
+105	many-senses	en:note:noun	—	—
+106	many-senses	en:white:adjective	—	—
+107	many-senses	en:state:noun	—	—
+108	many-senses	en:check:verb	—	—
+109	ambiguous-translations	en:check:noun	—	—
+110	ambiguous-translations	en:around:preposition	—	—
+111	ambiguous-translations	en:break:verb	—	—
+112	ambiguous-translations	en:warm-up:verb	—	—
+113	ambiguous-translations	en:proper:adjective	—	—
+114	ambiguous-translations	en:stone:noun	—	—
 115	ambiguous-translations	en:board:noun	rebatida	A basketball rebound is not a hit with a bat.
-116	ambiguous-translations	en:leave:noun
-117	ambiguous-translations	en:blue:adjective
-118	ambiguous-translations	en:mind:noun
-119	ambiguous-translations	en:trial:noun
-120	ambiguous-translations	en:night:noun
-121	ambiguous-translations	en:turn:verb
-122	ambiguous-translations	en:host:noun
-123	ambiguous-translations	en:can:verb
-124	ambiguous-translations	en:court:noun
-125	ambiguous-translations	en:drive:verb
-126	ambiguous-translations	en:apparent:adjective
-127	ambiguous-translations	en:band:noun
-128	ambiguous-translations	en:fast:adverb
+116	ambiguous-translations	en:leave:noun	—	—
+117	ambiguous-translations	en:blue:adjective	—	—
+118	ambiguous-translations	en:mind:noun	—	—
+119	ambiguous-translations	en:trial:noun	—	—
+120	ambiguous-translations	en:night:noun	—	—
+121	ambiguous-translations	en:turn:verb	—	—
+122	ambiguous-translations	en:host:noun	—	—
+123	ambiguous-translations	en:can:verb	—	—
+124	ambiguous-translations	en:court:noun	—	—
+125	ambiguous-translations	en:drive:verb	—	—
+126	ambiguous-translations	en:apparent:adjective	—	—
+127	ambiguous-translations	en:band:noun	—	—
+128	ambiguous-translations	en:fast:adverb	—	—
 129	ambiguous-translations	en:block:noun	resma	The sheets are joined at one end. A ream is a quantity of loose sheets.
-130	ambiguous-translations	en:spread:verb
-131	ambiguous-translations	en:abuse:verb
-132	ambiguous-translations	en:file:verb
-133	ambiguous-translations	en:above:preposition
+130	ambiguous-translations	en:spread:verb	—	—
+131	ambiguous-translations	en:abuse:verb	—	—
+132	ambiguous-translations	en:file:verb	—	—
+133	ambiguous-translations	en:above:preposition	—	—
 134	ambiguous-translations	en:framework:noun	infraestrutura	A conceptual framework describes the organisation of ideas, not supporting infrastructure.
-135	ambiguous-translations	en:way:noun
-136	general	en:john:noun
-137	general	en:trade:verb
-138	general	en:who:pronoun
-139	general	en:her:determiner
-140	general	en:extreme:noun
-141	general	en:korean:noun
-142	general	en:similarly:adverb
-143	general	en:bon-voyage:interjection
-144	general	en:single:noun
-145	general	en:fast:verb
-146	general	en:contrast:verb
-147	general	en:your:determiner
-148	general	en:square:adjective
-149	general	en:still:adjective
-150	general	en:including:preposition
+135	ambiguous-translations	en:way:noun	—	—
+136	general	en:john:noun	—	—
+137	general	en:trade:verb	—	—
+138	general	en:who:pronoun	—	—
+139	general	en:her:determiner	—	—
+140	general	en:extreme:noun	—	—
+141	general	en:korean:noun	—	—
+142	general	en:similarly:adverb	—	—
+143	general	en:bon-voyage:interjection	—	—
+144	general	en:single:noun	—	—
+145	general	en:fast:verb	—	—
+146	general	en:contrast:verb	—	—
+147	general	en:your:determiner	—	—
+148	general	en:square:adjective	—	—
+149	general	en:still:adjective	—	—
+150	general	en:including:preposition	—	—
