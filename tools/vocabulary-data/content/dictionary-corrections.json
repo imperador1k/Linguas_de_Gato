@@ -5007,6 +5007,83 @@
     "partOfSpeech": "adj",
     "gloss": "yellow; cowardly (lacking courage)"
    }
+  },
+  {
+   "lemma": "block",
+   "partOfSpeech": "noun",
+   "gloss": "set of paper sheets",
+   "remove": [
+    "resma"
+   ],
+   "add": [],
+   "reason": "The sheets are joined at one end. A ream is a quantity of loose sheets.",
+   "finding": "review-03 #129"
+  },
+  {
+   "lemma": "board",
+   "partOfSpeech": "noun",
+   "gloss": "A rebound.",
+   "remove": [
+    "rebatida"
+   ],
+   "add": [],
+   "reason": "A basketball rebound is not a hit with a bat.",
+   "finding": "review-03 #115"
+  },
+  {
+   "lemma": "catch a cold",
+   "partOfSpeech": "verb",
+   "gloss": "contract a cold",
+   "remove": [
+    "gripar"
+   ],
+   "add": [],
+   "reason": "A common cold and influenza are different illnesses.",
+   "finding": "review-03 #73"
+  },
+  {
+   "lemma": "framework",
+   "partOfSpeech": "noun",
+   "gloss": "A basic conceptual structure.",
+   "remove": [
+    "infraestrutura"
+   ],
+   "add": [],
+   "reason": "A conceptual framework describes the organisation of ideas, not supporting infrastructure.",
+   "finding": "review-03 #134"
+  },
+  {
+   "lemma": "heavy",
+   "partOfSpeech": "adjective",
+   "gloss": "of a person: doing the specified activity more intensely than most other people",
+   "remove": [
+    "sério"
+   ],
+   "add": [],
+   "reason": "A heavy smoker smokes a lot. This sense is about intensity, not seriousness.",
+   "finding": "review-03 #101"
+  },
+  {
+   "lemma": "set out",
+   "partOfSpeech": "verb",
+   "gloss": "to start an activity",
+   "remove": [
+    "dispor"
+   ],
+   "add": [],
+   "reason": "Starting a task requires a different construction from arranging objects.",
+   "finding": "review-03 #56"
+  },
+  {
+   "lemma": "understand",
+   "partOfSpeech": "verb",
+   "gloss": "to believe",
+   "remove": [
+    "compreender"
+   ],
+   "add": [],
+   "reason": "Believing a report is different from comprehending its meaning.",
+   "finding": "review-03 #45"
   }
  ],
  "senses": [
