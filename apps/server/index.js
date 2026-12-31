@@ -1,1 +1,1 @@
-export { default } from './dist/index.js';
+import './dist/index.js';

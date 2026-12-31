@@ -63,7 +63,9 @@ def cefr_j_workbook(rows) -> bytes:
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
             for name, data in entries.items():
-                archive.writestr(zipfile.ZipInfo(name, date_time=(2020, 3, 24, 0, 0, 0)), data)
+                info = zipfile.ZipInfo(name, date_time=(2020, 3, 24, 0, 0, 0))
+                info.create_system = 0  # Match the committed DOS-format ZIP headers on every host.
+                archive.writestr(info, data)
         return buffer.getvalue()
 
     main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
