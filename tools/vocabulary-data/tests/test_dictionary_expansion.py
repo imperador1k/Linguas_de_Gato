@@ -16,7 +16,7 @@ from vocabulary_data.cli import main
 from vocabulary_data.dictionary import build_dictionary, write_build
 from vocabulary_data.dictionary_expansion import SIGNAL_SOURCES, Row, SelectionError, evidence_factor, merge_rows, not_eligible, read_inventory, select_expansion
 from vocabulary_data.dictionary_gates import gate_report, gates_markdown
-from vocabulary_data.dictionary_review import REVIEW_GROUPS, review_sample
+from vocabulary_data.dictionary_review import REVIEW_GROUPS, freeze_review, review_sample
 from vocabulary_data.manifest import TOOL_ROOT, SourceRegister, sha256_file
 from vocabulary_data.wiktextract import PARTS_OF_SPEECH, PORTUGUESE_USED_IN_PORTUGAL, extract_entries
 
@@ -651,6 +651,20 @@ class ReviewSampleTests(unittest.TestCase):
         sample = {"id": f"en:w{number}:noun", "lemma": f"w{number}", "partOfSpeech": "noun", "kind": "word", "variants": [], "pronunciations": [], "unassignedTranslations": [],
                   "senses": [{"id": "s1", "definition": "x", "labels": [], "region": None, "translations": []}]}
         return {**sample, **values}
+
+    def test_freeze_prevents_resampling_and_overwriting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            entries = [self.entry(i) for i in range(10)]
+            def draw(salt):
+                return {e["id"] for e in freeze_review(root, "1.0.0", salt, entries, set(), {}, {"general": 5})["general"]}
+            first = draw("first")
+            with self.assertRaisesRegex(ValueError, "already frozen"):
+                draw("first")
+            self.assertFalse(first & draw("second"))
+            with self.assertRaises(ValueError):
+                draw("third")
+            self.assertFalse((root / "third.json").exists())
 
     def test_only_new_entries_once_each_by_risk_and_whatever_the_order(self):
         entries = [self.entry(number) for number in range(40)] + [self.entry(number, kind="phrasal_verb") for number in range(40, 80)]

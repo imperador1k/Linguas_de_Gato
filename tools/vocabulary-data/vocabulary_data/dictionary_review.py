@@ -7,6 +7,9 @@ order is sha256(salt, group, id), so nobody picks the entries and the same build
 from __future__ import annotations
 
 import hashlib
+import json
+import re
+from pathlib import Path
 from collections import Counter
 from typing import Any, Callable
 
@@ -54,4 +57,27 @@ def review_sample(entries: list[dict[str, Any]], published: set[str], categories
         pool.sort(key=lambda entry: hashlib.sha256(f"{salt}\0{group}\0{entry['id']}".encode("utf-8")).digest())
         sample[group] = pool[:size]
         taken.update(entry["id"] for entry in sample[group])
+    return sample
+
+
+def freeze_review(directory: Path, version: str, salt: str, entries: list[dict[str, Any]], published: set[str],
+                  categories: dict[tuple[str, str], str], groups: dict[str, int] | None = None) -> dict[str, list[dict[str, Any]]]:
+    """Draw once, excluding earlier snapshots even when the underlying lexicon changes."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", salt):
+        raise ValueError("Use lowercase letters, digits and hyphens for the review name.")
+    directory.mkdir(parents=True, exist_ok=True)
+    excluded = set(published)
+    for path in sorted(directory.glob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record["salt"] == salt:
+            raise ValueError(f"Review already frozen: {salt}")
+        for ids in record["groups"].values():
+            if not isinstance(ids, list) or not all(isinstance(item, str) and item for item in ids):
+                raise ValueError(f"Invalid review ids in {path.name}")
+            excluded.update(ids)
+    sample = review_sample(entries, excluded, categories, groups, salt)
+    record = {"version": version, "salt": salt, "groups": {name: [e["id"] for e in rows] for name, rows in sample.items()}}
+    with (directory / f"{salt}.json").open("x", encoding="utf-8") as handle:
+        json.dump(record, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
     return sample
