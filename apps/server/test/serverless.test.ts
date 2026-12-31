@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { request as httpRequest, createServer, Server as HttpServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { readFileSync } from 'node:fs';
@@ -286,9 +287,9 @@ describe('Vercel configuration', () => {
   });
 });
 
-describe('Vercel entrypoint (src/index.ts)', () => {
+describe('Vercel entrypoint (index.js)', () => {
   it('boots the Fastify server with the serverless configuration and signs the owner in with a Secure __Host- cookie', async () => {
-    // The entrypoint reads process.env at import time, as it does on the platform.
+    // Exercise the same listener and bundled module that run on Vercel.
     vi.stubEnv('OWNER_PASSWORD_HASH', TEST_PASSWORD_HASH);
     vi.stubEnv('SESSION_SECRET', TEST_SESSION_SECRET);
     vi.stubEnv('GROQ_API_KEY', '');
@@ -301,18 +302,22 @@ describe('Vercel entrypoint (src/index.ts)', () => {
       return this;
     } as unknown as typeof HttpServer.prototype.listen;
     try {
-      await import('../src/index.js');
-      const deadline = Date.now() + 1000;
-      while (!captured && Date.now() < deadline) await new Promise((done) => setTimeout(done, 10));
+      // Use Node's loader so the test runs the untransformed deployment artefact.
+      createRequire(import.meta.url)('../index.js');
     } finally {
       HttpServer.prototype.listen = originalListen;
     }
     expect(captured).toBeDefined();
-    // The platform binds the captured server itself; do the same so Fastify can finish starting.
+    // Bind the captured listener locally in place of the platform.
     server = captured!;
     await new Promise<void>((done) => server!.listen(0, '127.0.0.1', done));
     const port = (server.address() as AddressInfo).port;
     const anonymous = withoutSession(browserApp);
+    const health = await send(port, 'GET', '/api/health', anonymous);
+    expect(health.status).toBe(200);
+    expect(health.body).toMatchObject({ status: 'ok' });
+    const session = await send(port, 'GET', '/api/auth/session', anonymous);
+    expect(session.body).toMatchObject({ configured: true, authenticated: false });
 
     const login = await send(port, 'POST', '/api/auth/login', anonymous, JSON.stringify({ password: TEST_PASSWORD }));
     expect(login.status).toBe(200);
