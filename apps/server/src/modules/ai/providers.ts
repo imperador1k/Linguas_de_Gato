@@ -1,5 +1,6 @@
 import type {
   AiProviderId,
+  FollowUp, FollowUpRequest,
   AssessmentRequest,
   AssessmentResponse,
   GenerationRequest,
@@ -54,6 +55,7 @@ export interface TranscriptionProvider {
 export interface SpeakingAssessmentProvider {
   readonly id: AiProviderId;
   readonly model: string;
+  followUp(request: FollowUpRequest, signal: AbortSignal): Promise<FollowUp>;
   /**
    * Returns evidence-verified feedback. Same rejection contract as
    * `TranscriptionProvider.transcribe`.

@@ -273,7 +273,26 @@ export const exerciseResponseSchema = z.object({
 });
 export type ExerciseResponse = z.infer<typeof exerciseResponseSchema>;
 
+export const followUpRequestSchema = z.object({
+  task: speakingPromptSchema.shape.instructions,
+  level: speakingLevelSchema.nullable(),
+  transcript: text(SPEAKING_LIMITS.maxTranscriptChars),
+  focus: z.enum(['clarify', 'challenge', 'example']),
+}).strict();
+export type FollowUpRequest = z.infer<typeof followUpRequestSchema>;
+
+export const followUpSchema = z.object({
+  quote: text(160).refine(value => value.split(/\s+/).length >= 3),
+  question: text(280).regex(/^[^?\r\n]+\?$/),
+}).strict();
+export type FollowUp = z.infer<typeof followUpSchema>;
+
 export const speakingAttemptSchema = z.object({
+  followUp: followUpSchema.optional(),
+  conversation: z.object({
+    parentId: text(128),
+    turn: z.number().int().min(2),
+  }).optional(),
   id: z.string().min(1).max(128),
   version: z.literal(SPEAKING_RECORD_VERSION),
   language: languageCodeSchema,

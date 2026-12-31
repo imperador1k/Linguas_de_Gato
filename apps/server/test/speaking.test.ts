@@ -194,6 +194,7 @@ describe('POST /api/speaking/assessments — success', () => {
     expect(SYSTEM_PROMPT).toMatch(/Never give numeric scores/);
     const user = messages[1]!.content;
     const payload = JSON.parse(user.slice(user.indexOf('{'))) as { transcript: Array<{ id: string; start: string; text: string }> };
+    expect(payload).toMatchObject({ task: { level: 'B2' } });
     expect(payload.transcript[1]).toEqual({ id: '2', start: '0:06', text: segments[1]!.text });
   });
 
@@ -400,5 +401,38 @@ describe('ASSESSMENT_JSON_SCHEMA', () => {
   it('describes exactly the fields the Zod schema accepts', () => {
     const properties = Object.keys((ASSESSMENT_JSON_SCHEMA.properties as object) ?? {}).sort();
     expect(properties).toEqual(Object.keys(modelOutput()).sort());
+  });
+});
+
+describe('Conversation follow-ups', () => {
+  const body = { task: assessmentRequest.prompt.instructions, level: 'C2', focus: 'challenge', transcript: segments[1]!.text };
+  const question = 'How would you deal with interruptions at home?';
+  const send = (server: FastifyInstance, payload = body) => server.inject({
+    method: 'POST', url: '/api/speaking/follow-ups', payload,
+    headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+  });
+
+  it('uses the current answer and returns a grounded question', async () => {
+    const result = { quote: 'there are less interruptions', question };
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(result)));
+    const response = await send(await build(mock));
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual(result);
+    expect(JSON.stringify(sentBody(mock))).toContain(body.transcript);
+  });
+
+  it.each([
+    { quote: 'something made up', question },
+    { quote: 'there are less interruptions', question: 'Really? Why?' },
+    { quote: 'there are less interruptions', question: 'A statement.' },
+  ])('rejects invented evidence or malformed questions', async result => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(result)));
+    expect((await send(await build(mock))).statusCode).toBe(502);
+  });
+
+  it('validates the focus before sending any text', async () => {
+    const mock = vi.fn<typeof fetch>();
+    expect((await send(await build(mock), { ...body, focus: 'other' })).statusCode).toBe(400);
+    expect(mock).not.toHaveBeenCalled();
   });
 });

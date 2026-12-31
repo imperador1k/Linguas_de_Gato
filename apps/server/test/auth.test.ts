@@ -317,6 +317,7 @@ describe('private routes', () => {
       ['GET', '/api/%63apabilities'],
       ['POST', '/api/transcriptions'],
       ['POST', '/api/speaking/assessments'],
+      ['POST', '/api/speaking/follow-ups'],
       ['POST', '/api/exercises/generate'],
       ['POST', '/api/writing/assessments'],
       ['POST', '/api/writing/improvements'],
