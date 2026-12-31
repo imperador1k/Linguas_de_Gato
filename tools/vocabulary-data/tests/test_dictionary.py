@@ -1235,6 +1235,19 @@ class CefrTests(unittest.TestCase):
         self.assertTrue(any("not an entry of this build" in problem for problem in broken(lambda layer: layer["entries"].append({"entryId": "en:zzz:noun", "assessments": layer["entries"][0]["assessments"]}))))
         self.assertTrue(any("more than once" in problem for problem in broken(lambda layer: layer["entries"].append(layer["entries"][-1]))))
 
+    def test_public_octanove_layer_needs_no_internal_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder)
+            (raw / OCTANOVE.id).mkdir()
+            path = raw / OCTANOVE.id / OCTANOVE.file
+            path.write_bytes((CEFR_RAW / OCTANOVE.id / OCTANOVE.file).read_bytes())
+            sources, rows, _ = load_cefr_sources(fixture_register(), raw, octanove_only=True)
+            self.assertEqual([spec.id for spec, _ in sources], [OCTANOVE.id])
+            self.assertEqual({row.source for row in rows}, {OCTANOVE.id})
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(CefrInputError, "not the pinned"):
+                load_cefr_sources(fixture_register(), raw, octanove_only=True)
+
     def test_a_cefr_file_that_is_not_the_pinned_one_is_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             raw = Path(folder)

@@ -407,3 +407,7 @@ python -X utf8 -m vocabulary_data validate-dictionary release-check-02
 | `source_ids`, `source_coverage`, `frequency.<source>` | Where the form was observed; rank, censoring, value, `with_folded_forms`. |
 | `combined_rank`, `retained_rank`, `frequency_disagreement`, `capitalization` | Ordering, book-versus-everyday disagreement (Profile A), capitalisation evidence. |
 | `flags`, `origin`, `review_status`, `enrichment` | See `vocabulary_data/candidates.py`; `review_status` is always `unreviewed`; `enrichment` is all `null`. |
+
+### Public dictionary levels (0.2.4)
+
+Use `build-dictionary --cefr-source octanove` with the usual build arguments and the pinned CSV under `raw/octanove-c1c2-1.0/`. The older `--cefr` includes the internal CEFR-J list and is for development only. Release 0.2.4 reuses the 0.2.3 lexicon and search indexes with updated version headers and checksums. The new CEFR layer joins exact spelling and part of speech. Both levels are retained when listed. An unlisted word has no inferred level.
