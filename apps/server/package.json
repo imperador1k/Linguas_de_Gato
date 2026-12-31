@@ -10,7 +10,8 @@
     "start": "node dist/main.js --serve-client",
     "auth:setup": "tsx src/cli/auth-setup.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:vercel": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --external:fastify --external:@fastify/* --external:zod --outfile=dist/index.js"
   },
   "dependencies": {
     "@fastify/helmet": "^13.2.0",
@@ -21,6 +22,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.15"
   }
 }
