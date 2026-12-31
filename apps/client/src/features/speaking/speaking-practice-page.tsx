@@ -7,6 +7,7 @@ import {
   formatTimestamp,
   type GeneratedSpeakingDetails,
   type ReviewedSegment,
+  type SpeakingAttempt,
   type SpeakingMode,
   type SpeakingPrompt,
   type TargetDurationSeconds,
@@ -38,6 +39,8 @@ import { TranscriptReview } from './transcript-review';
 import { useWorkInProgress } from '@/lib/work-in-progress';
 
 interface LoadedTask {
+  readonly conversation?: SpeakingAttempt['conversation'];
+  readonly quote?: string;
   readonly prompt: SpeakingPrompt;
   readonly structure: readonly string[];
   readonly suggested: TargetDurationSeconds;
@@ -327,6 +330,27 @@ export function SpeakingPracticePage() {
     }
     if (!storage) return;
     let active = true;
+    if (source === 'follow-up') {
+      void storage.repository.getAttempt(topicId).then(parent => {
+        if (!active) return;
+        if (!parent?.followUp) {
+          setTask('missing');
+          return;
+        }
+        setTask({
+          prompt: {
+            ...parent.prompt, source: 'custom', promptId: null,
+            instructions: parent.followUp.question, points: [],
+          },
+          conversation: { parentId: parent.id, turn: (parent.conversation?.turn ?? 1) + 1 },
+          quote: parent.followUp.quote,
+          structure: [], suggested: 60,
+        });
+        setTarget(60);
+        setMode('free');
+      }, () => active && setTask('missing'));
+      return () => { active = false; };
+    }
     void storage.repository.listTopics().then(
       (topics) => {
         if (!active) return;
@@ -398,6 +422,7 @@ export function SpeakingPracticePage() {
     const attempt = createAttempt({
       id: crypto.randomUUID(),
       prompt: task.prompt,
+      conversation: task.conversation,
       mode,
       targetDurationSeconds: target,
       recordingDurationMs: recording.durationMs,
@@ -440,8 +465,9 @@ export function SpeakingPracticePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Speaking practice"
+        eyebrow={task.conversation ? `Conversation · Turn ${task.conversation.turn}` : 'Speaking practice'}
         title={<span className="break-words">{task.prompt.title}</span>}
+        description={task.quote ? `You said “${task.quote}”` : ''}
         back={{ to: '/speaking', label: 'Speaking' }}
       />
 
