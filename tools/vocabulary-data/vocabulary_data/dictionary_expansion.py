@@ -563,6 +563,13 @@ def run_expansion(input_path: Path, registry_path: Path, config_path: Path, cach
         # curated and already have their own inclusion criteria in the base config.
         decisions = {key: value for key, value in decisions.items() if key in published}
         closed = config_categories(config)
+        # Extraction categories mark only proper nouns. Retention also covers other
+        # explicitly listed forms such as nationality adjectives and weekdays.
+        for name, group in config["closedLists"].items():
+            for lemma in group["items"]:
+                for pos in group["partsOfSpeech"]:
+                    if pos != "adjective" or lemma not in group.get("onlyNoun", []):
+                        closed.setdefault((lemma, pos), name)
         for key in published.intersection(closed):
             decisions.setdefault(key, {"decision": "keep", "reason": f"Published closed list: {closed[key]}"})
     candidates = merge_rows(read_inventory(input_path, config_categories(config), cache, input_sha256))

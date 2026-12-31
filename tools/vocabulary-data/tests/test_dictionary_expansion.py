@@ -526,6 +526,24 @@ class SelectionTests(unittest.TestCase):
         chosen = select_expansion(merge_rows(rows), {}, set(), set(), config, advanced=advanced)
         self.assertEqual(self.strata(chosen), {("nuance", "noun"): "advanced"})
 
+    def test_phase_two_retains_published_nationality_adjectives(self):
+        from unittest.mock import patch
+        from vocabulary_data import dictionary_expansion as expansion
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            closed = {"nationalities": {"criterion": "closed", "category": None, "items": ["Argentinian"], "partsOfSpeech": ["adjective"]}}
+            (root / "dictionary-phase-1.json").write_text(json.dumps(configuration(closedLists=closed)), encoding="utf-8")
+            (root / "next.json").write_text(json.dumps({"base": "dictionary-phase-1.json", "target": 1}), encoding="utf-8")
+            active = {"lemma": "Argentinian", "partOfSpeech": "adjective", "status": "active"}
+            (root / "registry.json").write_text(json.dumps({"lastVersion": "0.2.3", "entries": [active]}), encoding="utf-8")
+            rows = [row("Argentinian", "adjective", languages=2)]
+            with (patch.object(expansion, "load_ranks", return_value=({}, {})),
+                  patch.object(expansion, "load_wordnet", return_value=(set(), {})),
+                  patch.object(expansion, "read_inventory", return_value=rows)):
+                result = expansion.run_expansion(root / "next.json", root / "registry.json", root / "next.json", root / "cache", REGISTER, root)
+            self.assertEqual(result["entries"][0]["keptBecause"], "Published closed list: nationalities")
+
     def test_phase_two_compounds_capitals_and_extended_rank(self):
         config = configuration(target=4, generalMaxRank=10000)
         config["quotas"].update({"compounds": 1, "capitalised": 1, "without-portuguese": 1})
