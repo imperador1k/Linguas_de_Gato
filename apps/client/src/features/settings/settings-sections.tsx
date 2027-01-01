@@ -76,6 +76,8 @@ export function LearningSettings() {
 
 const SENT: ReadonlyArray<{ action: string; sent: string }> = [
   { action: 'Transcribe (Listening, Speaking)', sent: 'The audio file or recording.' },
+  { action: 'Speak or listen in a conversation', sent: 'Your browser may process microphone audio or spoken text through an online speech service.' },
+  { action: 'Send a conversation turn or enable automatic sending', sent: 'When you send, or speech is confirmed with automatic sending on, Groq receives your text, situation, level and up to six earlier exchanges. Leaving the conversation clears it from the app.' },
   { action: 'Speaking feedback', sent: 'Your confirmed transcript and the task — never the audio.' },
   { action: 'Writing feedback, improved version', sent: 'Your text and the task.' },
   { action: 'Generate a task, text or exercises', sent: 'Your settings and any topic, interest or focus you type; for listening questions, the session’s transcript text.' },
@@ -91,7 +93,7 @@ export function PrivacySettings() {
     <div className="flex flex-col gap-6">
       <SettingsGroup title="What stays on this device">
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
-          <li>All your practice: sessions, transcripts, the audio files and recordings you keep (kept by default for reasonable sizes; you can opt out or remove them at any time), texts, attempts, feedback, vocabulary, reviews and progress. It is stored in this browser (IndexedDB), not on a server and not in an account.</li>
+          <li>Saved practice including sessions, transcripts, the audio files and recordings you keep (kept by default for reasonable sizes; you can opt out or remove them at any time), texts, attempts, feedback, vocabulary, reviews and progress. It is stored in this browser (IndexedDB), not on a server and not in an account.</li>
           <li>Your preferences, in this browser’s local storage.</li>
           <li>Backups are files you download. They are never uploaded and contain no API keys.</li>
           <li>Progress, insights and recommendations are calculated in the browser.</li>
@@ -99,7 +101,7 @@ export function PrivacySettings() {
         </ul>
       </SettingsGroup>
 
-      <SettingsGroup title="What is sent, and when" description="Only when you press the button for that action. The local server forwards the request to Groq, the AI provider, and returns the validated result.">
+      <SettingsGroup title="What is sent, and when" description="The app server forwards AI requests to Groq. Conversation practice also uses browser voice services when available.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-left text-sm">
             <thead className="text-xs text-muted-foreground">

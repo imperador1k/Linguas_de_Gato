@@ -436,3 +436,34 @@ describe('Conversation follow-ups', () => {
     expect(mock).not.toHaveBeenCalled();
   });
 });
+
+describe('Voice chat turns', () => {
+  const turn = { message: 'A coffee please.', reply: 'Would you like milk?' };
+  const body = { level: 'A1', scene: 'cafe', history: [turn], message: 'Yes.' };
+  const send = (server: FastifyInstance, payload = body) => server.inject({
+    method: 'POST', url: '/api/speaking/conversation', payload,
+    headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+  });
+
+  it('accepts short answers with bounded context and a trusted role', async () => {
+    const result = { reply: 'Of course. Anything else?' };
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(result)));
+    const response = await send(await build(mock));
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual(result);
+    const sent = JSON.stringify(sentBody(mock));
+    for (const value of ['barista', 'A1', turn.reply, body.message]) expect(sent).toContain(value);
+  });
+
+  it.each([{ message: '  ' }, { scene: 'override' }, { history: Array(7).fill(turn) }, { level: 'unknown' }])(
+    'rejects invalid input without calling the provider', async invalid => {
+      const mock = vi.fn<typeof fetch>();
+      expect((await send(await build(mock), { ...body, ...invalid })).statusCode).toBe(400);
+      expect(mock).not.toHaveBeenCalled();
+    });
+
+  it('rejects unusable provider output', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({ reply: ' ' })));
+    expect((await send(await build(mock))).statusCode).toBe(502);
+  });
+});

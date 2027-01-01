@@ -1,4 +1,4 @@
-import { followUpRequestSchema, assessmentRequestSchema, transcriptFromSegments, type AssessmentResponse } from '@ldg/shared';
+import { callRequestSchema, followUpRequestSchema, assessmentRequestSchema, transcriptFromSegments, type AssessmentResponse } from '@ldg/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import { AppError, parseInput } from '../errors.js';
 import type { AiProviders } from '../modules/ai/providers.js';
@@ -17,6 +17,17 @@ export interface SpeakingRoutesOptions {
  */
 export const speakingRoutes: FastifyPluginAsync<SpeakingRoutesOptions> = async (app, options) => {
   const limiter = createAiJobLimiter(options.maxConcurrent ?? 2);
+
+  app.post('/speaking/conversation', async (request, reply) => {
+    const provider = options.ai.assessment;
+    if (!provider) throw AppError.providerUnavailable('Speaking conversations are unavailable.');
+    const body = parseInput(callRequestSchema, request.body, 'Speaking conversation');
+    return limiter.run(request, reply, signal => provider.converse(body, signal), {
+      timeoutMs: options.timeoutMs,
+      busyMessage: 'Another speaking request is still running. Try again shortly.',
+      label: 'speaking conversation',
+    });
+  });
 
   app.post('/speaking/follow-ups', async (request, reply) => {
     const provider = options.ai.assessment;

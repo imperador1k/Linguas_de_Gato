@@ -372,3 +372,22 @@ export const customTopicSchema = z.object({
 });
 export type CustomTopicDraft = Pick<z.infer<typeof customTopicSchema>, 'prompt' | 'generated'>;
 export type CustomTopic = z.infer<typeof customTopicSchema>;
+
+export const CALL_SCENES = {
+  cafe: { title: 'At a café', role: 'barista', opening: 'Hi! What can I get you today?' },
+  friends: { title: 'Catching up', role: 'friend', opening: 'Hey, good to see you! What have you been up to lately?' },
+  interview: { title: 'Job interview', role: 'hiring manager', opening: 'Thanks for joining us. Could you tell me about a project you enjoyed working on?' },
+  debate: { title: 'Remote work debate', role: 'colleague who prefers the office', opening: 'I miss working together in person. How would you feel about coming back to the office?' },
+} as const;
+export const CALL_LEVELS = ['A1', 'A2', ...SPEAKING_LEVELS] as const;
+export const CALL_HISTORY = 6;
+export const CALL_MESSAGE_LENGTH = 1000;
+export const callReplySchema = z.object({ reply: text(450) }).strict();
+export const callRequestSchema = z.object({
+  scene: z.enum(['cafe', 'friends', 'interview', 'debate']),
+  level: z.enum(CALL_LEVELS),
+  history: z.array(callReplySchema.extend({ message: text(CALL_MESSAGE_LENGTH) })).max(CALL_HISTORY),
+  message: text(CALL_MESSAGE_LENGTH),
+}).strict();
+export type CallRequest = z.infer<typeof callRequestSchema>;
+export type CallReply = z.infer<typeof callReplySchema>;

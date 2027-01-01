@@ -146,6 +146,14 @@ export function SpeakingLabPage() {
         }
       />
 
+      <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-brand-subtle p-5">
+        <div>
+          <h2 className="font-serif text-xl">Conversation practice</h2>
+          <p className="text-sm text-muted-foreground">Speak or type, hear a reply and keep the conversation going.</p>
+        </div>
+        <Link className={buttonVariants({ variant: 'brand' })} to="/speaking/conversation">Start a conversation</Link>
+      </section>
+
       {storage?.fallbackReason ? <Notice className="mb-6">{storage.fallbackReason.message} Attempts will last until you close this tab.</Notice> : null}
       {ready && !capabilities.data.feedback.available ? (
         <Notice className="mb-6">
@@ -215,7 +223,7 @@ export function SpeakingLabPage() {
             </li>
           </ol>
           <p className="text-xs leading-relaxed text-muted-foreground">Pronunciation isn't scored: a transcript can't show it. That needs dedicated audio analysis, which is planned.</p>
-          <PrivacyNote>Nothing is sent until you press Transcribe on the practice page.</PrivacyNote>
+          <PrivacyNote>For recorded exercises, audio is sent when you press Transcribe. Conversation practice has separate voice controls.</PrivacyNote>
           <Link to="/speaking/practice/library/work-remote-or-office" className={cn(buttonVariants({ variant: 'link' }), 'self-start text-sm')}>
             Try a B2 topic now
           </Link>

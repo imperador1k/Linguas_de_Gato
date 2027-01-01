@@ -51,7 +51,13 @@ export const router = createBrowserRouter([
         },
       },
       {
-        // source: "library" (a curated prompt id) or "custom" (a saved topic id).
+        path: 'speaking/conversation',
+        lazy: async () => {
+          const { VoiceChatPage } = await import('@/features/speaking/voice-chat-page');
+          return { Component: VoiceChatPage };
+        },
+      },
+      {
         path: 'speaking/practice/:source/:topicId',
         lazy: async () => {
           const { SpeakingPracticePage } = await import('@/features/speaking/speaking-practice-page');
