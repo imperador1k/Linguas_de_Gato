@@ -1,13 +1,13 @@
 import { GRAMMAR_LEVELS, GRAMMAR_TOPICS, scoreGrammarSet, type GrammarLevel, type GrammarSetRecord, type GrammarTopic } from '@ldg/shared';
-import { ArrowRight, Plus, Trash } from 'lucide-react';
+import { ArrowRight, SpellCheck, Plus, Trash } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ContinueCard } from '@/components/ui/continue-card';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { EmptyState } from '@/components/ui/empty-state';
+import { PracticeStart } from '@/components/ui/practice-start';
 import { HelpDisclosure } from '@/components/ui/help-disclosure';
 import { Notice } from '@/components/ui/notice';
 import { FILTER_CONTROL, resultCount, SEARCH_THRESHOLD, SearchField } from '@/components/ui/search-field';
@@ -46,6 +46,10 @@ export function GrammarLabPage() {
   const storage = grammarStorage.use();
   const capabilities = useCapabilities();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const focus = state?.miloFocus;
+  const miloLevel = GRAMMAR_LEVELS.find(value => value === state?.level) ?? 'B1';
+  const miloFocus = typeof focus === 'string' ? focus.trim().slice(0, 120) : '';
   const practise = usePractiseParam('grammar');
   const [sets, setSets] = useState<GrammarSetRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -76,14 +80,15 @@ export function GrammarLabPage() {
 
   // "Practise this" from Progress or Today opens the panel pre-filled.
   useEffect(() => {
-    if (practise.category) setPanel((current) => (current.open ? current : { open: true, key: current.key + 1 }));
-  }, [practise.category]);
+    if (practise.category || miloFocus) setPanel((current) => (current.open ? current : { open: true, key: current.key + 1 }));
+  }, [practise.category, miloFocus]);
 
   const openPanel = () => setPanel((current) => ({ open: true, key: current.key + 1 }));
   const closePanel = () => {
     setPanel((current) => ({ ...current, open: false }));
     setDirty(false);
     if (practise.category) practise.clear();
+    else if (miloFocus) navigate('/grammar', { replace: true, state: null });
   };
 
   const resume = useMemo(() => (sets ?? []).find((record) => statusOf(record) === 'in_progress') ?? null, [sets]);
@@ -102,11 +107,11 @@ export function GrammarLabPage() {
     <>
       <PageHeader
         eyebrow="Grammar"
-        title="Precise structures, clear rules."
-        description="Focused exercises from B1 to C2 on the structures that make writing and speech precise, checked against a verified answer key."
+        title="Grammar practice"
+        description="Work on one structure at a time and retry missed questions."
         actions={
-          storage ? (
-            <Button onClick={openPanel}>
+          storage && sets && sets.length > 0 ? (
+            <Button variant={resume ? 'secondary' : 'primary'} onClick={openPanel}>
               <Plus aria-hidden="true" />
               New exercise set
             </Button>
@@ -128,17 +133,13 @@ export function GrammarLabPage() {
           Reading your exercises…
         </p>
       ) : sets.length === 0 ? (
-        <EmptyState
-          title="No exercise sets yet."
-          action={
-            <Button size="sm" onClick={openPanel}>
-              <Plus aria-hidden="true" />
-              New exercise set
-            </Button>
-          }
-        >
-          Choose a grammar area and level; the questions are generated, checked and saved for you to answer and retry.
-        </EmptyState>
+        <PracticeStart
+          icon={SpellCheck}
+          title="Build your first exercise"
+          steps={["Pick a grammar topic and level.", "Answer at your own pace.", "Check your answers and retry the set."]}
+          action="New exercise set"
+          onStart={openPanel}
+        />
       ) : (
         <section aria-labelledby="grammar-sets" className="flex flex-col gap-4">
           <h2 id="grammar-sets" className="sr-only">
@@ -262,7 +263,7 @@ export function GrammarLabPage() {
               ) : practise.category && !targeted.context?.profile ? null : (
                 <GrammarGenerator
                   repository={storage.repository}
-                  initial={option ? { topic: option.topic, focus: option.focus } : undefined}
+                  initial={option ? { topic: option.topic, focus: option.focus } : miloFocus ? { topic: 'conversation_grammar', focus: miloFocus, level: miloLevel } : undefined}
                   targetedPractice={targeted.context?.profile ?? null}
                   onDirtyChange={setDirty}
                   onCreated={(record) => {

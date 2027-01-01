@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { ChoiceGroup, FIELD_CLASS, SELECT_CLASS } from '@/components/ui/choice-group';
 import { ContinueCard } from '@/components/ui/continue-card';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { EmptyState } from '@/components/ui/empty-state';
+import { PracticeStart } from '@/components/ui/practice-start';
 import { HelpDisclosure } from '@/components/ui/help-disclosure';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -356,11 +356,11 @@ export function ReadingLabPage() {
     <>
       <PageHeader
         eyebrow="Reading"
-        title="Read closely, keep what matters."
-        description="Read texts written for your level or your own articles, look up expressions in context, save them to your vocabulary, and check your understanding against the text."
+        title="Reading library"
+        description="Read at your level, save expressions and check your understanding."
         actions={
-          storage ? (
-            <Button onClick={openPanel}>
+          storage && texts && texts.length > 0 ? (
+            <Button variant={resume ? 'secondary' : 'primary'} onClick={openPanel}>
               <Plus aria-hidden="true" />
               New text
             </Button>
@@ -381,17 +381,13 @@ export function ReadingLabPage() {
           Reading your library…
         </p>
       ) : texts.length === 0 ? (
-        <EmptyState
-          title="Your library is empty."
-          action={
-            <Button size="sm" onClick={openPanel}>
-              <Plus aria-hidden="true" />
-              New text
-            </Button>
-          }
-        >
-          Generate a text for your level or paste one of your own. While reading, select any word or phrase to look it up in context.
-        </EmptyState>
+        <PracticeStart
+          icon={BookOpenText}
+          title="Start your first text"
+          steps={["Generate a text or paste your own.", "Select a phrase to explore its meaning.", "Answer questions about the text."]}
+          action="New text"
+          onStart={openPanel}
+        />
       ) : (
         <section aria-labelledby="reading-library" className="flex flex-col gap-4">
           <h2 id="reading-library" className="sr-only">

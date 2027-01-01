@@ -13,6 +13,7 @@ export const GRAMMAR_TOPIC_LABELS: Record<GrammarTopic, string> = {
   linking_devices: 'Advanced linking devices',
   collocations_and_phrasal_verbs: 'Collocations and phrasal verbs',
   advanced_structures: 'Advanced sentence structures',
+  conversation_grammar: 'Grammar in conversation',
 };
 
 export const QUESTION_TYPE_LABELS: Record<GrammarQuestionType, { label: string; hint: string }> = {

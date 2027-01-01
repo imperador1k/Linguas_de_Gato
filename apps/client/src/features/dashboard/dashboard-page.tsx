@@ -133,20 +133,17 @@ function ConversationStart() {
 }
 
 function ContinueSection({ items, now }: { items: readonly WorkItem[]; now: number }) {
+  if (!items.length) return <ConversationStart />;
   return (
     <section aria-labelledby="today-continue">
       <SectionHeading id="today-continue">Continue learning</SectionHeading>
-      {items.length > 0 ? (
-        <ul className="divide-y rounded-lg border bg-card">
-          {items.map((item) => (
-            <li key={item.id}>
-              <WorkRow item={item} now={now} emphasis />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <EmptyState title="Nothing is waiting to be finished.">Drafts, partly answered exercises, texts you are reading and recordings without feedback appear here.</EmptyState>
-      )}
+      <ul className="divide-y rounded-xl border bg-card">
+        {items.map((item, index) => (
+          <li key={item.id}>
+            <WorkRow item={item} now={now} emphasis={index === 0} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -358,12 +355,9 @@ function QuickStart({ heading = 'Quick start' }: { heading?: string }) {
 function FirstRun() {
   return (
     <div className="flex flex-col gap-8">
-      <EmptyState title="No practice is saved in this browser yet.">
-        Once you practise, this page shows what to continue, what to review and what to work on next, all from your own work. Everything stays on this device.
-      </EmptyState>
       <ConversationStart />
       <section aria-labelledby="first-run-modules">
-        <SectionHeading id="first-run-modules">Where to start</SectionHeading>
+        <SectionHeading id="first-run-modules">Explore practice</SectionHeading>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LEARNING_MODULES.map((learningModule) => {
             const Icon = learningModule.icon;
@@ -430,11 +424,12 @@ export function DashboardPage() {
     };
   }, [state, derived]);
 
+  const reviewsFirst = today && today.work.continueItems.length === 0 && today.due.length + today.practiceDue.length > 0;
   const reviews = today && (
     <ReviewsSection due={today.due} practiceDue={today.practiceDue} nextDueAt={today.nextDueAt} total={today.vocabularyTotal} now={today.now} />
   );
   const now = today?.now ?? Date.now();
-  let description = 'What to continue, what to review and what to practise next, from the work saved in this browser.';
+  let description = 'Choose a short warm-up or explore a skill.';
   if (today && !today.empty) {
     const parts = [
       today.due.length + today.practiceDue.length > 0 ? plural(today.due.length + today.practiceDue.length, 'review is due', 'reviews are due') : null,
@@ -460,10 +455,7 @@ export function DashboardPage() {
           Reading your practice history…
         </p>
       ) : state.phase === 'memory' ? (
-        <div className="grid gap-8">
-          <Notice tone="error">This browser isn't letting the app save data, so there is no history to show. Practice in this tab is kept only until it closes.</Notice>
-          <ConversationStart />
-        </div>
+        <Notice tone="error">This browser isn't letting the app save data, so there is no history to show. Practice in this tab is kept only until it closes.</Notice>
       ) : state.phase === 'error' ? (
         <Notice tone="error">{state.message}</Notice>
       ) : today && today.empty ? (
@@ -474,11 +466,11 @@ export function DashboardPage() {
         // On desktop the side column spans every row, so the main column's sections never wait for it.
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10">
           <div className="lg:col-start-1 lg:row-start-1">
-            <ContinueSection items={today.work.continueItems} now={today.now} />
+            {reviewsFirst ? reviews : <ContinueSection items={today.work.continueItems} now={today.now} />}
           </div>
-          <div className="flex flex-col gap-10 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-start">
-            {reviews}
-            <div className="hidden lg:block">
+          <div className="contents lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:flex lg:flex-col lg:gap-8 lg:self-start">
+            {!reviewsFirst && reviews}
+            <div className="order-last">
               <QuickStart />
             </div>
           </div>
@@ -487,9 +479,6 @@ export function DashboardPage() {
           </div>
           <div className="lg:col-start-1 lg:row-start-3">
             <RecentSection items={today.work.activity} now={today.now} week={today.week} />
-          </div>
-          <div className="lg:hidden">
-            <QuickStart />
           </div>
         </div>
       ) : null}
