@@ -1,0 +1,66 @@
+# Línguas de Gato — plano de aprendizagem e produto
+
+O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velocidade natural e defender ideias complexas oralmente e por escrito. A app é pessoal. O indicador mais útil será conseguir repetir uma tarefa uma semana depois, com material novo e menos ajuda.
+
+## O que mudou na experiência
+
+- **Today** destaca a tarefa por terminar. Se não houver nenhuma, dá prioridade às revisões vencidas. Sem trabalho pendente, sugere uma conversa com o Milo.
+- **Reading, Listening, Grammar e Writing** apresentam três passos e uma única ação de criação na primeira utilização. Retomar trabalho tem precedência sobre criar mais.
+- **Speaking** distingue conversa livre de resposta gravada a um tema. No telemóvel há atalhos para conversar e consultar o dicionário.
+- **Dictionary e Vocabulary** ligam a pesquisa à escolha do sentido, à coleção pessoal e aos packs. **Progress** permite alargar o período sem enfrentar uma lista de zeros. As secções de Progress e Settings ficam visíveis em ecrãs estreitos.
+
+## 1. Conversar sem gerir a gravação
+
+O reconhecimento do navegador pode terminar logo após tocar em Speak. A gravação com transcrição funciona no dispositivo do utilizador. A causa do encerramento continua por identificar.
+
+1. Registar localmente a sequência de eventos de início, deteção de fala, erro e fim, o código de erro e a duração. Excluir áudio e transcrições do diagnóstico. Distinguir falta de permissão, ausência de voz, indisponibilidade do serviço e interrupção pela reprodução.
+2. Criar uma alternativa de um gesto. Depois de autorização explícita para enviar áudio ao serviço de transcrição, tocar para começar e terminar por pausa ou botão. Permitir escolher entre envio automático e revisão prévia. Manter a opção de escrever.
+3. Mostrar um estado de cada vez — a ouvir, a transcrever, a responder ou a falar. Oferecer cancelar e repetir. Não enviar silêncio, duplicar pedidos ou captar a voz do Milo. Desligar o microfone ao sair.
+4. Só depois experimentar interrupções a meio da resposta e áudio contínuo. Medir latência e custo por dez minutos antes de escolher um serviço.
+
+**Aceitação.** Fazer dez trocas no equipamento afetado sem copiar texto ou confirmar cada frase. Testar pausas longas, recusa de permissão, perda de rede, auscultadores e cancelamento. Confirmar que nenhuma gravação é enviada depois de cancelar antes do envio.
+
+## 2. Transformar conversas em aprendizagem
+
+- A1–A2 recebe uma pergunta curta de cada vez, repetição lenta, explicação em português a pedido e duas respostas possíveis. B1–B2 treina contar histórias e pedir esclarecimentos. C1–C2 treina discordância, nuance e reformulação.
+- Ao terminar, oferecer duas correções com excertos reais e uma expressão para reutilizar. Repetir a resposta sem pistas. A transcrição permite avaliar o texto produzido. Avaliar pronúncia exige evidência acústica.
+- Com consentimento, guardar um resumo local, duração e expressões escolhidas. Incluir no Progress e no backup. Confirmar recuperação após exportar e importar num perfil limpo. Permitir apagar.
+
+**Aceitação.** Uma conversa terminada conta uma vez. Uma conversa descartada não deixa conteúdo no histórico. Uma expressão guardada reaparece numa revisão em contexto.
+
+## 3. Fechar o ciclo nos outros módulos
+
+| Módulo | Próxima melhoria | Como verificar |
+| --- | --- | --- |
+| Listening e cinema | Usar uma cena de 30–90 segundos de uma fonte autorizada. Ouvir sem legendas, confirmar com legendas em inglês, imitar e recontar. | Resumir a cena sem apoio e comparar com o original. |
+| Reading | Ligar uma expressão guardada a uma pergunta sobre a intenção do autor. | Explicar a expressão numa frase nova. |
+| Writing e Grammar | Levar um erro recorrente a um exercício e a uma segunda versão do texto. | Comparar versões e procurar o mesmo erro uma semana depois. |
+| Progress | Mostrar prática por competência, ajuda usada e erros que voltaram. | Concluir uma atividade C2 de cada módulo e verificar o registo sem duplicações. |
+
+Em cada entrega, repetir o percurso com histórico vazio, histórico extenso, rascunho, falha da IA e armazenamento indisponível. Verificar teclado, foco ao fechar painéis, zoom de 200%, telemóvel real e tema claro e escuro. Exportar um backup antes de migrações.
+
+## 4. Expandir o dicionário com controlo de qualidade
+
+A versão 0.3.0 contém 10 000 entradas de vários níveis. Uma entrada pode ser uma expressão ou uma combinação de palavra e classe gramatical. Uma pesquisa sem filtro inclui vocabulário elementar. A ausência de etiqueta na Octanove deixa a entrada sem classificação.
+
+- Corrigir primeiro traduções ambíguas e lacunas de palavras frequentes. Preservar identificadores, sentidos e atribuições. Testar os dois sentidos com palavras comuns e com *ubiquitous*, *nuance*, *gloss over* e *by and large*.
+- Publicar 15 000 e depois 20 000. Em cada marco, executar as 15 verificações automáticas e rever 150 entradas novas com uma semente inédita. A partir de cinco erros graves, corrigir o padrão, reconstruir e sortear nova amostra.
+- Reservar espaço para expressões, colocações e a lista avançada Octanove. Fixar a contagem de lemas únicos e reportar a cobertura separadamente da contagem de entradas. Apontar a 85–90% da lista. Só distribuir etiquetas A1–B2 com licença confirmada.
+- Testar atualização da cache, pesquisa após carregamento sem rede e referências antigas guardadas no vocabulário.
+
+## 5. Francês depois da validação do inglês
+
+Separar idioma de estudo, apoio e interface. Centralizar textos e passar o contexto aos prompts, à seleção de voz e à transcrição. Versionar contratos, migrar os registos existentes para inglês e isolar revisões por língua. Validar fontes e packs franceses antes de ativar o seletor. Alternar entre línguas e restaurar um backup antigo sem misturar progresso é o teste final. Multiutilizador fica fora do percurso atual.
+
+## Rotina experimental de seis dias
+
+Reservar 20–30 minutos por dia. Começar com cinco minutos de revisão e terminar com uma frase dita sem ler.
+
+1. Gravar uma resposta de dois minutos sobre um tema familiar.
+2. Ouvir uma cena curta, imitar duas falas e resumi-la.
+3. Ler um artigo e explicar o argumento sem consultar o texto.
+4. Escrever uma opinião e rever um erro recorrente.
+5. Conversar com o Milo e usar três expressões da semana.
+6. Repetir a tarefa oral com uma pergunta diferente. Comparar pausas, clareza, precisão e necessidade de ajuda. Escolher uma dificuldade para a semana seguinte.
+
+Uma vez por mês, usar uma tarefa externa com critérios do QECR para calibrar a autoavaliação. O número de entradas disponíveis e o tempo de estudo não certificam um nível.
