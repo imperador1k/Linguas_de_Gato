@@ -24,7 +24,7 @@ import {
   type VocabularyPracticeSet,
   type VocabularyQuestionType,
 } from '@ldg/shared';
-import { ArrowRight, BookOpenText, Dumbbell, Eye, Library, LoaderCircle, Plus, Sparkles, Trash } from 'lucide-react';
+import { ArrowRight, BookA, Dumbbell, Eye, Library, LoaderCircle, Plus, Sparkles, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
@@ -379,10 +379,10 @@ export function VocabularyPage() {
     <>
       <PageHeader
         eyebrow="Vocabulary"
-        title="Your personal dictionary."
-        description="Words and expressions you met while reading or anywhere else, what they mean in Portuguese, and what you have shown you can do with each one."
+        title="My vocabulary"
+        description="Save expressions, practise recall and revisit words when they are due."
         actions={
-          storage ? (
+          storage && hasEntries ? (
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => openTrainer()}>
                 <Dumbbell aria-hidden="true" />
@@ -392,12 +392,10 @@ export function VocabularyPage() {
                 <Plus aria-hidden="true" />
                 Add word
               </Button>
-              {hasEntries ? (
-                <Button variant="secondary" onClick={openPanel}>
-                  <Sparkles aria-hidden="true" />
-                  Practise with AI
-                </Button>
-              ) : null}
+              <Button variant="secondary" onClick={openPanel}>
+                <Sparkles aria-hidden="true" />
+                Practise with AI
+              </Button>
             </div>
           ) : null
         }
@@ -434,25 +432,21 @@ export function VocabularyPage() {
               <LibraryView collection={entries} onTrain={(pack, filters) => openTrainer({ pack, filters, source: 'library' })} />
             ) : view === 'collection' && entries.length === 0 ? (
               <EmptyState
-                title="Nothing saved yet."
+                icon={Library}
+                title="Start your collection"
                 action={
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm" onClick={() => setAdding((current) => ({ open: true, key: current.key + 1, dirty: false }))}>
-                      <Plus aria-hidden="true" />
-                      Add a word
-                    </Button>
-                    <Link to="/reading" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
-                      <BookOpenText aria-hidden="true" />
-                      Go to Reading
+                    <Link to="/dictionary" className={buttonVariants()}>
+                      <BookA aria-hidden />Find a word
                     </Link>
-                    <Button size="sm" variant="ghost" onClick={() => setView('library')}>
-                      <Library aria-hidden="true" />
-                      Browse the library
+                    <Button variant="secondary" onClick={() => setAdding((current) => ({ open: true, key: current.key + 1, dirty: false }))}>
+                      <Plus aria-hidden />Add manually
                     </Button>
+                    <Button variant="secondary" onClick={() => setView('library')}>Browse packs</Button>
                   </div>
                 }
               >
-                Add a word you met anywhere with its Portuguese meaning, or select an expression in a Reading text, look it up and save it. Then train it in both directions and in context.
+                Find a word in the dictionary and save the meaning you want to practise. For a ready-made set, open Library.
               </EmptyState>
             ) : view === 'collection' ? (
               <>

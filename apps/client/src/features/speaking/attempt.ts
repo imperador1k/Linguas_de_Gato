@@ -66,6 +66,7 @@ export function summarizeReview(segments: readonly ReviewedSegment[]): ReviewSum
 }
 
 export interface AttemptInput {
+  readonly conversation?: SpeakingAttempt['conversation'];
   readonly id: string;
   readonly prompt: SpeakingPrompt;
   readonly mode: SpeakingMode;
@@ -82,6 +83,7 @@ export function createAttempt(input: AttemptInput): SpeakingAttempt {
   const segments = input.segments.filter((segment) => segment.text.trim() !== '' || segment.recognizedText.trim() !== '');
   return {
     id: input.id,
+    ...(input.conversation && { conversation: input.conversation }),
     version: SPEAKING_RECORD_VERSION,
     language: DEFAULT_TARGET_LANGUAGE,
     prompt: input.prompt,

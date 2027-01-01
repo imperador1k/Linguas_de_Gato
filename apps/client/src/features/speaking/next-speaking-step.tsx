@@ -9,6 +9,7 @@ export function NextSpeakingStep({ attempt, storage }: { attempt: SpeakingAttemp
   const [previous, setPrevious] = useState<SpeakingAttempt | null | 'loading' | 'missing' | 'error'>(null);
   const task = findLibraryPrompt(attempt.prompt.promptId ?? '');
   if (!task) return null;
+  const next = task.nextPromptId && findLibraryPrompt(task.nextPromptId);
 
   async function compare() {
     setPrevious('loading');
@@ -24,6 +25,7 @@ export function NextSpeakingStep({ attempt, storage }: { attempt: SpeakingAttemp
   return (
     <section aria-label="Speaking practice" className="mb-6 grid gap-3 rounded-xl border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
+        {next && <Link className={buttonVariants({ size: 'sm' })} to={`/speaking/practice/library/${next.id}`}>Next turn · {next.title.split(' · ').pop()}</Link>}
         <Link className={buttonVariants({ variant: 'secondary', size: 'sm' })} to={`/speaking/practice/library/${task.id}`}>Speak again</Link>
         <button type="button" className="px-2 py-2 text-sm font-medium text-brand underline" disabled={previous === 'loading'}
           onClick={() => previous && previous !== 'error' ? setPrevious(null) : void compare()}>

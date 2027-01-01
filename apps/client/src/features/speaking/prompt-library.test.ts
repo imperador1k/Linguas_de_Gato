@@ -11,7 +11,6 @@ describe('PROMPT_LIBRARY', () => {
 
   it('covers every category at both B2 and C1', () => {
     for (const category of SPEAKING_CATEGORIES) {
-      // The curated library covers B2 and C1; C2 tasks come from AI generation.
       for (const level of ['B2', 'C1'] as const) {
         expect(PROMPT_LIBRARY.some((prompt) => prompt.category === category && prompt.level === level), `${category} ${level}`).toBe(true);
       }
@@ -29,4 +28,21 @@ describe('PROMPT_LIBRARY', () => {
     expect(findLibraryPrompt('work-remote-or-office')?.level).toBe('B2');
     expect(findLibraryPrompt('nope')).toBeUndefined();
   });
+});
+
+it('offers two complete three-turn C2 role plays with distinct prompts', () => {
+  const turns = PROMPT_LIBRARY.filter(task => task.level === 'C2');
+  const starts = turns.filter(task => !turns.some(other => other.nextPromptId === task.id));
+  expect(starts).toHaveLength(2);
+  const seen = new Set<string>();
+  for (const start of starts) {
+    let current = start;
+    for (let turn = 0; turn < 3; turn++) {
+      expect(seen.has(current.id)).toBe(false);
+      seen.add(current.id);
+      if (turn < 2) current = turns.find(task => task.id === current.nextPromptId)!;
+      else expect(current.nextPromptId).toBeUndefined();
+    }
+  }
+  expect(seen.size).toBe(turns.length);
 });

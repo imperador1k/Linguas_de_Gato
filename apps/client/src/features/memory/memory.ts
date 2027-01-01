@@ -17,8 +17,8 @@ import { useSyncExternalStore } from 'react';
 /**
  * Milo's memory, kept only in this browser. The pure rules and validation
  * live in `@ldg/shared`; this store adds local storage, cross-tab sync and
- * the hook Settings uses. `miloMemoriesForPrompt` is the read side for the
- * future Speaking mentor.
+ * the hook Settings uses. `miloMemoriesForPrompt` is the read side used by
+ * the Speaking conversation client.
  */
 export type MemoryActionResult = MiloMemoryMutation | 'storage_error';
 

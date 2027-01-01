@@ -36,7 +36,7 @@ Each module has a status: **Available** (implemented), **In progress**, or **Pla
 | Module | Purpose | Key capabilities | Status |
 | --- | --- | --- | --- |
 | Listening | Comprehension of authentic audio/video | Media import, custom audio controls, automatic transcription (Groq Whisper), subtitle import, synchronised transcript (files and YouTube), replay line, A-B loop, dictation with word-level feedback, AI comprehension exercises grounded in the transcript, saved sessions | Available |
-| Speaking | Deliberate speaking practice with evidence-based feedback | B2/C1 prompt library, custom topics and AI-generated B2/C1/C2 tasks, free and guided modes, microphone recording, Whisper transcription with learner review, AI feedback on grammar, vocabulary, coherence, naturalness and task achievement (every correction quoted from the transcript), deterministic fluency measurements, follow-up exercises, saved attempts; pronunciation scoring planned | Available |
+| Speaking | Deliberate speaking practice with evidence-based feedback | Milo scene conversations with optional learner-controlled memory; B2/C1 prompt library, custom topics and AI-generated B2/C1/C2 tasks, free and guided modes, microphone recording, Whisper transcription with learner review, AI feedback on grammar, vocabulary, coherence, naturalness and task achievement (every correction quoted from the transcript), deterministic fluency measurements, follow-up exercises, saved attempts; pronunciation scoring planned | Available |
 | Writing | Accuracy and naturalness in long-form output | AI-generated B1–C2 tasks in 12 formats, autosaved drafts, evidence-based feedback separating errors from suggestions, annotated corrections, optional improved version | Available |
 | Grammar | Targeted B1–C2 structures | AI-generated sets in six question types on 12 areas, verified answer keys, deterministic scoring, rules and distractor explanations, retries and history | Available |
 | Reading | Comprehension of authentic-feeling and personal texts | AI-generated B1–C2 texts and pasted texts, adjustable reading view, saved progress, contextual lookups, comprehension questions grounded in the text | Available |
@@ -80,7 +80,7 @@ The Media Importer is shared infrastructure, used first by Listening and later b
 - **Review:** the learner corrects words the recogniser misheard, per segment, and is told to keep their own mistakes. Feedback is only requested on the confirmed transcript.
 - **Feedback:** qualitative levels only (Strong / Developing / Needs attention), never scores or CEFR labels. Every correction shows the original words, a correction, an explanation, an optional more natural alternative, and the timestamp; quotes are verified against the transcript and unverifiable claims are withheld. Fluency is reported as deterministic measurements with their limits stated. Pronunciation, accent and intonation are explicitly not assessed.
 - **Exercises:** two to five follow-ups built from the learner's own sentences (correct the error, natural collocation, reformulate, linking, develop the argument), with saved answers and a model answer.
-- **Planned: Milo and memory.** Milo is the planned real-time speaking mentor. Settings -> Memory lets the learner add, edit, delete, disable or clear facts they want Milo to remember (up to 100, 300 characters each), saved only in this browser and included in backups. Nothing from Memory is sent to the AI today; the mentor conversation and memory-aware requests are planned.
+- **Milo and memory:** the real-time conversation mentor supports scene practice from Today and Speaking. Settings -> Memory lets the learner add, edit, delete, disable or clear facts they want Milo to remember (up to 100, 300 characters each), saved only in this browser and included in backups. Memories are sent as untrusted context only when the Settings switch and per-conversation switch are both on; chat history is not persisted.
 
 ### 5.5 AI exercise generation
 
@@ -125,7 +125,7 @@ Generation happens only when the learner presses a "Generate" button, uses the c
 | Data | Location | Retention |
 | --- | --- | --- |
 | Preferences (theme) | `localStorage` | Until cleared |
-| Milo memories (facts saved in Settings -> Memory) | `localStorage` | Until deleted or cleared; included in backups. Not sent to Groq because the mentor is planned |
+| Milo memories (facts saved in Settings -> Memory) | `localStorage` | Until deleted or cleared; included in backups. Sent to Groq only for a conversation with both memory switches on; never stored on the server |
 | Imported media | A copy in IndexedDB, kept by default for files ≤ 100 MB (opt-out at creation; larger files up to 500 MB on request); otherwise browser memory only | Until the copy or session is deleted; without a copy, the page lifetime (the session then asks for the file again) |
 | Listening sessions, subtitles and transcripts | IndexedDB (`linguas-de-gato` database) | Until deleted by the learner |
 | Dictation attempts (last 20 per line) | IndexedDB | Until the session or its transcript is deleted or replaced |

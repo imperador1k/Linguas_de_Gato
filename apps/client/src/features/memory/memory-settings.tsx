@@ -1,7 +1,6 @@
 import { MILO_MEMORY_LIMITS, type MiloMemoryItem } from '@ldg/shared';
 import { Brain, Pencil, Plus, Trash } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -128,15 +127,8 @@ export function MemorySettings() {
     <div className="flex flex-col gap-6">
       <SettingsGroup
         title="Milo's memory"
-        description="Facts you choose to remember about you. They are saved only in this browser, never in an account or on the server, and included in your backups."
+        description="Facts you choose to remember about you. They are saved only in this browser and included in your backups. Milo receives them only when this setting and the conversation's memory switch are both on."
       >
-        <Notice>
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <Badge variant="outline">Planned</Badge>
-            <span>Milo is the planned Speaking mentor. You can prepare memories now; they will be read when the mentor is available.</span>
-          </p>
-        </Notice>
-
         <label className="flex items-start gap-3 rounded-md border px-3.5 py-3 text-sm">
           <input type="checkbox" className="mt-0.5 size-4 accent-[var(--brand)]" checked={memory.enabled} onChange={(event) => onToggle(event.target.checked)} />
           <span className="min-w-0">

@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 /**
  * Milo's local memory: facts the learner chooses to be remembered across
- * conversations. The Speaking mentor is planned; this contract lets Settings
- * validate local data and lets the future mentor read one stable shape.
+ * conversations. Settings validates local data and the Speaking mentor may
+ * read one stable shape after the learner opts into sharing it.
  */
 
 export const MILO_MEMORY_STORAGE_KEY = 'ldg.milo.memory';

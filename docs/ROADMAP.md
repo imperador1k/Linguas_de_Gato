@@ -53,9 +53,9 @@ Files above the upload limit are rejected with a clear message. Automatic splitt
 - Listening: comprehension questions (main idea, detail, inference, speaker intention, vocabulary in context; multiple choice and short answer) grounded in the saved transcript; answer first, then results with explanations and the evidence passage.
 - Database v3 (`listeningExercises`). Writing, Grammar, Reading and Vocabulary will add their own generators when those modules are built.
 
-### Later: speaking
+### Speaking mentor
 
-- Milo, a real-time speaking mentor with learner-controlled memory. Settings -> Memory already stores, validates and backs up the chosen facts locally; the conversation and sending them only when the learner uses Milo are planned.
+- Milo provides real-time scene conversations from Speaking and Today. Settings -> Memory stores, validates and backs up the learner's chosen facts locally; facts are sent only when both the Settings switch and the conversation's per-chat switch are on.
 - Pronunciation and prosody feedback needs dedicated audio analysis (phoneme alignment), not a transcript; deferred.
 - A view of recurring mistakes across attempts: done in Progress (M6).
 

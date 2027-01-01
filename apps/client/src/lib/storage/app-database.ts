@@ -23,9 +23,10 @@ import { openDatabase } from './indexed-db';
  *   dismiss/complete decisions) and trainingSessions (a log of generated
  *   targeted practice). All analytics are derived from the module stores on
  *   demand, so nothing else changes. Existing stores are left untouched.
+ * - v7 (Milo): learner-confirmed facts, never chat histories.
  */
 export const APP_DB_NAME = 'linguas-de-gato';
-export const APP_DB_VERSION = 6;
+export const APP_DB_VERSION = 7;
 
 export const LISTENING_EXERCISES_BY_SESSION = 'bySession';
 export const WRITING_ATTEMPTS_BY_TASK = 'byTask';
@@ -40,6 +41,7 @@ export const STORES = {
   speakingAttempts: 'speakingAttempts',
   speakingRecordings: 'speakingRecordings',
   speakingTopics: 'speakingTopics',
+  miloFacts: 'miloFacts',
   listeningExercises: 'listeningExercises',
   writingTasks: 'writingTasks',
   writingDrafts: 'writingDrafts',
@@ -89,6 +91,7 @@ export function upgradeAppDatabase(database: IDBDatabase, oldVersion: number): v
     database.createObjectStore(STORES.recommendationStates, { keyPath: 'id' });
     database.createObjectStore(STORES.trainingSessions, { keyPath: 'id' });
   }
+  if (oldVersion < 7) database.createObjectStore(STORES.miloFacts, { keyPath: 'id' });
 }
 
 export function openAppDatabase(factory?: IDBFactory): Promise<IDBDatabase> {

@@ -67,7 +67,7 @@ describe('export', () => {
     const database = await seeded();
     const backup = await createBackup(database, { includeMedia: false, now: NOW, storage: { getItem: (key) => (key === 'ldg:theme' ? 'dark' : null) } });
     const envelope = JSON.parse(backup.json);
-    expect(envelope).toMatchObject({ format: 'linguas-de-gato-backup', schemaVersion: 1, exportedAt: NOW, app: { version: '0.1.0', databaseVersion: 6 } });
+    expect(envelope).toMatchObject({ format: 'linguas-de-gato-backup', schemaVersion: 1, exportedAt: NOW, app: { version: '0.1.0', databaseVersion: 7 } });
     expect(Object.keys(envelope.stores).sort()).toEqual([...BACKUP_STORE_NAMES].sort());
     expect(envelope.counts).toMatchObject({ sessions: 2, speakingAttempts: 1, recommendationStates: 1 });
     expect(envelope.preferences).toEqual({ 'ldg:theme': 'dark' });
@@ -178,8 +178,8 @@ describe('import', () => {
   });
 });
 
-describe('database migration v5 → v6', () => {
-  it('adds the learning stores without touching existing records', async () => {
+describe('database migration v5 → v7', () => {
+  it('adds learning and Milo stores without touching existing records', async () => {
     const factory = new IDBFactory();
     const v5 = await openDatabase({
       name: APP_DB_NAME,
@@ -207,8 +207,8 @@ describe('database migration v5 → v6', () => {
     v5.close();
 
     const database = await openAppDatabase(factory);
-    expect(database.version).toBe(6);
-    expect([...database.objectStoreNames]).toEqual(expect.arrayContaining(['recommendationStates', 'trainingSessions']));
+    expect(database.version).toBe(7);
+    expect([...database.objectStoreNames]).toEqual(expect.arrayContaining(['recommendationStates', 'trainingSessions', 'miloFacts']));
     const data = await loadLearningData(database);
     expect(data.snapshot.listeningSessions).toEqual([SESSION]);
     expect(data.snapshot.speakingAttempts).toEqual([recordedAttempt]);

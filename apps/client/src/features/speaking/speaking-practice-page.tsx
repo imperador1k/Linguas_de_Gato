@@ -7,6 +7,7 @@ import {
   formatTimestamp,
   type GeneratedSpeakingDetails,
   type ReviewedSegment,
+  type SpeakingAttempt,
   type SpeakingMode,
   type SpeakingPrompt,
   type TargetDurationSeconds,
@@ -14,7 +15,7 @@ import {
 } from '@ldg/shared';
 import { AudioLines, RotateCcw } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
-import { useBlocker, useNavigate, useParams } from 'react-router';
+import { Link, useBlocker, useNavigate, useParams, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,9 @@ import { TranscriptReview } from './transcript-review';
 import { useWorkInProgress } from '@/lib/work-in-progress';
 
 interface LoadedTask {
+  readonly dictionaryUrl?: string;
+  readonly conversation?: SpeakingAttempt['conversation'];
+  readonly quote?: string;
   readonly prompt: SpeakingPrompt;
   readonly structure: readonly string[];
   readonly suggested: TargetDurationSeconds;
@@ -123,12 +127,13 @@ function TaskCard({ task, mode }: { task: LoadedTask; mode: SpeakingMode }) {
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="neutral">{CATEGORY_LABELS[prompt.category]}</Badge>
+          {task.dictionaryUrl ? <Badge variant="brand">Use this meaning</Badge> : <Badge variant="neutral">{CATEGORY_LABELS[prompt.category]}</Badge>}
           {task.generated ? <Badge variant="brand">AI-generated · {FORMAT_LABELS[task.generated.format].label}</Badge> : null}
           {prompt.level ? <Badge variant="outline">{prompt.level}</Badge> : <Badge variant="outline">Your topic</Badge>}
         </div>
         <CardTitle className="mt-2 font-serif text-2xl font-normal">{prompt.title}</CardTitle>
         <CardDescription className="text-base text-foreground">{prompt.instructions}</CardDescription>
+        {task.dictionaryUrl && <Link className="text-xs underline" to={task.dictionaryUrl}>Definition from Wiktionary · CC BY-SA 4.0 · Open dictionary</Link>}
       </CardHeader>
       <CardContent className="flex flex-col gap-5 pt-1">
         {prompt.points.length > 0 ? (
@@ -281,6 +286,9 @@ function PracticeSettings({
 
 export function SpeakingPracticePage() {
   const { source, topicId = '' } = useParams();
+  const [params] = useSearchParams();
+  const senseId = params.get('sense') ?? '';
+  const dictionaryUrl = `/dictionary?entry=${encodeURIComponent(topicId)}`;
   const navigate = useNavigate();
   const storage = useSpeakingStorage();
   const capabilities = useCapabilities();
@@ -317,8 +325,25 @@ export function SpeakingPracticePage() {
       />
     ) : null;
 
-  // Load the task: a library prompt, or a saved custom topic.
+  // Resolve dictionary IDs locally. Opening a task never creates a saved topic.
   useEffect(() => {
+    if (source === 'dictionary') {
+      let current = true;
+      setTask(null);
+      void import('./dictionary-task').then(({ loadDictionaryTask }) => loadDictionaryTask(topicId, senseId)).then(
+        prompt => {
+          if (!current) return;
+          setTask(prompt ? {
+            prompt, dictionaryUrl, suggested: 60,
+            structure: ['Set the scene (15 seconds)', 'Tell the story (30 seconds)', 'Rephrase the key idea (15 seconds)'],
+          } : 'missing');
+          setTarget(60);
+          setMode('guided');
+        },
+        () => current && setTask('missing'),
+      );
+      return () => { current = false; };
+    }
     if (source === 'library') {
       const found = findLibraryPrompt(topicId);
       setTask(found ? { prompt: toSpeakingPrompt(found), structure: found.structure, suggested: found.suggestedDurationSeconds } : 'missing');
@@ -327,6 +352,27 @@ export function SpeakingPracticePage() {
     }
     if (!storage) return;
     let active = true;
+    if (source === 'follow-up') {
+      void storage.repository.getAttempt(topicId).then(parent => {
+        if (!active) return;
+        if (!parent?.followUp) {
+          setTask('missing');
+          return;
+        }
+        setTask({
+          prompt: {
+            ...parent.prompt, source: 'custom', promptId: null,
+            instructions: parent.followUp.question, points: [],
+          },
+          conversation: { parentId: parent.id, turn: (parent.conversation?.turn ?? 1) + 1 },
+          quote: parent.followUp.quote,
+          structure: [], suggested: 60,
+        });
+        setTarget(60);
+        setMode('free');
+      }, () => active && setTask('missing'));
+      return () => { active = false; };
+    }
     void storage.repository.listTopics().then(
       (topics) => {
         if (!active) return;
@@ -346,7 +392,7 @@ export function SpeakingPracticePage() {
     return () => {
       active = false;
     };
-  }, [source, topicId, storage]);
+  }, [source, topicId, storage, senseId, dictionaryUrl]);
 
   const busy = isTranscriptionBusy(job.state) || saving;
   const stage: Stage = transcription
@@ -398,6 +444,7 @@ export function SpeakingPracticePage() {
     const attempt = createAttempt({
       id: crypto.randomUUID(),
       prompt: task.prompt,
+      conversation: task.conversation,
       mode,
       targetDurationSeconds: target,
       recordingDurationMs: recording.durationMs,
@@ -422,8 +469,8 @@ export function SpeakingPracticePage() {
       <PageHeader
         eyebrow="Speaking"
         title="Topic not found"
-        description="It may have been deleted."
-        back={{ to: '/speaking', label: 'Speaking' }}
+        description={source === 'dictionary' ? 'This meaning could not be loaded. Open the dictionary and try again.' : 'It may have been deleted.'}
+        back={source === 'dictionary' ? { to: dictionaryUrl, label: 'Dictionary' } : { to: '/speaking', label: 'Speaking' }}
       />
     );
   }
@@ -440,9 +487,10 @@ export function SpeakingPracticePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Speaking practice"
+        eyebrow={task.conversation ? `Conversation · Turn ${task.conversation.turn}` : 'Speaking practice'}
         title={<span className="break-words">{task.prompt.title}</span>}
-        back={{ to: '/speaking', label: 'Speaking' }}
+        description={task.quote ? `You said “${task.quote}”` : ''}
+        back={source === 'dictionary' ? { to: dictionaryUrl, label: 'Dictionary' } : { to: '/speaking', label: 'Speaking' }}
       />
 
       {capabilities.status === 'ready' && !transcriptionAvailable ? (
