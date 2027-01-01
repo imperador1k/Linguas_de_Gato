@@ -1,9 +1,9 @@
 import type { ListeningSession, YouTubeVideoRef } from '@ldg/shared';
 import { FileMusic, Plus, Sparkles, SquarePlay } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { HelpDisclosure } from '@/components/ui/help-disclosure';
 import { Notice } from '@/components/ui/notice';
 import { SidePanel } from '@/components/ui/side-panel';
@@ -83,7 +83,8 @@ function NewSessionPanel({ open, storage, onClose }: { open: boolean; storage: L
  */
 export function ListeningPage() {
   const storage = useListeningStorage();
-  const [panel, setPanel] = useState({ open: false, key: 0 });
+  const [params] = useSearchParams();
+  const [panel, setPanel] = useState({ open: params.get('new') === '1', key: 0 });
   const openPanel = () => setPanel((current) => ({ open: true, key: current.key + 1 }));
 
   return (
@@ -93,10 +94,13 @@ export function ListeningPage() {
         title="Listen closely, line by line."
         description="Bring in a recording you own or a YouTube lesson. Transcribe it or add its subtitles, loop hard passages, and test yourself with dictation."
         actions={
-          <Button onClick={openPanel}>
-            <Plus aria-hidden="true" />
-            New session
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/listening/watch" className={buttonVariants({ variant: 'secondary' })}>Film &amp; series club</Link>
+            <Button onClick={openPanel}>
+              <Plus aria-hidden="true" />
+              New session
+            </Button>
+          </div>
         }
       />
 

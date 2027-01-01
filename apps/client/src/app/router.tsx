@@ -37,6 +37,13 @@ export const router = createBrowserRouter([
         },
       },
       {
+        path: 'listening/watch',
+        lazy: async () => {
+          const { WatchPage } = await import('@/features/listening/watch-page');
+          return { Component: WatchPage };
+        },
+      },
+      {
         path: 'listening/session/:sessionId',
         lazy: async () => {
           const { ListeningSessionPage } = await import('@/features/listening/listening-session-page');
