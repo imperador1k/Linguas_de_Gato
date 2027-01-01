@@ -5218,6 +5218,229 @@
    "reason": "A pad of paper has sheets fastened at one end.",
    "finding": "pair-04 03-129",
    "sense": "A set of sheets (of paper) joined together at one end, forming a cuboid shape."
+  },
+  {
+   "lemma": "gloss over",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "encobrir",
+     "evidence": {
+      "language": "pt",
+      "page": "encobrir",
+      "partOfSpeech": "verb",
+      "gloss": "to hide, cover up, mask"
+     }
+    }
+   ],
+   "reason": "Covering up a mistake or crime is a specific sense of encobrir.",
+   "finding": "phase-two priority",
+   "sense": "To cover up a mistake or a crime; to hush up or whitewash."
+  },
+  {
+   "lemma": "tell on",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "delatar",
+     "evidence": {
+      "language": "pt",
+      "page": "delatar",
+      "partOfSpeech": "verb",
+      "gloss": "to grass; to snitch (to inform on)"
+     }
+    }
+   ],
+   "reason": "Report someone to an authority.",
+   "finding": "phase-two #64",
+   "sense": "To inform on, to rat out; to tell a person in authority that someone else has done something wrong."
+  },
+  {
+   "lemma": "nuance",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "subtil",
+    "sutileza"
+   ],
+   "add": [
+    {
+     "text": "subtileza",
+     "evidence": {
+      "language": "pt",
+      "page": "subtileza",
+      "partOfSpeech": "noun",
+      "gloss": "European Portuguese standard spelling of sutileza"
+     }
+    }
+   ],
+   "reason": "Subtil is an adjective. Prefer the European spelling subtileza.",
+   "finding": "phase-two priority",
+   "sense": "Subtlety or fine detail."
+  },
+  {
+   "lemma": "bring forth",
+   "partOfSpeech": "verb",
+   "gloss": "To give birth.",
+   "remove": [
+    "conceber",
+    "procriar"
+   ],
+   "add": [],
+   "reason": "Conception and reproduction are distinct from giving birth.",
+   "finding": "phase-two #55"
+  },
+  {
+   "lemma": "wit",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "intelectual",
+    "humorístico",
+    "engraçado"
+   ],
+   "add": [],
+   "reason": "Keep the abstract nouns for intellectual ability and spoken humour.",
+   "finding": "phase-two #121"
+  },
+  {
+   "lemma": "ass",
+   "partOfSpeech": "noun",
+   "gloss": "vulgar slang: sex",
+   "remove": [
+    "xiri",
+    "xibiu",
+    "bunda"
+   ],
+   "add": [],
+   "reason": "Anatomical terms are misleading as translations for the act.",
+   "finding": "phase-two #130"
+  },
+  {
+   "lemma": "musical",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [
+    "musicista"
+   ],
+   "add": [],
+   "reason": "A musician is a person, not the adjective for musical aptitude.",
+   "finding": "phase-two #141"
+  },
+  {
+   "lemma": "coach",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "ônibus",
+    "ônibus rodoviario"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "carbon dioxide",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "gás carbônico"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "collegiate",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [
+    "acadêmica"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "telephone number",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "número telefônico"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "ghost",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "lêmure"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "marry",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [
+    "dar em matrimônio"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "peter",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "pênis"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "tone",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "tônus"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "chap",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "cabra"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "kid",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "piá"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
   }
  ],
  "senses": [

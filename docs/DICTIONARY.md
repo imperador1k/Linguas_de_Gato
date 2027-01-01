@@ -2,7 +2,7 @@
 
 A bilingual **English ↔ Portuguese reference library**: look up English words and expressions in Portuguese, and Portuguese words in English. It is separate from the Vocabulary Trainer and its curated packs (`docs/VOCABULARY_PACKS.md`): different files, formats, sources and licences.
 
-**Status (2026-12-30): stages 1–11 done; dictionary 0.2.3 published.** Release build 0.2.3 ships 5,000 entries and 31,345 senses under `apps/client/public/content/dictionary/` (Wiktionary CC BY-SA 4.0 only; no CEFR layer, no frequency ranks). All 15 automatic gates pass; the owner chose to publish it before a fresh 150-entry review, so the stage-12 review gate remains open for expansions beyond 5,000. Stage 13 supports saving individual meanings. Stage 14 adds local lookup in Reading. Pack cross-links and stages 15–16 remain planned.
+**Dictionary 0.3.0** ships 10,000 entries and 55,541 senses under `apps/client/public/content/dictionary/`. Wiktionary provides the lexical content and Octanove provides C1/C2 assessments, both under CC BY-SA 4.0. No ranks or CEFR-J data ship. All 15 automatic gates pass. See the [phase 2 review](vocabulary-review/dictionary-phase-two-01.md) for the sample of 150 new entries and its limitations. The app supports saving individual meanings and local lookup in Reading.
 
 Done so far:
 - contracts, search functions and this document;
@@ -14,9 +14,9 @@ Done so far:
 - lexical decisions on the same entries (§16): what the source says is kept, and what cannot be read safely is listed for the owner;
 - CEFR sources, licences and a publication strategy (§17): the lexicon can be published without CEFR; CEFR-J's levels wait for a permission;
 - the last technical gaps before the first publication (§18): the link to each entry's Wiktionary page, the licence file, and pages older than the dictionary;
-- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), its first phase of 5,000 (§19), and the publication of 0.2.3.
+- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), its first phase of 5,000 (§19), and the second phase of 10,000 (0.3.0).
 
-The earlier pilots remain development builds under `tools/vocabulary-data/output/` (not committed). The id registry of the published 0.2.3 is committed at `tools/vocabulary-data/content/dictionary-ids.json`.
+The earlier pilots remain development builds under `tools/vocabulary-data/output/` (not committed). The id registry of 0.3.0 is committed at `tools/vocabulary-data/content/dictionary-ids.json`.
 
 ## 1. Scope
 

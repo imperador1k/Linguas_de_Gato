@@ -1,0 +1,151 @@
+number	group	entryId	finding	note
+1	advanced	en:hapless:adjective	—	—
+2	advanced	en:abstraction:noun	—	—
+3	advanced	en:amateur:noun	—	—
+4	advanced	en:incumbent:adjective	—	—
+5	advanced	en:neutralize:verb	—	—
+6	advanced	en:conceive:verb	—	—
+7	advanced	en:edifice:noun	contexto	escola no sentido de corrente de pensamento
+8	advanced	en:ruminate:verb	—	—
+9	advanced	en:calf:noun	—	—
+10	advanced	en:desertion:noun	—	—
+11	advanced	en:hedgehog:noun	—	—
+12	advanced	en:superficial:adjective	—	—
+13	advanced	en:manipulation:noun	—	—
+14	advanced	en:crave:verb	—	—
+15	advanced	en:trauma:noun	—	—
+16	advanced	en:ore:noun	—	—
+17	advanced	en:nocturnal:adjective	—	—
+18	advanced	en:calamity:noun	—	—
+19	advanced	en:discard:verb	—	—
+20	advanced	en:thicket:noun	—	—
+21	advanced	en:bribe:noun	—	—
+22	advanced	en:pendulum:noun	—	—
+23	advanced	en:euphemism:noun	—	—
+24	advanced	en:agile:adjective	—	—
+25	advanced	en:individualism:noun	—	—
+26	compounds	en:space-station:noun	—	—
+27	compounds	en:chaos-theory:noun	—	—
+28	compounds	en:dwarf-planet:noun	—	—
+29	compounds	en:first-aid:noun	—	—
+30	compounds	en:black-pepper:noun	—	—
+31	compounds	en:milk-tooth:noun	—	—
+32	compounds	en:postage-stamp:noun	—	—
+33	compounds	en:bus-stop:noun	—	—
+34	compounds	en:new-moon:noun	—	—
+35	compounds	en:wisdom-tooth:noun	—	—
+36	capitalised	en:afghan:noun	—	—
+37	capitalised	en:satanism:noun	—	—
+38	capitalised	en:turk:noun	registo	o sentido depreciativo exige a leitura do contexto
+39	capitalised	en:frenchman:noun	—	—
+40	capitalised	en:atm:noun	—	—
+41	capitalised	en:bolshevik:noun	—	—
+42	capitalised	en:european:noun	—	—
+43	capitalised	en:azerbaijani:noun	—	—
+44	capitalised	en:jew-s-harp:noun	—	—
+45	capitalised	en:kurdish:noun	—	—
+46	phrasal-verbs	en:flesh-out:verb	—	—
+47	phrasal-verbs	en:die-down:verb	lacuna	apenas definição em inglês
+48	phrasal-verbs	en:live-up:verb	lacuna	apenas definição em inglês
+49	phrasal-verbs	en:rise-up:verb	—	—
+50	phrasal-verbs	en:stand-by:verb	—	—
+51	phrasal-verbs	en:head-up:verb	—	—
+52	phrasal-verbs	en:space-out:verb	—	—
+53	phrasal-verbs	en:cool-off:verb	lacuna	apenas definição em inglês
+54	phrasal-verbs	en:back-out:verb	lacuna	apenas definição em inglês
+55	phrasal-verbs	en:bring-forth:verb	sentido	conceber e procriar não equivalem a dar à luz
+56	phrasal-verbs	en:wipe-off:verb	lacuna	apenas definição em inglês
+57	phrasal-verbs	en:dry-out:verb	lacuna	apenas definição em inglês
+58	phrasal-verbs	en:stress-out:verb	—	—
+59	phrasal-verbs	en:wash-up:verb	lacuna	apenas definição em inglês
+60	phrasal-verbs	en:wash-away:verb	lacuna	apenas definição em inglês
+61	phrasal-verbs	en:have-it-in-for:verb	lacuna	apenas definição em inglês
+62	phrasal-verbs	en:pat-down:verb	—	—
+63	phrasal-verbs	en:top-it-off:verb	—	—
+64	phrasal-verbs	en:tell-on:verb	lacuna	delatar documentado na página portuguesa
+65	phrasal-verbs	en:pull-oneself-together:verb	—	—
+66	expressions	en:behind-closed-doors:phrase	—	—
+67	expressions	en:as-a-matter-of-fact:phrase	—	—
+68	expressions	en:third-time-is-the-charm:phrase	—	—
+69	expressions	en:on-time:phrase	—	—
+70	expressions	en:in-the-way:phrase	—	—
+71	expressions	en:i-m-a-muslim:phrase	—	—
+72	expressions	en:the-early-bird-gets-the-worm:phrase	—	—
+73	expressions	en:here-lies:phrase	—	—
+74	expressions	en:at-night:phrase	—	—
+75	expressions	en:live-and-let-live:verb	—	—
+76	expressions	en:knowledge-is-power:phrase	—	—
+77	expressions	en:by-all-means:phrase	—	—
+78	expressions	en:so-help-me-god:phrase	—	—
+79	expressions	en:with-a-grain-of-salt:adverb	precisão	cum grano salis é uma expressão latina usada em português
+80	expressions	en:by-oneself:phrase	—	—
+81	pronunciations	en:beloved:adjective	—	—
+82	pronunciations	en:collapse:verb	—	—
+83	pronunciations	en:ambiguity:noun	—	—
+84	pronunciations	en:cap:noun	—	—
+85	pronunciations	en:rat:noun	—	—
+86	pronunciations	en:analogous:adjective	—	—
+87	pronunciations	en:brand:verb	—	—
+88	pronunciations	en:delay:noun	—	—
+89	pronunciations	en:dress:noun	—	—
+90	pronunciations	en:reject:verb	—	—
+91	regional	en:genre:noun	—	—
+92	regional	en:sign-language:noun	—	—
+93	regional	en:camera:noun	—	—
+94	regional	en:sketch:noun	—	—
+95	regional	en:fountain-pen:noun	—	—
+96	regional	en:flush-toilet:noun	—	—
+97	regional	en:holy-shit:interjection	variedade	interjeições com forte variação regional
+98	regional	en:naive:adjective	—	—
+99	regional	en:greenhouse-gas:noun	—	—
+100	regional	en:deficit:noun	—	—
+101	many-senses	en:pipe:noun	—	—
+102	many-senses	en:chip:noun	—	—
+103	many-senses	en:strip:verb	—	—
+104	many-senses	en:hook:noun	—	—
+105	many-senses	en:pitch:noun	—	—
+106	many-senses	en:beat:noun	—	—
+107	many-senses	en:bob:noun	lacuna	apenas definição em inglês
+108	many-senses	en:tag:noun	—	—
+109	many-senses	en:flash:noun	—	—
+110	many-senses	en:gate:noun	—	—
+111	homonyms	en:void:verb	—	—
+112	homonyms	en:suspect:adjective	—	—
+113	homonyms	en:desert:noun	—	—
+114	homonyms	en:calm:noun	—	—
+115	homonyms	en:faint:adjective	—	—
+116	homonyms	en:welcome:noun	—	—
+117	homonyms	en:brief:verb	—	—
+118	homonyms	en:stone:adjective	—	—
+119	homonyms	en:weekly:adverb	—	—
+120	homonyms	en:danish:noun:2	lacuna	apenas definição em inglês
+121	ambiguous-translations	en:wit:noun	sentido	intelectual, humorístico e engraçado não traduzem os conceitos abstratos
+122	ambiguous-translations	en:trigger:verb	—	—
+123	ambiguous-translations	en:coach:noun	variedade	ônibus e ônibus rodoviario são inadequados no índice PT-PT
+124	ambiguous-translations	en:shade:noun	—	—
+125	ambiguous-translations	en:yard:noun	—	—
+126	ambiguous-translations	en:breach:noun	—	—
+127	ambiguous-translations	en:assignment:noun	—	—
+128	ambiguous-translations	en:switch:noun	—	—
+129	ambiguous-translations	en:shake:verb	—	—
+130	ambiguous-translations	en:ass:noun	sentido	termos anatómicos usados como equivalente do ato sexual
+131	ambiguous-translations	en:guy:noun	—	—
+132	ambiguous-translations	en:fox:noun	—	—
+133	ambiguous-translations	en:observe:verb	—	—
+134	ambiguous-translations	en:roll:verb	—	—
+135	ambiguous-translations	en:brass:noun	—	—
+136	general	en:on-an-empty-stomach:phrase	—	—
+137	general	en:satisfactory:adjective	—	—
+138	general	en:factory:noun	—	—
+139	general	en:flood:noun	—	—
+140	general	en:evil-eye:noun	—	—
+141	general	en:musical:adjective	sentido	musicista designa a pessoa e não a aptidão musical
+142	general	en:merger:noun	—	—
+143	general	en:fifteenth:adjective	—	—
+144	general	en:ruler:noun	—	—
+145	general	en:sunlight:noun	—	—
+146	general	en:fire-brigade:noun	—	—
+147	general	en:cult:noun	—	—
+148	general	en:elevation:noun	—	—
+149	general	en:grip:verb	—	—
+150	general	en:get-up-on-the-wrong-side-of-the-bed:verb	—	—

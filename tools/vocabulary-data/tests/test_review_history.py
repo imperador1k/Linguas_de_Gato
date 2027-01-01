@@ -58,3 +58,19 @@ class ReviewHistoryTests(unittest.TestCase):
         for index, name in enumerate(("a", "b")):
             expected = [(key, eid) for key, items in groups.items() for eid in items[index::2]]
             self.assertEqual([(r["group"], r["entryId"]) for r in rows if r["sample"] == name], expected)
+
+    def test_phase_two_sample_and_findings(self):
+        from vocabulary_data.dictionary_review import PHASE_TWO_GROUPS
+        name = "dictionary-phase-two-01"
+        groups = json.loads((HISTORY / f"{name}.json").read_text(encoding="utf-8"))["groups"]
+        self.assertEqual({key: len(ids) for key, ids in groups.items()}, PHASE_TWO_GROUPS)
+        expected = [(group, eid) for group, ids in groups.items() for eid in ids]
+        ids = {eid for _, eid in expected}
+        self.assertEqual(len(ids), 150)
+        registry = json.loads((CONTENT / "dictionary-ids.json").read_text(encoding="utf-8"))
+        self.assertFalse(ids.intersection(e["id"] for e in registry["entries"] if e["introducedIn"].startswith("0.2.") or e["introducedIn"] == "0.1.0"))
+        path = ROOT.parents[1] / "docs/vocabulary-review" / f"{name}.tsv"
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter="\t"))
+        self.assertEqual([(r["group"], r["entryId"]) for r in rows], expected)
+        self.assertEqual([r["number"] for r in rows if r["finding"] == "sentido"], ["55", "121", "130", "141"])
