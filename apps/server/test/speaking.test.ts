@@ -462,6 +462,26 @@ describe('Voice chat turns', () => {
       expect(mock).not.toHaveBeenCalled();
     });
 
+  it('explains only the partner line without forwarding conversation history', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({ reply: 'Queres leite? Yes, please.' })));
+    const server = await build(mock);
+    const response = await server.inject({
+      method: 'POST', url: '/api/speaking/conversation', payload: { ...body, help: true, message: turn.reply },
+      headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+    });
+    expect(response.statusCode).toBe(200);
+    const sent = JSON.stringify(sentBody(mock));
+    expect(sent).toContain('European Portuguese');
+    expect(sent).toContain(turn.reply);
+    expect(sent).not.toContain(turn.message);
+  });
+
+  it('uses the same simple greeting for a beginner as the client', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({ reply: 'I am fine.' })));
+    await send(await build(mock), { ...body, scene: 'friends' });
+    expect(JSON.stringify(sentBody(mock))).toContain('Hi! How are you today?');
+  });
+
   it('rejects unusable provider output', async () => {
     const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({ reply: ' ' })));
     expect((await send(await build(mock))).statusCode).toBe(502);

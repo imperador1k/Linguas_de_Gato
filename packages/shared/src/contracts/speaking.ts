@@ -375,16 +375,29 @@ export type CustomTopic = z.infer<typeof customTopicSchema>;
 
 export const CALL_SCENES = {
   cafe: { title: 'At a café', role: 'barista', opening: 'Hi! What can I get you today?' },
-  friends: { title: 'Catching up', role: 'friend', opening: 'Hey, good to see you! What have you been up to lately?' },
+  friends: { title: 'Free chat', role: 'friend', opening: 'Hey! How are you? What do you feel like talking about today?' },
+  cinema: { title: 'After the film', role: 'friend', opening: 'What did you watch? Tell me about a scene you remember.' },
   interview: { title: 'Job interview', role: 'hiring manager', opening: 'Thanks for joining us. Could you tell me about a project you enjoyed working on?' },
   debate: { title: 'Remote work debate', role: 'colleague who prefers the office', opening: 'I miss working together in person. How would you feel about coming back to the office?' },
 } as const;
+export function conversationOpening(scene: keyof typeof CALL_SCENES, level: CallRequest['level']): string {
+  if (level !== 'A1' && level !== 'A2') return CALL_SCENES[scene].opening;
+  return {
+    friends: 'Hi! How are you today?',
+    cinema: 'What did you watch?',
+    cafe: 'Hello! Tea or coffee?',
+    interview: 'Hello! What is your name?',
+    debate: 'Do you like working at home?',
+  }[scene];
+}
+
 export const CALL_LEVELS = ['A1', 'A2', ...SPEAKING_LEVELS] as const;
 export const CALL_HISTORY = 6;
 export const CALL_MESSAGE_LENGTH = 1000;
 export const callReplySchema = z.object({ reply: text(450) }).strict();
 export const callRequestSchema = z.object({
-  scene: z.enum(['cafe', 'friends', 'interview', 'debate']),
+  scene: z.enum(['cafe', 'friends', 'interview', 'debate', 'cinema']),
+  help: z.literal(true).optional(),
   level: z.enum(CALL_LEVELS),
   history: z.array(callReplySchema.extend({ message: text(CALL_MESSAGE_LENGTH) })).max(CALL_HISTORY),
   message: text(CALL_MESSAGE_LENGTH),

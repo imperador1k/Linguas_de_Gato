@@ -31,7 +31,7 @@ export function useConversationVoice() {
     setPlaying(false);
   }
 
-  function play(text: string, rate: number) {
+  function play(text: string, rate: number, afterPlayback?: () => void) {
     if (!canPlay || input.current) return;
     silence();
     setError('');
@@ -42,6 +42,7 @@ export function useConversationVoice() {
       if (output.current !== utterance) return;
       output.current = null;
       setPlaying(false);
+      if (!failed) afterPlayback?.();
       if (failed) setError('Playback failed. Try Listen again or check your device’s English voices.');
     };
     utterance.onend = () => finish(false);

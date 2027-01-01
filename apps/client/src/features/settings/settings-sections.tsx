@@ -77,7 +77,8 @@ export function LearningSettings() {
 const SENT: ReadonlyArray<{ action: string; sent: string }> = [
   { action: 'Transcribe (Listening, Speaking)', sent: 'The audio file or recording.' },
   { action: 'Speak or listen in a conversation', sent: 'Your browser may process microphone audio or spoken text through an online speech service.' },
-  { action: 'Send a conversation turn or enable automatic sending', sent: 'When you send, or speech is confirmed with automatic sending on, Groq receives your text, situation, level and up to six earlier exchanges. Leaving the conversation clears it from the app.' },
+  { action: 'Ask for Portuguese help', sent: 'Groq receives the partner’s current line, situation and level. The hint is kept out of the conversation history.' },
+  { action: 'Send a conversation turn, enable automatic sending or start a hands-free call', sent: 'When you send, or speech is confirmed with automatic sending on, Groq receives your text, situation, level and up to six earlier exchanges. Leaving the conversation clears it from the app.' },
   { action: 'Speaking feedback', sent: 'Your confirmed transcript and the task — never the audio.' },
   { action: 'Writing feedback, improved version', sent: 'Your text and the task.' },
   { action: 'Generate a task, text or exercises', sent: 'Your settings and any topic, interest or focus you type; for listening questions, the session’s transcript text.' },
