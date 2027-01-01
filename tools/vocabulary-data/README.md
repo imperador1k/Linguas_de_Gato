@@ -430,4 +430,21 @@ done
 python3 -m vocabulary_data check-dictionary phase-2 --previous ../../apps/client/public --selection "$selection" --twin phase-2-repeat
 ```
 
-A candidate still needs a review of 150 new entries and the audit findings before publication. For a paired check use `freeze_pair` with `REVIEW_GROUPS` and the prior active IDs. The adapted `REMAINDER_GROUPS` only applies to the exhausted 0.2.5 pool. The odd and even positions within each saved group are the two review lists.
+A candidate still needs a review of 150 new entries and the audit findings before publication. The closed lists are exhausted in 0.3.0. Use the selection's `stratum` as the category for `PHASE_TWO_GROUPS`. For a paired check use `freeze_pair` with the same groups and previous IDs. The adapted `REMAINDER_GROUPS` only applies to the exhausted 0.2.5 pool. The odd and even positions within each saved group are the two review lists.
+
+Reserve the phase 2 review once, after automated checks and before inspecting the sample. Keep the 5,000-entry registry for this step.
+
+```python
+import json
+from pathlib import Path
+from vocabulary_data.dictionary_review import PHASE_TWO_GROUPS, freeze_review
+
+root = Path("output/dictionary")
+selection = json.loads((root / "phase-2-selection.json").read_text(encoding="utf-8"))
+categories = {(e["lemma"], e["partOfSpeech"]): e["stratum"] for e in selection["entries"]}
+previous = json.loads(Path("content/dictionary-ids.json").read_text(encoding="utf-8"))
+entries = [e for file in (root / "phase-2/content/dictionary/en-pt/0.3.0/entries").glob("*.json")
+           for e in json.loads(file.read_text(encoding="utf-8"))["entries"]]
+sample = freeze_review(Path("content/dictionary-reviews"), "0.3.0", "dictionary-phase-two-01",
+                       entries, {e["id"] for e in previous["entries"]}, categories, PHASE_TWO_GROUPS)
+```

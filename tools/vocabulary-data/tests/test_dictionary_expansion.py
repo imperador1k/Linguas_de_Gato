@@ -515,6 +515,17 @@ class SelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(SelectionError, "Portugal"):
             self.pick(self.rows(), config)
 
+    def test_priority_targets_are_unique_and_must_qualify(self):
+        config = configuration(target=1)
+        config["priority"] = [["nuance", "noun"]] * 2
+        rows = [row("nuance"), row("retired", old=2)]
+        chosen = select_expansion(merge_rows(rows), {}, set(), set(), config)
+        self.assertEqual(self.strata(chosen), {("nuance", "noun"): "priority"})
+        for lemma in ("retired", "absent"):
+            config["priority"] = [[lemma, "noun"]]
+            with self.assertRaisesRegex(SelectionError, "does not qualify"):
+                select_expansion(merge_rows(rows), {}, set(), set(), config)
+
     def test_advanced_is_optional_exact_and_subject_to_quality_rules(self):
         rows = [row("nuance"), row("idiom"), row("retired", old=2), row("absent", translations=[])]
         config = configuration(target=1)
@@ -716,6 +727,15 @@ class ReviewSampleTests(unittest.TestCase):
         sample = {"id": f"en:w{number}:noun", "lemma": f"w{number}", "partOfSpeech": "noun", "kind": "word", "variants": [], "pronunciations": [], "unassignedTranslations": [],
                   "senses": [{"id": "s1", "definition": "x", "labels": [], "region": None, "translations": []}]}
         return {**sample, **values}
+
+    def test_phase_two_reviews_new_selection_strata(self):
+        from vocabulary_data.dictionary_review import PHASE_TWO_GROUPS
+        self.assertEqual(sum(PHASE_TWO_GROUPS.values()), 150)
+        groups = {"advanced": 1, "compounds": 1, "capitalised": 1}
+        entries = [self.entry(i) for i in range(4)]
+        strata = {(f"w{i}", "noun"): name for i, name in enumerate(groups)}
+        sample = review_sample(entries, set(), strata, groups)
+        self.assertEqual([rows[0]["lemma"] for rows in sample.values()], ["w0", "w1", "w2"])
 
     def test_paired_review_reserves_both_samples_or_neither(self):
         self.assertEqual(sum(REMAINDER_GROUPS.values()), 150)

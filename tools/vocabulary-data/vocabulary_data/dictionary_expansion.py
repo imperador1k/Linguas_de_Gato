@@ -436,6 +436,18 @@ def select_expansion(
                                  key=lambda item: (not item.portuguese, *by_languages(item))), quotas["phrasal-verbs"])
     fill("expressions", sorted((item for item in everyone if " " in item.lemma and not item.phrasal and item.pos not in ("noun", "adjective", "numeral")
                                 and item.portuguese and item.languages >= 5 and hardest_word(item.lemma) <= 20_000), key=by_languages), quotas["expressions"])
+    priority = config.get("priority", [])
+    if priority:
+        before = len(items)
+        for lemma, pos in priority:
+            key = lemma, pos
+            if key in items:
+                continue
+            if key not in allowed or main_spelling(allowed[key]) is not None:
+                raise SelectionError(f"Priority entry {lemma} ({pos}) does not qualify.")
+            add(key, "priority")
+        strata.append({"id": "priority", "description": "Explicit study targets that pass the eligibility rules.",
+                       "quota": len(priority), "candidates": len(priority), "chosen": len(items) - before})
     if quotas.get("advanced"):
         if not advanced:
             raise SelectionError("Advanced selection requires the pinned Octanove source.")

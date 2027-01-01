@@ -28,6 +28,14 @@ REVIEW_GROUPS = {
 }
 
 
+# The previous release already contains the closed lists. Review the new strata instead.
+PHASE_TWO_GROUPS = {
+    "advanced": 25, "compounds": 10, "capitalised": 10, "phrasal-verbs": 20,
+    "expressions": 15, "pronunciations": 10, "regional": 10, "many-senses": 10,
+    "homonyms": 10, "ambiguous-translations": 15, "general": 15,
+}
+
+
 def _translations(entry: dict[str, Any]) -> list[dict[str, Any]]:
     return [item for place in [*entry["senses"], *entry["unassignedTranslations"]] for item in place["translations"]]
 
@@ -37,6 +45,9 @@ def review_sample(entries: list[dict[str, Any]], published: set[str], categories
     category = lambda entry: categories.get((entry["lemma"], entry["partOfSpeech"]))  # noqa: E731
     homographs = Counter(entry["lemma"].casefold() for entry in entries)
     rules: dict[str, Callable[[dict[str, Any]], bool]] = {
+        "advanced": lambda entry: category(entry) == "advanced",
+        "compounds": lambda entry: category(entry) == "compounds",
+        "capitalised": lambda entry: category(entry) == "capitalised",
         "contractions": lambda entry: category(entry) == "contraction",
         "proper-nouns": lambda entry: category(entry) in ("month", "country", "language"),
         "pronunciations": lambda entry: len(entry["pronunciations"]) >= 6,

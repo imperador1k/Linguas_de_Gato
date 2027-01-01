@@ -2,6 +2,12 @@
  "id": "dictionary-phase-2",
  "base": "dictionary-phase-1.json",
  "target": 10000,
+ "priority": [
+  ["ubiquitous", "adjective"],
+  ["nuance", "noun"],
+  ["gloss over", "verb"],
+  ["by and large", "adverb"]
+ ],
  "quotas": {
   "function-words": 0,
   "phrasal-verbs": 350,
