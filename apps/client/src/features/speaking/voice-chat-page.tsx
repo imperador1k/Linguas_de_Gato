@@ -1,5 +1,7 @@
 import { CALL_HISTORY, CALL_LEVELS, CALL_MESSAGE_LENGTH, CALL_SCENES, conversationOpening, callReplySchema, type CallRequest, type CallReply } from '@ldg/shared';
-import { Mic, Send, Square, Volume2 } from 'lucide-react';
+import { ChatCat } from './chat-cat';
+import { RecordReply } from './record-reply';
+import { Lightbulb, Mic, Phone, PhoneOff, Send, Settings2, Square, Volume2 } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
@@ -18,10 +20,14 @@ export function VoiceChatPage() {
   const [active, setActive] = useState(false);
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader eyebrow="Speaking" title="Conversation practice" back={{ to: '/speaking', label: 'Speaking' }}
-        description="Take turns with an AI partner. Listen, respond and try saying the same thing another way." />
+      {!active && <PageHeader eyebrow="Speaking" title="Conversation practice" back={{ to: '/speaking', label: 'Speaking' }}
+        description="Choose a scene and practise with Milo, your AI conversation partner." />}
       {!active ? (
         <div className="grid gap-5 rounded-2xl border bg-card p-5">
+          <div className="flex items-center gap-3">
+            <ChatCat />
+            <p className="rounded-2xl rounded-bl-sm bg-brand-subtle p-4 font-serif text-xl">{conversationOpening(scene, level)}</p>
+          </div>
           <label className="grid gap-2 text-sm font-medium">Situation
             <select className={SELECT_CLASS} value={scene} onChange={e => setScene(e.target.value as Setup['scene'])}>
               {Object.entries(CALL_SCENES).map(([id, item]) => <option key={id} value={id}>{item.title}</option>)}
@@ -48,6 +54,7 @@ export function VoiceChatPage() {
 function Chat({ scene, level, end }: Setup & { end: () => void }) {
   const [history, setHistory] = useState<CallRequest['history']>([]);
   const [draft, setDraft] = useState('');
+  const [recordingMode, setRecordingMode] = useState(false);
   const [autoSend, setAutoSend] = useState(false);
   const [readAloud, setReadAloud] = useState(true);
   const [slow, setSlow] = useState(level === 'A1' || level === 'A2');
@@ -145,74 +152,101 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
       setDraft(text);
       if (text.length > CALL_MESSAGE_LENGTH) pause();
       else if (inCall.current || autoSend) void send(text);
-    });
+    }, !inCall.current && !autoSend);
   }
 
+  function recordInstead() {
+    pause();
+    voice.clearError();
+    setRecordingMode(true);
+  }
+
+  const status = busy ? (helping ? 'A preparar ajuda…' : 'Milo is thinking…')
+    : voice.playing ? 'Milo is speaking' : voice.listening ? 'Listening…'
+    : handsFree ? 'Your turn…' : draft ? 'Review your reply' : 'Your turn';
+
   return (
-    <section className="grid min-w-0 gap-4 rounded-2xl border bg-card p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-medium">{partner.title} · {level}</h2>
-        <Button size="sm" variant="secondary" onClick={end}>End &amp; clear</Button>
+    <section className="grid min-w-0 gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold tracking-widest text-brand uppercase">Speaking · {level}</p>
+          <h1 className="font-serif text-3xl">{partner.title}</h1>
+        </div>
+        <Button size="sm" variant="secondary" onClick={end}><PhoneOff aria-hidden />End &amp; clear</Button>
+      </header>
+      <div className="grid min-w-0 gap-4 rounded-3xl border bg-card p-4 sm:p-6">
+        {last && <p className="max-h-24 max-w-[85%] justify-self-end overflow-auto rounded-2xl rounded-br-sm bg-muted px-4 py-2 text-sm break-words">You · {last.message}</p>}
+        <div className="flex min-w-0 flex-col items-center gap-2 sm:flex-row sm:gap-4">
+          <ChatCat talking={voice.playing} listening={voice.listening} />
+          <div className="w-full min-w-0 rounded-2xl bg-brand-subtle p-4 sm:rounded-bl-sm">
+            <p className="mb-1 text-xs font-semibold text-brand">Milo · AI {partner.role}</p>
+            <p aria-live="polite" lang="en" className="font-serif text-xl leading-snug break-words sm:text-2xl">{reply}</p>
+            {!recordingMode && <div className="mt-3 flex flex-wrap gap-2">
+              {voice.canPlay && !handsFree && <Button size="sm" variant="secondary" disabled={voice.listening || busy}
+                onClick={() => voice.playing ? voice.silence() : voice.play(reply, speed)}>
+                <Volume2 aria-hidden />{voice.playing ? 'Stop audio' : 'Listen'}
+              </Button>}
+              <Button size="sm" variant="secondary" disabled={busy} aria-expanded={Boolean(hint)} onClick={() => void explain()}>
+                <Lightbulb aria-hidden />{hint ? 'Fechar ajuda' : 'Não percebi'}
+              </Button>
+            </div>}
+          </div>
+        </div>
+        {hint && <p lang="pt-PT" className="rounded-xl border p-3 text-sm break-words whitespace-pre-line" role="status">{hint}</p>}
+        {recordingMode ? <RecordReply close={() => setRecordingMode(false)} insert={text => {
+          setDraft(previous => [previous.trim(), text].filter(Boolean).join(' '));
+          setRecordingMode(false);
+        }} /> : <>
+          <div className="grid justify-items-center gap-2 border-t pt-4 text-center">
+            <p role="status" className="font-semibold">{status}</p>
+            {handsFree ? <Button variant="destructive" onClick={pause}><Square aria-hidden />Pause call</Button>
+              : busy ? <Button variant="secondary" onClick={job.cancel}>Cancel reply</Button>
+              : <Button variant={voice.listening ? 'destructive' : 'brand'} size="icon-lg"
+                  className="size-20 flex-col gap-1 rounded-full text-xs shadow-md ring-4 ring-brand/15 [&_svg]:size-6"
+                  onClick={voice.listening ? voice.finish : voice.canListen ? speak : recordInstead}>
+                  {voice.listening ? <><Square aria-hidden />Finish</> : <><Mic aria-hidden />{voice.canListen ? 'Speak' : 'Record'}</>}
+                </Button>}
+            {voice.listening && !handsFree && <Button variant="secondary" size="sm" onClick={voice.discard}>Stop without sending</Button>}
+            {!busy && <p className="text-sm text-muted-foreground">
+              {handsFree ? 'The microphone reopens after Milo finishes.' : !voice.canListen ? 'Live captions unavailable. Record or type instead.'
+                : voice.listening ? autoSend ? 'Your reply will send when speech is confirmed.' : 'Tap Finish when you’re done.'
+                : autoSend ? 'Speak to send automatically.' : 'Tap the microphone, speak, then tap Finish.'}
+            </p>}
+          </div>
+          {voice.error && <Notice role="alert">{voice.error}</Notice>}
+          {!handsFree && !busy && !voice.listening && <div className="flex flex-wrap justify-center gap-2">
+            {voice.canListen && <Button variant="secondary" size="sm" onClick={recordInstead}>Record instead</Button>}
+            {voice.canPlay && voice.canListen && !draft && <Button variant="secondary" size="sm" onClick={startCall}><Phone aria-hidden />Start hands-free call</Button>}
+          </div>}
+          {voice.canPlay && voice.canListen && !handsFree && !draft && !voice.listening && !busy &&
+            <p className="text-center text-xs text-muted-foreground">Hands-free turns the mic on after each reply and sends confirmed speech automatically.</p>}
+          <div className="flex min-w-0 items-center gap-2">
+            <textarea className={FIELD_CLASS + ' min-w-0 resize-y'} rows={2} aria-label="Your reply"
+              value={draft} placeholder="Or type your reply…" readOnly={handsFree || busy || voice.listening} onChange={e => setDraft(e.target.value)} />
+            {!handsFree && <Button size="icon-lg" aria-label="Send" disabled={busy || voice.listening || !draft.trim() || tooLong} onClick={() => void send(draft)}><Send aria-hidden /></Button>}
+          </div>
+          {tooLong && <Notice>Shorten your reply to {CALL_MESSAGE_LENGTH} characters before sending.</Notice>}
+          {!handsFree && !busy && !voice.listening && draft && <Button size="sm" variant="ghost" onClick={() => setDraft('')}>Clear draft</Button>}
+        </>}
+        {job.state.phase === 'failed' && <Notice role="alert" tone="error">{job.state.message}</Notice>}
       </div>
-      {history.length > 0 && <details className="min-w-0 text-sm">
-        <summary className="cursor-pointer text-muted-foreground">Earlier messages</summary>
+      {!recordingMode && !handsFree && <details className="rounded-xl border bg-card p-3 text-sm">
+        <summary className="cursor-pointer font-semibold"><Settings2 className="mr-2 inline size-4" aria-hidden />Voice settings</summary>
+        <fieldset className="mt-3 grid gap-3" disabled={busy || voice.listening}>
+          {voice.canPlay ? <>
+            <label><input type="checkbox" checked={slow} onChange={e => setSlow(e.target.checked)} /> Slow playback</label>
+            <label><input type="checkbox" checked={readAloud} onChange={e => setReadAloud(e.target.checked)} /> Read replies aloud</label>
+          </> : <p>Audio playback is unavailable in this browser.</p>}
+          {voice.canListen && <label><input type="checkbox" checked={autoSend} onChange={e => setAutoSend(e.target.checked)} /> Send automatically when speech is confirmed</label>}
+        </fieldset>
+      </details>}
+      {history.length > 0 && <details className="min-w-0 rounded-xl border bg-card p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Earlier messages</summary>
         <div className="mt-2 grid max-h-52 gap-2 overflow-auto break-words">
           <p>{opening}</p>
           {history.slice(0, -1).map((pair, index) => <div key={index}><p className="font-medium">You · {pair.message}</p><p>{pair.reply}</p></div>)}
         </div>
       </details>}
-      <div aria-live="polite" className="grid min-w-0 gap-3 break-words">
-        {last && <p className="max-h-28 overflow-auto text-sm text-muted-foreground">You · {last.message}</p>}
-        <div className="rounded-xl bg-brand-subtle p-4">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-brand">AI · {partner.role}</p>
-          <p lang="en" className="font-serif text-xl leading-relaxed">{reply}</p>
-        </div>
-      </div>
-      {voice.canPlay && voice.canListen && <div className="grid gap-2">
-        {handsFree ? <Button variant="destructive" onClick={pause}><Square aria-hidden />Pause call</Button>
-          : <Button variant="brand" disabled={busy || voice.listening || Boolean(draft)} onClick={startCall}>
-            <Mic aria-hidden />Start hands-free call
-          </Button>}
-        <p role="status" className="text-xs text-muted-foreground">
-          {handsFree ? voice.listening ? 'Microphone on · Listening…' : busy ? 'Thinking…' : voice.playing ? 'Speaking · Microphone off' : 'Your turn…'
-            : 'Hands-free reads the line aloud, then opens the microphone and sends confirmed speech automatically after each reply. Pause anytime.'}
-        </p>
-      </div>}
-      <Button variant="secondary" disabled={busy} onClick={() => void explain()}>
-        {hint ? 'Fechar ajuda' : 'Não percebi · Help in Portuguese'}
-      </Button>
-      {hint && <p lang="pt-PT" className="whitespace-pre-line break-words rounded-lg border p-3 text-sm" role="status">{hint}</p>}
-      {!handsFree && (voice.canPlay ? <div className="flex flex-wrap items-center gap-3 text-sm">
-        <Button size="sm" variant="secondary" disabled={voice.listening || busy}
-          onClick={() => voice.playing ? voice.silence() : voice.play(reply, speed)}>
-          <Volume2 aria-hidden />{voice.playing ? 'Stop audio' : 'Listen'}
-        </Button>
-        <label><input type="checkbox" checked={slow} disabled={busy || voice.listening} onChange={e => setSlow(e.target.checked)} /> Slow playback</label>
-        <label><input type="checkbox" checked={readAloud} disabled={busy || voice.listening} onChange={e => setReadAloud(e.target.checked)} /> Read replies aloud</label>
-      </div> : <Notice>Audio playback is unavailable in this browser.</Notice>)}
-      {/* Never change a cancel button into a submit button during its click. */}
-      <div className="grid min-w-0 gap-3">
-        <label className="grid gap-2 text-sm font-medium">{voice.listening ? 'Listening…' : 'Your reply'}
-          <textarea className={FIELD_CLASS + ' min-h-24 resize-y'} value={draft} placeholder="Speak or type in English…"
-            readOnly={handsFree || busy || voice.listening} onChange={e => setDraft(e.target.value)} />
-        </label>
-        {!handsFree && !busy && !voice.listening && draft && <Button size="sm" variant="ghost" onClick={() => setDraft('')}>Clear draft to start a call</Button>}
-        {tooLong && <Notice>Shorten your reply to {CALL_MESSAGE_LENGTH} characters before sending.</Notice>}
-        {!handsFree && (voice.canListen ? <label className="text-sm"><input type="checkbox" checked={autoSend} disabled={busy || voice.listening}
-          onChange={e => setAutoSend(e.target.checked)} /> Send automatically when speech is confirmed</label>
-          : <Notice>Voice input is unavailable here. Type or use your keyboard’s dictation.</Notice>)}
-        {!handsFree && <div className="flex flex-wrap gap-2">
-          {voice.canListen && <Button variant="brand" disabled={busy} onClick={voice.listening ? voice.finish : speak}>
-            {voice.listening ? <><Square aria-hidden />Finish</> : <><Mic aria-hidden />Speak</>}
-          </Button>}
-          {voice.listening ? <Button variant="secondary" onClick={voice.discard}>Stop without sending</Button>
-            : busy ? <Button variant="secondary" onClick={job.cancel}>Cancel reply</Button>
-            : <Button onClick={() => void send(draft)} disabled={!draft.trim() || tooLong}><Send aria-hidden />Send</Button>}
-        </div>}
-      </div>
-      {!handsFree && busy && <p role="status" className="text-sm">{helping ? 'A preparar ajuda…' : 'Waiting for your partner…'}</p>}
-      {voice.error && <Notice role="alert">{voice.error}</Notice>}
-      {job.state.phase === 'failed' && <Notice role="alert" tone="error">{job.state.message}</Notice>}
       <p className="text-xs leading-relaxed text-muted-foreground">Voice may be processed by your browser’s speech service. Sending shares text and recent turns with Groq. Leaving clears this chat.</p>
     </section>
   );

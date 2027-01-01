@@ -59,7 +59,7 @@ export function useConversationVoice() {
     setListening(false);
   }
 
-  function listen(preview: (text: string) => void, complete: (text: string) => void) {
+  function listen(preview: (text: string) => void, complete: (text: string) => void, manual: boolean) {
     if (!Recognizer || input.current) return;
     silence();
     setError('');
@@ -68,7 +68,7 @@ export function useConversationVoice() {
       input.current = session;
       session.lang = 'en-GB';
       session.interimResults = true;
-      session.continuous = false;
+      session.continuous = manual;
       let finalText = '';
       session.onresult = event => {
         if (input.current !== session) return;
@@ -80,15 +80,22 @@ export function useConversationVoice() {
         if (input.current !== session) return;
         input.current = null;
         setListening(false);
-        setError(event.error === 'not-allowed' ? 'Microphone access was denied. Allow it in your browser or type below.'
-          : 'Speech recognition stopped. Check the text or type your reply.');
+        const messages: Record<string, string> = {
+          'not-allowed': 'Microphone access was denied. Allow microphone access in site and device settings.',
+          'service-not-allowed': 'Your browser blocked its speech service. Try recording instead.',
+          'audio-capture': 'No microphone input. Check your selected device and close other apps using it.',
+          network: 'Browser speech recognition could not connect. You can still record and listen back.',
+          'no-speech': 'No speech detected. Check your microphone by recording a short reply.',
+          'language-not-supported': 'Your browser does not support this recognition language. Try recording instead.',
+        };
+        setError(messages[event.error] ?? 'Your browser stopped listening. Try recording or type your reply.');
       };
       session.onend = () => {
         if (input.current !== session) return;
         input.current = null;
         setListening(false);
         if (finalText) complete(finalText);
-        else setError('No confirmed speech. Try again or edit the text below.');
+        else setError('The browser stopped before confirming speech. Try recording to check your microphone.');
       };
       setListening(true);
       session.start();
@@ -122,6 +129,6 @@ export function useConversationVoice() {
     };
   }, []);
 
-  return { canPlay, canListen: Boolean(Recognizer), listen, listening, play, playing, silence, error,
+  return { clearError: () => setError(''), canPlay, canListen: Boolean(Recognizer), listen, listening, play, playing, silence, error,
     finish: () => input.current?.stop(), discard };
 }
