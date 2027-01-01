@@ -81,6 +81,7 @@ Terracotta never signals status: it is identity, focus, the active navigation it
 | Empty state | `EmptyState` | What is missing in one sentence, at most one action, never a claim the data doesn't support. |
 | Help | `HelpDisclosure` | "How it works" explanations are a native `<details>`, open until the learner closes them once (remembered per device under `ldg.help.*`). |
 | Privacy line | `PrivacyNote` | One sentence where data is about to be sent, plus a link to Settings → Privacy & AI, which holds the full explanation. |
+| Memory list (Milo) | Settings -> Memory (`features/memory/memory-settings.tsx`) | A planned-feature `Notice` with a `Planned` badge, one master checkbox, an add form with a character counter (300 max), inline edit, per-item delete and clear-all both behind `ConfirmDialog`, and an `EmptyState` when nothing is saved (100 max). `Badge`/`Notice` say the state honestly: stored in this browser only, read by Milo when the mentor is available. |
 | Confirmations | `ConfirmDialog` | Destructive or irreversible actions only. |
 | Creation side panel (M7.2) | `SidePanel` (`components/ui/side-panel.tsx`) | Where something new is made without leaving the page: native `<dialog>` on the right (full screen on phones), title and description, source choice as tabs inside, the module's own form and preview. With `dirty`, Escape, the close button and the backdrop first ask "Discard your changes?". Focus returns to the opener. |
 | View switch with URL (M7.2) | `TabList` + `?view=` | Hub views (Speaking: Topics / History) live in the URL so they survive going back from a detail page. |
@@ -131,7 +132,8 @@ Order: the learner's work (recording and transcript, or the submitted text) → 
 ## Navigation (M7.1)
 
 - Groups: **Today**; **Practise** (Listening, Reading, Speaking, Writing); **Language** (Grammar, Vocabulary); **Your progress** (Overview, Skills, Mistakes); **Settings & data** pinned at the bottom with the quick theme switch.
-- ≥ 1024 px: full sidebar. 768–1023 px: icon rail with accessible names and tooltips on hover and keyboard focus. < 768 px: top bar and a `<dialog>` drawer (focus contained, `Esc` closes, focus returns to the menu button).
+- ≥ 1024 px: full sidebar, collapsible to the icon rail by the button at its top (remembered in this browser and mirrored in Settings → Appearance). 768–1023 px: icon rail with accessible names and tooltips on hover and keyboard focus. < 768 px: top bar and a `<dialog>` drawer (focus contained, `Esc` closes, focus returns to the menu button).
+- The local profile (Settings → Profile) shows a display name and photo at the bottom of the full sidebar and drawer; the rail links to it with the avatar alone (name in the tooltip). It is stored in this browser only, never an account; without a photo the avatar shows initials or a neutral person icon.
 - The active item has the accent bar; Progress's Recommendations and Targeted practice pages keep "Overview" highlighted.
 
 ## Anti-patterns (do not do)

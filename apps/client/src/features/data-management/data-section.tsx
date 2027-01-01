@@ -75,7 +75,7 @@ function ExportPanel({ inventory, onExported }: { inventory: Inventory; onExport
           Export a backup
         </h3>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          One JSON file with every session, transcript, attempt, task, set, text, expression, review, decision, preference and saved Milo memory. The file is unencrypted. Keep it private.
+          One JSON file with every session, transcript, attempt, task, set, text, expression, review, decision and preference. It is saved to your computer only: never uploaded, never sent to the AI.
         </p>
       </div>
       {media.count > 0 ? (

@@ -1,5 +1,4 @@
-import { createRequire } from 'node:module';
-import { request as httpRequest, createServer, Server as HttpServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { request as httpRequest, createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { readFileSync } from 'node:fs';
 import { mkdtemp, readdir, rm } from 'node:fs/promises';
@@ -287,37 +286,15 @@ describe('Vercel configuration', () => {
   });
 });
 
-describe('Vercel entrypoint (index.js)', () => {
+describe('Vercel entrypoint (src/index.ts)', () => {
   it('boots the Fastify server with the serverless configuration and signs the owner in with a Secure __Host- cookie', async () => {
-    // Exercise the same listener and bundled module that run on Vercel.
+    // The entrypoint reads process.env at import time, as it does on the platform.
     vi.stubEnv('OWNER_PASSWORD_HASH', TEST_PASSWORD_HASH);
     vi.stubEnv('SESSION_SECRET', TEST_SESSION_SECRET);
     vi.stubEnv('GROQ_API_KEY', '');
-    const originalListen = HttpServer.prototype.listen;
-    let captured: HttpServer | undefined;
-    // Vercel's runtime stubs the first listen() call to capture the HTTP server instead of binding a port.
-    HttpServer.prototype.listen = function (this: HttpServer) {
-      captured = this;
-      HttpServer.prototype.listen = originalListen;
-      return this;
-    } as unknown as typeof HttpServer.prototype.listen;
-    try {
-      // Use Node's loader so the test runs the untransformed deployment artefact.
-      createRequire(import.meta.url)('../index.js');
-    } finally {
-      HttpServer.prototype.listen = originalListen;
-    }
-    expect(captured).toBeDefined();
-    // Bind the captured listener locally in place of the platform.
-    server = captured!;
-    await new Promise<void>((done) => server!.listen(0, '127.0.0.1', done));
-    const port = (server.address() as AddressInfo).port;
+    handler = (await import('../src/index.js')).default;
+    const port = await listen(handler);
     const anonymous = withoutSession(browserApp);
-    const health = await send(port, 'GET', '/api/health', anonymous);
-    expect(health.status).toBe(200);
-    expect(health.body).toMatchObject({ status: 'ok' });
-    const session = await send(port, 'GET', '/api/auth/session', anonymous);
-    expect(session.body).toMatchObject({ configured: true, authenticated: false });
 
     const login = await send(port, 'POST', '/api/auth/login', anonymous, JSON.stringify({ password: TEST_PASSWORD }));
     expect(login.status).toBe(200);

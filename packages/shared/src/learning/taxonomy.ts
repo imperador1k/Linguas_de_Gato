@@ -190,8 +190,6 @@ export function categorizeGrammarTopic(topic: GrammarTopic, expectedAnswer: stri
       return (expectedAnswer ?? '').trim().split(/\s+/).length >= 2 ? 'phrasal_verbs' : 'collocations';
     case 'linking_devices':
       return 'linking_devices';
-    case 'conversation_grammar':
-      return 'grammar_other';
     case 'advanced_structures':
       return 'sentence_structure';
     default:

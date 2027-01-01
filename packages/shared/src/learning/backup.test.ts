@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BACKUP_FORMAT, BACKUP_LIMITS, BACKUP_SCHEMA_VERSION, BACKUP_STORE_NAMES, type BackupStoreName } from '../contracts/backup.js';
+import { MILO_MEMORY_STORAGE_KEY } from '../contracts/milo-memory.js';
 import { base64ToBytes, bytesToBase64, planImport, reconcileMediaFlags, validateBackup } from './backup.js';
 import { NOW, SESSION, grammarSet, speakingAttempt, vocabularyEntry, writingAttempt } from './fixtures.test-helpers.js';
 
@@ -52,6 +53,15 @@ describe('validateBackup', () => {
     expect(result.backup.preferences).toEqual({ 'ldg:theme': 'light' });
     expect(result.backup.warnings.join(' ')).toContain('somethingNew');
     expect(result.backup.warnings.join(' ')).toContain('groq.apiKey');
+  });
+
+  it('keeps the sidebar, local profile and Milo memory preferences', () => {
+    const profile = JSON.stringify({ name: 'Ana', photo: 'data:image/webp;base64,AAAA' });
+    const memory = JSON.stringify({ version: 1, enabled: true, items: [{ id: 'm1', text: 'I prefer British spelling.', createdAt: NOW, updatedAt: NOW }] });
+    const result = validateBackup(envelope({}, { preferences: { 'ldg.sidebar.collapsed': 'true', 'ldg.profile': profile, [MILO_MEMORY_STORAGE_KEY]: memory } }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.backup.preferences).toEqual({ 'ldg.sidebar.collapsed': 'true', 'ldg.profile': profile, [MILO_MEMORY_STORAGE_KEY]: memory });
   });
 
   it('strips unknown fields from records instead of importing them', () => {

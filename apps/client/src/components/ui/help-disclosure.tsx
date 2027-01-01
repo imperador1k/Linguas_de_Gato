@@ -6,10 +6,10 @@ const STORAGE_PREFIX = 'ldg.help.';
 
 function readOpen(id: string): boolean {
   try {
-    // Keep the task in focus unless the learner chose to show help.
-    return localStorage.getItem(STORAGE_PREFIX + id) === 'open';
+    // Open until the learner closes it once; after that it stays out of the way.
+    return localStorage.getItem(STORAGE_PREFIX + id) !== 'closed';
   } catch {
-    return false;
+    return true;
   }
 }
 

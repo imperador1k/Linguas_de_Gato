@@ -37,13 +37,6 @@ export const router = createBrowserRouter([
         },
       },
       {
-        path: 'listening/watch',
-        lazy: async () => {
-          const { WatchPage } = await import('@/features/listening/watch-page');
-          return { Component: WatchPage };
-        },
-      },
-      {
         path: 'listening/session/:sessionId',
         lazy: async () => {
           const { ListeningSessionPage } = await import('@/features/listening/listening-session-page');
@@ -58,13 +51,7 @@ export const router = createBrowserRouter([
         },
       },
       {
-        path: 'speaking/conversation',
-        lazy: async () => {
-          const { VoiceChatPage } = await import('@/features/speaking/voice-chat-page');
-          return { Component: VoiceChatPage };
-        },
-      },
-      {
+        // source: "library" (a curated prompt id) or "custom" (a saved topic id).
         path: 'speaking/practice/:source/:topicId',
         lazy: async () => {
           const { SpeakingPracticePage } = await import('@/features/speaking/speaking-practice-page');

@@ -233,16 +233,3 @@ describe('EntryDetail after a Portuguese look-up', () => {
     expect(render('en:fact:noun')).not.toContain('<mark');
   });
 });
-
-it('links each visible meaning to its own local speaking exercise', async () => {
-  const { dictionaryPrompt } = await import('../speaking/dictionary-task');
-  const book = entry('en:book:verb');
-  const html = render(book.id);
-  for (const sense of book.senses.slice(0, SENSES_SHOWN)) {
-    expect(html).toContain(`/speaking/practice/dictionary/en%3Abook%3Averb?sense=${sense.id}`);
-    const prompt = dictionaryPrompt(book, sense.id);
-    expect(prompt).toMatchObject({ title: book.lemma, instructions: sense.definition, level: null });
-    expect(prompt?.points.join(' ')).toContain(book.lemma);
-  }
-  expect(dictionaryPrompt(book, 'unknown')).toBeNull();
-});

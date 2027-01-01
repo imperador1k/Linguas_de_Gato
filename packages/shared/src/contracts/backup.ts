@@ -1,10 +1,11 @@
 import { z, type ZodType } from 'zod';
+import { MILO_MEMORY_STORAGE_KEY } from './milo-memory.js';
 import { listeningExerciseSetSchema } from './exercise-generation.js';
 import { grammarSetRecordSchema } from './grammar.js';
 import { recommendationStateSchema, trainingSessionSchema } from './learning.js';
 import { dictationRecordSchema, listeningSessionSchema, transcriptRecordSchema } from './listening-records.js';
 import { readingQuestionSetSchema, readingTextRecordSchema } from './reading.js';
-import { miloFactRecordSchema, customTopicSchema, speakingAttemptSchema } from './speaking.js';
+import { customTopicSchema, speakingAttemptSchema } from './speaking.js';
 import { vocabularyEntrySchema, vocabularyPracticeSetSchema } from './vocabulary.js';
 import { writingAttemptSchema, writingDraftSchema, writingTaskRecordSchema } from './writing.js';
 
@@ -25,7 +26,8 @@ export const BACKUP_LIMITS = {
   /** Media is included only up to this total (raw bytes), to stay within browser memory. */
   maxMediaTotalBytes: 100 * 1024 * 1024,
   maxMediaItemBytes: 50 * 1024 * 1024,
-  maxPreferenceChars: 2_000,
+  /** A local profile photo is resized to a small data URL; this leaves room for it plus the name. */
+  maxPreferenceChars: 100_000,
 } as const;
 
 interface StoreSpec {
@@ -48,7 +50,6 @@ export const BACKUP_STORES = {
   dictation: { schema: dictationRecordSchema, key: (r) => `${String(r.sessionId)}\u0000${String(r.cueId)}`, updatedAt: updated, label: 'Dictation records' },
   listeningExercises: { schema: listeningExerciseSetSchema, key: byId, updatedAt: updated, label: 'Listening comprehension sets' },
   speakingAttempts: { schema: speakingAttemptSchema, key: byId, updatedAt: updated, label: 'Speaking attempts and feedback' },
-  miloFacts: { schema: miloFactRecordSchema, key: byId, updatedAt: updated, label: 'Milo personal memories' },
   speakingTopics: { schema: customTopicSchema, key: byId, updatedAt: created, label: 'Speaking topics' },
   writingTasks: { schema: writingTaskRecordSchema, key: byId, updatedAt: updated, label: 'Writing tasks' },
   writingDrafts: { schema: writingDraftSchema, key: (r) => String(r.taskId), updatedAt: updated, label: 'Writing drafts' },
@@ -73,7 +74,15 @@ export const MEDIA_STORES = {
 export type MediaStoreName = keyof typeof MEDIA_STORES;
 
 /** localStorage keys that are app preferences (never secrets: the app has none in the browser). */
-export const PREFERENCE_KEYS = ['ldg:theme', 'ldg.transcription.options', 'ldg.reading.preferences', 'ldg.vocabulary.explanation'] as const;
+export const PREFERENCE_KEYS = [
+  'ldg:theme',
+  'ldg.transcription.options',
+  'ldg.reading.preferences',
+  'ldg.vocabulary.explanation',
+  'ldg.sidebar.collapsed',
+  'ldg.profile',
+  MILO_MEMORY_STORAGE_KEY,
+] as const;
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];
 
 const mediaItemSchema = z

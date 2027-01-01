@@ -27,7 +27,6 @@ const TOPIC_GUIDE: Record<GrammarGenerationRequest['topic'], string> = {
   linking_devices: 'contrast and concession (although, despite, whereas, nevertheless), cause and result, addition, with correct punctuation and grammar after each',
   collocations_and_phrasal_verbs: 'strong verb-noun and adjective-noun collocations, phrasal verbs with their particles and objects, in natural contexts',
   advanced_structures: 'fronting, emphatic do, the more... the more, as/so with inversion, subjunctive (it is essential that he be), wish/if only, it\'s time + past',
-  conversation_grammar: 'Practise the specified grammar focus in fresh everyday dialogue. If absent or unrelated to English grammar, practise tense choice in conversation.',
 };
 
 export const GRAMMAR_SYSTEM_PROMPT = `You write grammar practice questions for an adult learner of English working at B1–B2 towards C1. Their answers are checked automatically against your answer key, so every question must have an unambiguous, complete key.

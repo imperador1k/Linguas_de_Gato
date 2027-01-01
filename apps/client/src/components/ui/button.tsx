@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
   [
-    'inline-flex shrink-0 items-center justify-center gap-2 cursor-pointer whitespace-nowrap font-semibold select-none',
+    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium select-none',
     'transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50',
     'aria-disabled:pointer-events-none aria-disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -12,12 +12,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-brand-foreground shadow-sm hover:bg-brand/90',
+        primary: 'bg-primary text-primary-foreground hover:bg-primary/88',
         secondary: 'border border-border-strong bg-card text-foreground hover:bg-accent',
-        ghost: 'text-foreground hover:bg-accent hover:underline underline-offset-4',
+        ghost: 'text-foreground hover:bg-accent',
         brand: 'bg-brand text-brand-foreground hover:bg-brand/90',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        link: 'h-auto px-0 text-brand underline decoration-border-strong underline-offset-4 hover:decoration-brand',
+        link: 'h-auto px-0 text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-brand',
       },
       size: {
         sm: 'h-9 rounded-md px-3 text-sm [&_svg]:size-4',

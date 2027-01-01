@@ -48,7 +48,7 @@ describe('topic catalogue', () => {
   it('applies search, level, category and source together', () => {
     expect(filterTopics(catalogue, NO_FILTERS)).toHaveLength(catalogue.length);
     expect(filterTopics(catalogue, { ...NO_FILTERS, source: 'personal' }).map((entry) => entry.key)).toEqual(['custom:ai-1', 'custom:mine-1']);
-    expect(filterTopics(catalogue, { ...NO_FILTERS, level: 'C2', source: 'personal' }).map((entry) => entry.key)).toEqual(['custom:ai-1']);
+    expect(filterTopics(catalogue, { ...NO_FILTERS, level: 'C2' }).map((entry) => entry.key)).toEqual(['custom:ai-1']);
     expect(filterTopics(catalogue, { ...NO_FILTERS, level: 'B2', category: 'work' }).map((entry) => entry.title)).toEqual(['Remote or office work?']);
     // Search covers points and the category name; every word must match.
     expect(filterTopics(catalogue, { ...NO_FILTERS, query: 'teamwork' }).map((entry) => entry.key)).toEqual(['custom:mine-1']);

@@ -180,20 +180,6 @@ export interface SearchOptions {
 export function searchEnglish(index: DictionaryEnglishIndex, value: string, options: SearchOptions = {}): EnglishSearchResult[] {
   const query = toQuery(value);
   if (!query.key) return [];
-  // Keep literal expressions such as “to be honest”. Only retry a missing
-  // infinitive as an exact verb, never as a noun or unrelated prefix.
-  if (/^to /i.test(query.typed)) {
-    const literal = englishMatches(index, query, options);
-    if (!literal.some(hit => hit.exact)) {
-      const verbs = englishMatches(index, toQuery(query.typed.slice(3)), {}).filter(hit => hit.exact && hit.partOfSpeech === 'verb');
-      if (verbs.length) return firstOf([...verbs, ...literal], hit => hit.entryId, options.limit);
-    }
-    return literal;
-  }
-  return englishMatches(index, query, options);
-}
-
-function englishMatches(index: DictionaryEnglishIndex, query: Query, options: SearchOptions): EnglishSearchResult[] {
   const candidates: (EnglishSearchResult & { order: Closeness; sameCase: boolean })[] = [];
   for (const [[rowKey, targets], found] of matchingRows(index.keys, query)) {
     for (const [entryIndex, match] of targets) {

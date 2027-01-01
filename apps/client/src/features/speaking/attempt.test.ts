@@ -100,21 +100,6 @@ describe('createAttempt and toAssessmentRequest', () => {
     expect(request.segments[1]).not.toHaveProperty('recognizedText');
   });
 
-  it('retains the discussion across reloads without sharing previous turns with assessment', () => {
-    const conversation = { parentId: 'private-id', turn: 3 };
-    const attempt = createAttempt({
-      id: 'a3', prompt, conversation, mode: 'free', targetDurationSeconds: 60,
-      recordingDurationMs: 20_000, recordingType: 'audio/webm', transcription: result,
-      segments: segmentsForReview(result, 20_000), now: 2,
-    });
-    const followUp = { quote: 'working from home', question: 'How do you manage distractions?' };
-    const restored = speakingAttemptSchema.parse({ ...attempt, followUp });
-    expect(restored).toMatchObject({ conversation, followUp });
-    const request = toAssessmentRequest(restored);
-    expect(request).not.toHaveProperty('followUp');
-    expect(request).not.toHaveProperty('conversation');
-  });
-
   it('leaves out segments the learner emptied', () => {
     const segments = segmentsForReview(result, 20_000);
     const attempt = createAttempt({

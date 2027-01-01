@@ -10,9 +10,7 @@
     "start": "node dist/main.js --serve-client",
     "auth:setup": "tsx src/cli/auth-setup.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "pretest": "npm run build:vercel",
-    "test": "vitest run",
-    "build:vercel": "esbuild src/serverless.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/serverless.cjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "@fastify/helmet": "^13.2.0",
@@ -23,7 +21,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
     "tsx": "^4.23.15"
   }
 }

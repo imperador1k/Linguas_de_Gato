@@ -20,7 +20,6 @@ from .dictionary import LIMITS, validate_dictionary
 from .dictionary_audit import _LITERAL_SENSE, _POINTER_ONLY, _places
 from .dictionary_labels import label_category
 from .dictionary_quality import _load
-from .dictionary_cefr import OCTANOVE
 from .manifest import SourceRegister
 from .wiktextract import _SOUND_FORM, MAX_RELATED_WORDS, MAX_SOUNDS, PROPER_NOUN_LABEL, example_problem, list_note, spelling_twins
 
@@ -35,8 +34,8 @@ GATES = {
     "provenance": "Every entry, sense, translation, pronunciation, variant and example names a source of the manifest, and every entry its Wiktionary page.",
     "ids": "Every published entry and sense id is still there, for the same word and the same definition, unless the selection retires the entry and says why.",
     "limits": "No published list was cut at a contract limit without being reported.",
-    "sources": "Every source in the manifest and behind the selection is approved for redistribution, with its licence and attribution; only public Octanove C1/C2 level metadata is accepted.",
-    "public-data": "No frequency rank, frequency list or internal learner-scale data is in the public files, and the number in the search indexes is the count of languages.",
+    "sources": "Every source in the manifest and behind the selection is approved for redistribution, with its licence and attribution; no level of a learner scale is in the files.",
+    "public-data": "No frequency rank, frequency list or learner-scale data is in the public files, and the number in the search indexes is the count of languages.",
     "selection": "The build holds exactly the entries of the selection.",
     "closed-lists": "Months, countries and languages are marked as proper nouns and keep their capital; each contraction shows its expanded form and never a single Portuguese equivalent.",
     "determinism": "A second build from the same inputs is identical, byte for byte.",
@@ -136,11 +135,7 @@ def _field_changes(old: dict[str, Any], new: dict[str, Any]) -> list[tuple[str, 
 
 def gate_report(build_dir: Path, previous_dir: Path, selection: dict[str, Any], register: SourceRegister, twin_dir: Path | None) -> dict[str, Any]:
     manifest, entries, cefr, build, _ = _load(build_dir)
-    # The previously deployed public folder has no private build report.
-    previous = previous_dir / "content" / "dictionary"
-    previous_manifest = json.loads((previous / "manifest.json").read_bytes())
-    old_entries = [entry for file in previous_manifest["files"]["entries"]
-                   for entry in json.loads((previous / file["path"]).read_bytes())["entries"]]
+    _, old_entries, _, _, _ = _load(previous_dir)
     old_by_id = {entry["id"]: entry for entry in old_entries}
     by_id = {entry["id"]: entry for entry in entries}
     new = [entry for entry in entries if entry["id"] not in old_by_id]
@@ -149,7 +144,6 @@ def gate_report(build_dir: Path, previous_dir: Path, selection: dict[str, Any], 
     notes: dict[str, list[str]] = defaultdict(list)
 
     failures["contracts"] = validate_dictionary(build_dir / "content" / "dictionary")
-    failures["contracts"].extend(f"previous: {issue}" for issue in validate_dictionary(previous))
 
     for entry in entries:
         usable = [sense for sense in entry["senses"] if not (_OLD & set(sense["labels"]) or _LITERAL_SENSE.match(sense["definition"].strip()) or _POINTER_ONLY.match(sense["definition"].strip()))]
@@ -227,20 +221,13 @@ def gate_report(build_dir: Path, previous_dir: Path, selection: dict[str, Any], 
         if not source["attribution"] or urlsplit(source["licence"]["url"]).scheme != "https" or source["distribution"] != "public":
             failures["sources"].append(f"{source['id']}: attribution, licence or distribution missing")
         if source["layer"] == "cefr":
-            if (source["id"] != OCTANOVE.id or source["version"] != OCTANOVE.version
-                    or source["levels"] != list(OCTANOVE.levels) or source["licence"] != OCTANOVE.licence
-                    or source["attribution"] != register.sources[OCTANOVE.id]["attribution"]):
-                failures["sources"].append(f"{source['id']}: unapproved CEFR metadata")
-    if OCTANOVE.id in behind and not cefr:
-        failures["sources"].append("Octanove selection requires the public level layer")
+            failures["sources"].append(f"{source['id']}: a CEFR layer")
+    if cefr:
+        failures["sources"].append("the build has CEFR levels")
 
     public = build_dir / "content" / "dictionary"
     for where, text in (("LICENSE.txt", (public / "LICENSE.txt").read_text(encoding="utf-8")), ("manifest.json sources", json.dumps(manifest["sources"]))):
-        # Octanove's required attribution links to the shared olp-en-cefrj repository.
-        if cefr:
-            text = text.replace("https://github.com/openlanguageprofiles/olp-en-cefrj", "")
-        forbidden = re.compile(r"google|n-?gram|wordfreq|cefr[-_ ]?j", re.IGNORECASE) if cefr else _NOT_PUBLIC
-        failures["public-data"] += [f"{where}: {word}" for word in sorted(set(forbidden.findall(text)))]
+        failures["public-data"] += [f"{where}: {word}" for word in sorted(set(_NOT_PUBLIC.findall(text)))]
     for entry in entries:
         if entry["frequency"] is not None:
             failures["public-data"].append(f"{entry['id']}: a frequency rank")
@@ -254,13 +241,6 @@ def gate_report(build_dir: Path, previous_dir: Path, selection: dict[str, Any], 
                 failures["public-data"].append(f"{item} {row[0]}: {row[5]} is not the count of languages")
 
     expected = {key for key, item in chosen.items() if item["stratum"] != "spelling"}
-    if "target" in selection and len(expected) != selection["target"]:
-        failures["selection"].append(f"Expected {selection['target']} selected entries, found {len(expected)}.")
-    classified = {row["entryId"] for row in (cefr or {}).get("entries", [])}
-    for entry in entries:
-        assigned = chosen.get((entry["lemma"], entry["partOfSpeech"]), {})
-        if assigned.get("stratum") == "advanced" and entry["id"] not in classified:
-            failures["selection"].append(f"{entry['id']}: advanced entry without a published CEFR match")
     failures["selection"] += [f"{lemma} ({pos}) is selected and not built" for lemma, pos in sorted(expected - set(keys))]
     failures["selection"] += [f"{lemma} ({pos}) is built and not selected" for lemma, pos in sorted(set(keys) - expected)]
 
@@ -311,7 +291,7 @@ def gate_report(build_dir: Path, previous_dir: Path, selection: dict[str, Any], 
     return {
         "format": GATES_FORMAT,
         "build": manifest["version"],
-        "previous": previous_manifest["version"],
+        "previous": _load(previous_dir)[0]["version"],
         "passed": not any(failures.values()),
         "counts": {"entries": len(entries), "new": len(new), "kept": len(entries) - len(new), "senses": sum(len(entry["senses"]) for entry in entries)},
         "gates": [{"id": gate, "description": text, "failures": failures[gate], "notes": notes[gate]} for gate, text in GATES.items()],

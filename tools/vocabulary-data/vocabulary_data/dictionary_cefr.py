@@ -204,13 +204,11 @@ def read_octanove(path: Path) -> CefrRead:
     return read
 
 
-def load_cefr_sources(register: SourceRegister, raw_dir: Path, *, octanove_only: bool = False) -> tuple[list[tuple[CefrSourceSpec, dict[str, Any]]], list[CefrRow], Counter]:
+def load_cefr_sources(register: SourceRegister, raw_dir: Path) -> tuple[list[tuple[CefrSourceSpec, dict[str, Any]]], list[CefrRow], Counter]:
     """The CEFR sources, checked against the register, and their rows. A file whose sha256 is
     not the pinned one stops the build: a silently different version would mislabel levels."""
     sources, rows, counts = [], [], Counter()
     for spec, reader in ((CEFR_J, read_cefr_j), (OCTANOVE, read_octanove)):
-        if octanove_only and spec != OCTANOVE:
-            continue
         source = register.sources.get(spec.id)
         if source is None or source["status"] not in ("approved", "approved_internal"):
             raise CefrInputError(f"Source '{spec.id}' is not usable in the register ({source['status'] if source else 'missing'}).")

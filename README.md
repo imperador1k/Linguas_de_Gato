@@ -82,7 +82,7 @@ Sign-in protects the API (and your Groq quota); your practice data stays in this
 
 ## Privacy
 
-Saved practice data stays in your browser. AI actions send the relevant text or audio to Groq via the app server. In Speaking → Conversation practice, your browser may use online speech services. Send shares text and up to six recent exchanges with Groq. Optional automatic sending does this when the browser confirms speech. Leaving clears the chat. The full explanation is in the app under **Settings & data → Privacy & AI**.
+Practice data stays in your browser. Text or audio is sent to Groq, through the local server, only when you press the button for that action (Transcribe, Get feedback, Generate, Look up). The full explanation is in the app under **Settings & data → Privacy & AI**.
 
 ## Documentation
 

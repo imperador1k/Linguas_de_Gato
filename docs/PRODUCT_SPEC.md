@@ -80,6 +80,7 @@ The Media Importer is shared infrastructure, used first by Listening and later b
 - **Review:** the learner corrects words the recogniser misheard, per segment, and is told to keep their own mistakes. Feedback is only requested on the confirmed transcript.
 - **Feedback:** qualitative levels only (Strong / Developing / Needs attention), never scores or CEFR labels. Every correction shows the original words, a correction, an explanation, an optional more natural alternative, and the timestamp; quotes are verified against the transcript and unverifiable claims are withheld. Fluency is reported as deterministic measurements with their limits stated. Pronunciation, accent and intonation are explicitly not assessed.
 - **Exercises:** two to five follow-ups built from the learner's own sentences (correct the error, natural collocation, reformulate, linking, develop the argument), with saved answers and a model answer.
+- **Planned: Milo and memory.** Milo is the planned real-time speaking mentor. Settings -> Memory lets the learner add, edit, delete, disable or clear facts they want Milo to remember (up to 100, 300 characters each), saved only in this browser and included in backups. Nothing from Memory is sent to the AI today; the mentor conversation and memory-aware requests are planned.
 
 ### 5.5 AI exercise generation
 
@@ -124,6 +125,7 @@ Generation happens only when the learner presses a "Generate" button, uses the c
 | Data | Location | Retention |
 | --- | --- | --- |
 | Preferences (theme) | `localStorage` | Until cleared |
+| Milo memories (facts saved in Settings -> Memory) | `localStorage` | Until deleted or cleared; included in backups. Not sent to Groq because the mentor is planned |
 | Imported media | A copy in IndexedDB, kept by default for files ≤ 100 MB (opt-out at creation; larger files up to 500 MB on request); otherwise browser memory only | Until the copy or session is deleted; without a copy, the page lifetime (the session then asks for the file again) |
 | Listening sessions, subtitles and transcripts | IndexedDB (`linguas-de-gato` database) | Until deleted by the learner |
 | Dictation attempts (last 20 per line) | IndexedDB | Until the session or its transcript is deleted or replaced |

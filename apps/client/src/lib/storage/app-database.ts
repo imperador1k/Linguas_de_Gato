@@ -25,7 +25,7 @@ import { openDatabase } from './indexed-db';
  *   demand, so nothing else changes. Existing stores are left untouched.
  */
 export const APP_DB_NAME = 'linguas-de-gato';
-export const APP_DB_VERSION = 7;
+export const APP_DB_VERSION = 6;
 
 export const LISTENING_EXERCISES_BY_SESSION = 'bySession';
 export const WRITING_ATTEMPTS_BY_TASK = 'byTask';
@@ -40,7 +40,6 @@ export const STORES = {
   speakingAttempts: 'speakingAttempts',
   speakingRecordings: 'speakingRecordings',
   speakingTopics: 'speakingTopics',
-  miloFacts: 'miloFacts',
   listeningExercises: 'listeningExercises',
   writingTasks: 'writingTasks',
   writingDrafts: 'writingDrafts',
@@ -90,8 +89,6 @@ export function upgradeAppDatabase(database: IDBDatabase, oldVersion: number): v
     database.createObjectStore(STORES.recommendationStates, { keyPath: 'id' });
     database.createObjectStore(STORES.trainingSessions, { keyPath: 'id' });
   }
-  // v7 adds only explicitly confirmed facts, never chat histories.
-  if (oldVersion < 7) database.createObjectStore(STORES.miloFacts, { keyPath: 'id' });
 }
 
 export function openAppDatabase(factory?: IDBFactory): Promise<IDBDatabase> {

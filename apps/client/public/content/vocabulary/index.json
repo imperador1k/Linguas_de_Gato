@@ -13,16 +13,6 @@
       "path": "en/core-b1-b2.json"
     },
     {
-      "id": "en-advanced-discussion",
-      "version": "0.1.0",
-      "language": "en",
-      "title": "Advanced English · Discussion (draft)",
-      "description": "Explain a decision, challenge an assumption or negotiate a compromise. Original practice with European Portuguese translations. Levels are teaching estimates pending review.",
-      "demo": false,
-      "entryCount": 30,
-      "path": "en/advanced-discussion.json"
-    },
-    {
       "id": "en-demo-everyday",
       "version": "1.0.1",
       "language": "en",

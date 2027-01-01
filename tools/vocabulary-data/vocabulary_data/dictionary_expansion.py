@@ -14,7 +14,8 @@ It writes content/dictionary-selection.json, which build-dictionary reads. The s
    that the build lists it as a variant.
 
 The signals are Wiktionary itself (senses, labels, translations), the Google Books word list (rank) and Open English
-WordNet (does the lemma exist in this part of speech). Phase 2 also uses approved Octanove headword and part-of-speech pairs. There is no random or hash order: every tie ends in the lemma.
+WordNet (does the lemma exist in this part of speech). No CEFR source is read or needed: the result is the same on a machine that
+has never downloaded one. There is no random or hash order: every tie ends in the lemma.
 """
 
 from __future__ import annotations
@@ -278,11 +279,7 @@ STRATA = {
     "function-words": "Prepositions, conjunctions, pronouns, determiners, articles, numerals and particles: with Portuguese or rank 1-5,000, and rank 1-20,000 or 10 languages. One with no translation at all needs 3 examples, or no other part of speech that has translations. Numerals of one unhyphenated word. By rank.",
     "phrasal-verbs": "In 'English phrasal verbs', made of words ranked 1-20,000, with Portuguese, or with an example and 3 languages or WordNet. Portuguese first, then languages.",
     "expressions": "Idioms, phrases and other expressions of several words ranked 1-20,000, not nouns, adjectives, numerals or phrasal verbs, with Portuguese and 5 languages. By languages.",
-    "advanced": "Octanove C1/C2, exact lemma and part of speech with Portuguese. Prefer new headwords.",
-    "compounds": "Multiword nouns and adjectives with Portuguese, at least five languages and common components.",
-    "capitalised": "Capitalised entries with Portuguese and at least twenty languages.",
-    "without-portuguese": "Common words with WordNet support and an example, no Portuguese in any part of speech.",
-    "general": "One lower-case word, within the configured rank range, with Portuguese. By rank times evidence_factor: 1 with 20 languages, 1.5 with 10, 2.5 below; 2, 4 or 8 when the lemma's best attested part of speech has over 3, 5 or 10 times more languages (not from 50 languages up).",
+    "general": "One lower-case word, rank 1-5,000, with Portuguese. By rank times evidence_factor: 1 with 20 languages, 1.5 with 10, 2.5 below; 2, 4 or 8 when the lemma's best attested part of speech has over 3, 5 or 10 times more languages (not from 50 languages up).",
     "spelling": "A standard spelling with no sense of its own whose entry is chosen, if it is in the frequency list, has the same letters as its entry ('health-care') or is its UK or US spelling. Not an entry: the build makes it a variant.",
 }
 
@@ -290,7 +287,6 @@ STRATA = {
 def select_expansion(
     candidates: dict[tuple[str, str], Candidate], ranks: dict[str, int], wordnet: set[tuple[str, str]], published: set[tuple[str, str]], config: dict[str, Any],
     decisions: dict[tuple[str, str], dict[str, str]] | None = None,
-    advanced: set[tuple[str, str]] | None = None,
 ) -> dict[str, Any]:
     """The selection document, without its inputs. `decisions`: what was decided, one by one, about published entries
     (content/dictionary-published-review.json). One that the rules refuse stays only with a written reason: the pilot was
@@ -436,47 +432,8 @@ def select_expansion(
                                  key=lambda item: (not item.portuguese, *by_languages(item))), quotas["phrasal-verbs"])
     fill("expressions", sorted((item for item in everyone if " " in item.lemma and not item.phrasal and item.pos not in ("noun", "adjective", "numeral")
                                 and item.portuguese and item.languages >= 5 and hardest_word(item.lemma) <= 20_000), key=by_languages), quotas["expressions"])
-    priority = config.get("priority", [])
-    if priority:
-        before = len(items)
-        for lemma, pos in priority:
-            key = lemma, pos
-            if key in items:
-                continue
-            if key not in allowed or main_spelling(allowed[key]) is not None:
-                raise SelectionError(f"Priority entry {lemma} ({pos}) does not qualify.")
-            add(key, "priority")
-        strata.append({"id": "priority", "description": "Explicit study targets that pass the eligibility rules.",
-                       "quota": len(priority), "candidates": len(priority), "chosen": len(items) - before})
-    if quotas.get("advanced"):
-        if not advanced:
-            raise SelectionError("Advanced selection requires the pinned Octanove source.")
-        represented = {lemma for lemma, pos in items if (lemma, pos) in advanced}
-        preferred = {}
-        eligible = (item for item in everyone if item.key in advanced and item.portuguese)
-        for item in sorted(eligible, key=by_languages):
-            if item.lemma not in represented and main_spelling(item) is None:
-                preferred.setdefault(item.lemma, item)
-        fill("advanced", list(preferred.values()), quotas["advanced"])
-    if quotas.get("compounds"):
-        fill("compounds", sorted((item for item in everyone if " " in item.lemma and item.pos in ("noun", "adjective")
-                                  and item.portuguese and item.languages >= 5 and hardest_word(item.lemma) <= 20_000),
-                                 key=by_languages), quotas["compounds"])
-    if quotas.get("capitalised"):
-        fill("capitalised", sorted((item for item in everyone if item.lemma[:1].isupper() and item.portuguese
-                                    and item.languages >= 20), key=by_languages), quotas["capitalised"])
-    max_rank = config.get("generalMaxRank", GENERAL_RANK)
-    general = [item for item in everyone if " " not in item.lemma and item.lemma.islower() and rank_of(item.lemma) <= max_rank]
-    if quotas.get("without-portuguese"):
-        translated = {item.lemma for item in candidates.values() if item.portuguese}
-        fill("without-portuguese", sorted((item for item in general if item.lemma not in translated and item.key in wordnet
-                                          and item.examples and item.pos in OPEN_CLASSES), key=by_rank), quotas["without-portuguese"])
-    # Preserve the priority of the first 5,000 even for lightly attested parts of speech.
-    fill("general", sorted((item for item in general if item.portuguese),
-                           key=lambda item: (rank_of(item.lemma) > GENERAL_RANK, rank_of(item.lemma) * evidence_factor(item.languages, best[item.lemma]), *by_rank(item))),
-         max(0, config["target"] - len(items)))
-    if "generalMaxRank" in config and len(items) != config["target"]:
-        raise SelectionError(f"Expected {config['target']} entries, selected {len(items)}.")
+    fill("general", sorted((item for item in everyone if " " not in item.lemma and item.lemma.islower() and rank_of(item.lemma) <= GENERAL_RANK and item.portuguese),
+                           key=lambda item: (rank_of(item.lemma) * evidence_factor(item.languages, best[item.lemma]), *by_rank(item))), max(0, config["target"] - len(items)))
 
     entries = len(items)
     spellings = sorted((key for key, item in candidates.items() if not item.senses and any((name, key[1]) in items and in_use(key[0], name) for name in item.spelling_of)), key=lambda key: (code_unit_key(key[0]), key[1]))
@@ -548,50 +505,18 @@ def run_expansion(input_path: Path, registry_path: Path, config_path: Path, cach
         if register.sources[source]["status"] != "approved":
             raise SelectionError(f"'{source}' is {register.sources[source]['status']}: it cannot decide what is published.")
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    extra_inputs = []
-    advanced = None
-    base_meta = {}
-    if "base" in config:
-        if config["base"] != "dictionary-phase-1.json":
-            raise SelectionError("Only the phase 1 closed lists are supported.")
-        base_path = config_path.with_name(config["base"])
-        config = {**json.loads(base_path.read_text(encoding="utf-8")), **config}
-        base_meta = {"base": {"file": base_path.name, "sha256": hashlib.sha256(base_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()}}
-    if config["quotas"].get("advanced"):
-        from .dictionary_cefr import OCTANOVE, load_cefr_sources
-        if register.sources[OCTANOVE.id]["status"] != "approved":
-            raise SelectionError("Octanove is not approved for public selection.")
-        _, levels, _ = load_cefr_sources(register, raw_dir, octanove_only=True)
-        advanced = {(row.headword, row.pos) for row in levels}
-        extra_inputs.append({"source": OCTANOVE.id, "file": OCTANOVE.file, "sha256": sha256_file(raw_dir / OCTANOVE.id / OCTANOVE.file)})
     input_sha256 = sha256_file(input_path)
     ranks, frequency = load_ranks(register, raw_dir)
     wordnet, lexicon = load_wordnet(register, raw_dir)
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     published = {(item["lemma"], item["partOfSpeech"]) for item in registry["entries"] if item["status"] == "active"}
-    decisions = load_decisions(decisions_path) if decisions_path else {}
-    if base_meta:
-        # Only carry over decisions for still-active ids. Closed lists were explicitly
-        # curated and already have their own inclusion criteria in the base config.
-        decisions = {key: value for key, value in decisions.items() if key in published}
-        closed = config_categories(config)
-        # Extraction categories mark only proper nouns. Retention also covers other
-        # explicitly listed forms such as nationality adjectives and weekdays.
-        for name, group in config["closedLists"].items():
-            for lemma in group["items"]:
-                for pos in group["partsOfSpeech"]:
-                    if pos != "adjective" or lemma not in group.get("onlyNoun", []):
-                        closed.setdefault((lemma, pos), name)
-        for key in published.intersection(closed):
-            decisions.setdefault(key, {"decision": "keep", "reason": f"Published closed list: {closed[key]}"})
-    candidates = merge_rows(read_inventory(input_path, config_categories(config), cache, input_sha256))
-    document = select_expansion(candidates, ranks, wordnet, published, config, decisions, advanced)
+    document = select_expansion(merge_rows(read_inventory(input_path, config_categories(config), cache, input_sha256)), ranks, wordnet, published, config, load_decisions(decisions_path) if decisions_path else None)
     entries = document.pop("entries")
     return {
         **document,
-        "inputs": [{"source": SOURCE_ID, "file": input_path.name, "sha256": input_sha256}, frequency, lexicon, *extra_inputs],
-        "attribution": {source: register.sources[source]["attribution"] for source in (FREQUENCY_SOURCE, WORDNET_SOURCE, *(item["source"] for item in extra_inputs))},
+        "inputs": [{"source": SOURCE_ID, "file": input_path.name, "sha256": input_sha256}, frequency, lexicon],
+        "attribution": {source: register.sources[source]["attribution"] for source in (FREQUENCY_SOURCE, WORDNET_SOURCE)},
         "registry": {"lastVersion": registry["lastVersion"], "entries": len(published), "sha256": sha256_file(registry_path)},
-        "config": {**base_meta, "file": config_path.name, "sha256": hashlib.sha256(config_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()},
+        "config": {"file": config_path.name, "sha256": hashlib.sha256(config_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()},
         "entries": entries,
     }

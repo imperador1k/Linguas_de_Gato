@@ -1,4 +1,3 @@
-import { SaveMeaningButton } from './save-meaning-button';
 import { wiktionaryPage, type DictionaryEntry, type DictionaryManifest, type DictionarySense, type TranslationVariety } from '@ldg/shared';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -81,7 +80,7 @@ function WordList({ label, words }: { label: string; words: readonly string[] })
   );
 }
 
-function SenseItem({ entry, manifest, sense, number, match, focusRef }: { entry: DictionaryEntry; manifest: DictionaryManifest; sense: DictionarySense; number: number; match: PortugueseMatch | null; focusRef?: (element: HTMLLIElement | null) => void }) {
+function SenseItem({ sense, number, match, focusRef }: { sense: DictionarySense; number: number; match: PortugueseMatch | null; focusRef?: (element: HTMLLIElement | null) => void }) {
   const matched = match?.senses.some((candidate) => candidate.id === sense.id) ?? false;
   const translations = byVariety(sense.translations);
   // A register can also be one of the labels ("informal"), and the region's code ("US") too: each tag once.
@@ -144,12 +143,6 @@ function SenseItem({ entry, manifest, sense, number, match, focusRef }: { entry:
         ) : null}
         <WordList label="Synonyms" words={sense.synonyms} />
         <WordList label="Antonyms" words={sense.antonyms} />
-        <Link className={cn(LINK, 'inline-flex min-h-10 items-center text-sm font-medium text-brand')}
-          to={`/speaking/practice/dictionary/${encodeURIComponent(entry.id)}?sense=${encodeURIComponent(sense.id)}`}
-          aria-label={`Practise speaking with ${entry.lemma} · ${sense.definition}`}>
-          Practise speaking · 1 min
-        </Link>
-        <SaveMeaningButton key={entry.id + sense.id} entry={entry} manifest={manifest} sense={sense} />
       </div>
     </li>
   );
@@ -172,14 +165,14 @@ export interface EntryDetailProps {
    * Portuguese look-up names one, otherwise to the heading.
    */
   readonly focusOnShow?: boolean;
-  readonly levelLabel?: string | null;
 }
 
 /**
  * One dictionary entry: the word, its spellings and pronunciations, then each sense on its own with only the
  * translations tied to it. Translations the source did not tie to a sense are listed apart, with its glosses.
+ * No CEFR level is shown: the only level list in the build is not cleared for redistribution.
  */
-export function EntryDetail({ entry, levelLabel, index, manifest, consulted, match = null, linkTo, licenceUrl, focusOnShow = false }: EntryDetailProps) {
+export function EntryDetail({ entry, index, manifest, consulted, match = null, linkTo, licenceUrl, focusOnShow = false }: EntryDetailProps) {
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstMatchRef = useRef<HTMLLIElement | null>(null);
@@ -217,7 +210,6 @@ export function EntryDetail({ entry, levelLabel, index, manifest, consulted, mat
             {kind ? ` · ${kind}` : null}
           </span>
         </div>
-        {levelLabel && <p className="text-sm text-muted-foreground">CEFR · {levelLabel} · Octanove</p>}
         {entry.pronunciations.length > 0 ? (
           <ul aria-label="Pronunciation" className="flex flex-wrap gap-x-4 gap-y-1">
             {pronunciationGroups(entry.pronunciations).map(({ ipa, accents }) => (
@@ -315,8 +307,6 @@ export function EntryDetail({ entry, levelLabel, index, manifest, consulted, mat
         <ol id={sensesId} className="flex flex-col divide-y">
           {senses.map((sense, position) => (
             <SenseItem
-              entry={entry}
-              manifest={manifest}
               key={sense.id}
               sense={sense}
               number={position + 1}

@@ -57,7 +57,7 @@ export function SenseDetail({
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <Badge variant="neutral">{sense.partOfSpeech}</Badge>
-        {sense.register && <Badge variant="outline">{sense.register}</Badge>}
+        <Badge variant="outline">{sense.register}</Badge>
         {sense.cefr ? (
           <span className="text-muted-foreground" title={`CEFR from ${sense.cefr.source}`}>
             {sense.cefr.level} · {sense.cefr.certainty === 'estimated' ? 'estimated' : 'listed'} by {sense.cefr.source}
@@ -75,11 +75,10 @@ export function SenseDetail({
           {source ? <footer className="mt-1.5 font-sans text-xs text-muted-foreground">{source}</footer> : null}
         </blockquote>
       ) : null}
-      {!context && source ? <div className="text-xs text-muted-foreground">{source}</div> : null}
-      {sense.contextualMeaning !== sense.dictionaryMeaning && <div>
+      <div>
         <h4 className={HEADING}>In this context</h4>
         <p className="text-[0.9375rem] leading-relaxed">{sense.contextualMeaning}</p>
-      </div>}
+      </div>
       <div>
         <h4 className={HEADING}>Definition</h4>
         <p className="text-sm leading-relaxed text-muted-foreground">{sense.dictionaryMeaning}</p>
@@ -144,16 +143,6 @@ export function LookupDetail({ lookup, context }: { lookup: ModelVocabularyLooku
 }
 
 export function SourceLink({ sense }: { sense: Pick<VocabularySense, 'source'> }) {
-  if (sense.source.kind === 'dictionary') {
-    const { entryId, dictionaryVersion, licence, readingTextId } = sense.source;
-    return (
-      <>
-        <Link className="hover:underline" to={`/dictionary?entry=${encodeURIComponent(entryId)}`}>Dictionary v{dictionaryVersion}</Link>
-        <a className="hover:underline" href="/content/dictionary/LICENSE.txt" target="_blank" rel="noreferrer">Wiktionary contributors · {licence}</a>
-        {readingTextId && <Link className="hover:underline" to={`/reading/texts/${encodeURIComponent(readingTextId)}`}>Reading text</Link>}
-      </>
-    );
-  }
   if (sense.source.kind === 'library') {
     return (
       <Link to="/vocabulary?view=library" className="inline-flex items-center gap-1 hover:underline">

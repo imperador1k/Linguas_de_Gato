@@ -1,13 +1,13 @@
 import { formatAccuracy, formatBytes, listeningMediaState, summarizeDictation, type ListeningMediaState, type ListeningSession } from '@ldg/shared';
 import { MediaStateBadge } from '@/components/ui/media-state-badge';
 import { recallSessionMedia } from '../storage/session-media-cache';
-import { ArrowRight, FileMusic, Headphones, Plus, SquarePlay, Trash } from 'lucide-react';
+import { ArrowRight, FileMusic, Plus, SquarePlay, Trash } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { ContinueCard } from '@/components/ui/continue-card';
 import { ConfirmDialog } from '@/components/ui/dialog';
-import { PracticeStart } from '@/components/ui/practice-start';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Notice } from '@/components/ui/notice';
 import { FILTER_CONTROL, resultCount, SEARCH_THRESHOLD, SearchField } from '@/components/ui/search-field';
 import { cn } from '@/lib/utils';
@@ -149,19 +149,18 @@ export function SessionLibrary({ storage, onNewSession }: { storage: ListeningSt
         )
       ) : null}
 
-      {rows.length > 0 && <div className="mb-5 flex flex-wrap gap-2">
-        <Button onClick={onNewSession}><Plus aria-hidden />New session</Button>
-        <Link className={buttonVariants({ variant: 'secondary' })} to="/listening/watch">Film &amp; series club</Link>
-      </div>}
       {rows.length === 0 ? (
-        <PracticeStart
-          icon={Headphones}
-          title="Start a listening session"
-          steps={["Open your media or a YouTube lesson.", "Add subtitles or transcribe your own file.", "Loop a line and try dictation."]}
-          action="New session"
-          onStart={onNewSession}
-          secondary={<Link to="/listening/watch" className={buttonVariants({ variant: 'secondary' })}>Film &amp; series club</Link>}
-        />
+        <EmptyState
+          title="No listening sessions yet."
+          action={
+            <Button size="sm" onClick={onNewSession}>
+              <Plus aria-hidden="true" />
+              New session
+            </Button>
+          }
+        >
+          Transcribe a recording you own, open a file with its subtitles, or load a YouTube lesson. Sessions keep your transcript, loop points and dictation progress.
+        </EmptyState>
       ) : (
         <section aria-labelledby="listening-sessions" className="flex flex-col gap-4">
           <h2 id="listening-sessions" className="sr-only">

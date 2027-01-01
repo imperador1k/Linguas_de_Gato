@@ -10,7 +10,7 @@ export function SourceCredits({ manifest, licenceUrl }: { manifest: DictionaryMa
   return (
     <div className="flex flex-col gap-3 text-muted-foreground">
       {manifest.sources
-        .filter((source) => source.layer === 'lexicon' || source.distribution === 'public')
+        .filter((source) => source.layer === 'lexicon')
         .map((source) => (
           <div key={source.id} className="flex flex-col gap-1">
             <p className="break-words">{source.attribution}</p>

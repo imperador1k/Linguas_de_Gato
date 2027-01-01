@@ -124,19 +124,6 @@ def correction(**values) -> dict:
 
 
 class CorrectionTests(unittest.TestCase):
-    def test_reviewed_duplicates_only_drop_empty_repeats(self):
-        rule = correction(definition="A scale.", labels=[], copies=2)
-        def run(last):
-            records = [english("key", "noun", [sense("A scale."), sense("Another meaning."), last], translations=[pt("chave", "a key")])]
-            return build(records, corrections=corrections(duplicates=[rule]))
-
-        result = run(sense("A scale."))
-        self.assertEqual([s["definition"] for s in entries_by_id(result)["en:key:noun"]["senses"]], ["A scale.", "Another meaning."])
-        with self.assertRaisesRegex(CorrectionError, "additional information"):
-            run(sense("A scale.", examples=[{"text": "Which key?"}]))
-        with self.assertRaisesRegex(CorrectionError, "count"):
-            run(sense("A scale.", "informal"))
-
     def test_a_translation_is_replaced_where_it_was_and_credited_to_the_page_that_shows_it(self):
         result = build(KEY, corrections=corrections(translations=[correction()]))
         self.assertEqual(result.problems, [])

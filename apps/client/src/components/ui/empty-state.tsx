@@ -8,13 +8,13 @@ import { cn } from '@/lib/utils';
  */
 export function EmptyState({ icon: Icon, title, children, action, className }: { icon?: LucideIcon; title: ReactNode; children?: ReactNode; action?: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex flex-col items-start gap-2 rounded-xl border bg-card px-5 py-6 sm:px-6', className)}>
+    <div className={cn('flex flex-col items-start gap-2 rounded-lg border border-dashed px-5 py-6 sm:px-6', className)}>
       {Icon ? (
-        <span className="mb-1 inline-flex size-9 items-center justify-center rounded-xl bg-brand-subtle text-brand">
+        <span className="mb-1 inline-flex size-9 items-center justify-center rounded-md bg-muted text-muted-foreground">
           <Icon aria-hidden="true" className="size-[1.125rem]" strokeWidth={1.75} />
         </span>
       ) : null}
-      <p className="text-lg font-semibold tracking-tight">{title}</p>
+      <p className="font-medium">{title}</p>
       {children ? <div className="max-w-prose text-sm leading-relaxed text-muted-foreground">{children}</div> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>

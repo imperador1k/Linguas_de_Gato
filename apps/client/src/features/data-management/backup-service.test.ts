@@ -1,4 +1,3 @@
-import { forget, recordResult, remember, savedGoals } from '../speaking/milo-memory';
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
 import { BACKUP_LIMITS, BACKUP_STORE_NAMES, type ValidatedBackup } from '@ldg/shared';
@@ -68,7 +67,7 @@ describe('export', () => {
     const database = await seeded();
     const backup = await createBackup(database, { includeMedia: false, now: NOW, storage: { getItem: (key) => (key === 'ldg:theme' ? 'dark' : null) } });
     const envelope = JSON.parse(backup.json);
-    expect(envelope).toMatchObject({ format: 'linguas-de-gato-backup', schemaVersion: 1, exportedAt: NOW, app: { version: '0.1.0', databaseVersion: 7 } });
+    expect(envelope).toMatchObject({ format: 'linguas-de-gato-backup', schemaVersion: 1, exportedAt: NOW, app: { version: '0.1.0', databaseVersion: 6 } });
     expect(Object.keys(envelope.stores).sort()).toEqual([...BACKUP_STORE_NAMES].sort());
     expect(envelope.counts).toMatchObject({ sessions: 2, speakingAttempts: 1, recommendationStates: 1 });
     expect(envelope.preferences).toEqual({ 'ldg:theme': 'dark' });
@@ -179,7 +178,7 @@ describe('import', () => {
   });
 });
 
-describe('database migration v5 → v7', () => {
+describe('database migration v5 → v6', () => {
   it('adds the learning stores without touching existing records', async () => {
     const factory = new IDBFactory();
     const v5 = await openDatabase({
@@ -208,8 +207,8 @@ describe('database migration v5 → v7', () => {
     v5.close();
 
     const database = await openAppDatabase(factory);
-    expect(database.version).toBe(7);
-    expect([...database.objectStoreNames]).toEqual(expect.arrayContaining(['recommendationStates', 'trainingSessions', 'miloFacts']));
+    expect(database.version).toBe(6);
+    expect([...database.objectStoreNames]).toEqual(expect.arrayContaining(['recommendationStates', 'trainingSessions']));
     const data = await loadLearningData(database);
     expect(data.snapshot.listeningSessions).toEqual([SESSION]);
     expect(data.snapshot.speakingAttempts).toEqual([recordedAttempt]);
@@ -302,94 +301,4 @@ describe('Vocabulary Trainer records', () => {
     expect(libraryEntries).toHaveLength(3);
     expect(await counts(target)).toEqual(await counts(source).then((value) => ({ ...value, media: 0 })));
   });
-});
-
-describe('personal dictionary meanings', () => {
-  it('keeps senses separate, ignores repeat saves after an update and restores the original context', async () => {
-    const { fixtureDictionary } = await import('../dictionary/dictionary-entries.test-helpers');
-    const { saveMeaning } = await import('../dictionary/save-meaning');
-    const { entries, manifest } = await fixtureDictionary();
-    const entry = entries.get('en:book:noun')!;
-    const sense = entry.senses[0]!;
-    const db = await openAppDatabase(new IDBFactory());
-    const repository = indexedDbVocabularyRepository(db);
-    const reading = { textId: 'original', sentence: 'I opened the book.' };
-    const first = await saveMeaning(repository, { manifest, entry, sense, reading });
-    expect(first.duplicate).toBe(false);
-    const duplicate = await saveMeaning(repository, { manifest: { ...manifest, version: '2.0.0' }, entry, sense: { ...sense, definition: 'Updated definition' } });
-    expect(duplicate).toEqual({ id: first.id, duplicate: true });
-    const another = await saveMeaning(repository, { manifest, entry, sense: { ...sense, id: 's99', definition: 'Another meaning' } });
-    expect(another).toEqual({ id: first.id, duplicate: false });
-    await expect(saveMeaning(repository, { manifest, entry, sense: { ...sense, id: 's98' } }, 'unrelated')).rejects.toThrow('translation');
-    const target = await openAppDatabase(new IDBFactory());
-    await applyImport(target, await exported(db, false), 'merge', { storage: null });
-    const restored = await indexedDbVocabularyRepository(target).entries.get(first.id);
-    expect(restored?.senses).toHaveLength(2);
-    expect(restored?.senses[0]).toMatchObject({
-      dictionaryMeaning: sense.definition, context: reading.sentence, translations: [],
-      source: { kind: 'dictionary', entryId: entry.id, senseId: sense.id, dictionaryVersion: manifest.version, readingTextId: reading.textId },
-    });
-    db.close();
-    target.close();
-  });
-});
-
-it('restores opted-in Milo goals and ratings without chat, double counting or changing meaning recall', async () => {
-  const db = await openAppDatabase(new IDBFactory());
-  const repo = indexedDbVocabularyRepository(db);
-  const review = {
-    phrase: 'last night', meaning: 'ontem à noite', example: 'It rained last night.',
-    notes: [{ kind: 'correction' as const, quote: 'private line', revision: 'private revision', reason: 'private reason' }],
-  };
-  const target = { kind: 'grammar' as const, focus: 'simple past' };
-  const entry = await remember(repo, review, target, NOW);
-  await remember(repo, review, target, NOW);
-  const goals = savedGoals(await repo.entries.list());
-  expect(goals).toHaveLength(1);
-  const goal = goals[0]!;
-  const day = 86_400_000;
-  expect(goal.schedule.dueAt).toBe(NOW + 3 * day);
-  expect(await recordResult(repo, goal, 'retry', NOW + 3 * day)).toBe(NOW + 4 * day);
-  await expect(recordResult(repo, goal, 'used', NOW + 3 * day)).rejects.toThrow();
-  const backup = await exported(db, false);
-  expect(JSON.stringify(backup.stores)).not.toContain('private');
-  const fresh = await openAppDatabase(new IDBFactory());
-  await applyImport(fresh, backup, 'merge', { storage: null });
-  const restored = indexedDbVocabularyRepository(fresh);
-  const [next] = savedGoals((await loadLearningData(fresh)).snapshot.vocabularyEntries);
-  expect(next!.schedule.history).toHaveLength(1);
-  expect(await recordResult(restored, next!, 'used', NOW + 4 * day)).toBe(NOW + 7 * day);
-  await forget(restored, next!);
-  expect(savedGoals(await restored.entries.list())).toHaveLength(0);
-  expect((await restored.entries.get(entry.id))?.review).toEqual(entry.review);
-});
-
-it('upgrades a v6 profile, keeps vocabulary and restores only validated personal memories', async () => {
-  const factory = new IDBFactory();
-  const { upgradeAppDatabase } = await import('@/lib/storage/app-database');
-  const previous = await openDatabase({
-    name: APP_DB_NAME, version: 6, factory,
-    upgrade(db) {
-      upgradeAppDatabase(db, 0);
-      db.deleteObjectStore('miloFacts');
-    },
-  });
-  await put(previous, 'vocabularyEntries', vocabularyEntry('before', NOW, []));
-  previous.close();
-  const db = await openAppDatabase(factory);
-  expect((await readEverything(db)).stores.vocabularyEntries).toHaveLength(1);
-  const old = await createBackup(db, { includeMedia: false, storage: null });
-  const legacy = JSON.parse(old.json);
-  delete legacy.stores.miloFacts;
-  delete legacy.counts.miloFacts;
-  legacy.app.databaseVersion = 6;
-  expect(await readBackupFile(new Blob([JSON.stringify(legacy)]))).toMatchObject({ ok: true, backup: { stores: { miloFacts: [] } } });
-  const fact = { id: 'name', value: 'Miguel', updatedAt: NOW };
-  await put(db, 'miloFacts', fact);
-  await put(db, 'miloFacts', { id: 'age', value: 'invalid', updatedAt: NOW });
-  const backup = await exported(db, false);
-  expect(backup.stores.miloFacts).toEqual([fact]);
-  const fresh = await openAppDatabase(new IDBFactory());
-  await applyImport(fresh, backup, 'merge', { storage: null });
-  expect((await readEverything(fresh)).stores.miloFacts).toEqual([fact]);
 });

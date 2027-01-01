@@ -1,13 +1,13 @@
 import type { SpeakingCategory, SpeakingLevel, SpeakingPrompt, TargetDurationSeconds } from '@ldg/shared';
 
 /**
- * Each category includes B2 and C1 tasks. The C2 scenarios add linked role plays. B2 tasks ask for a clear, supported opinion; C1 tasks ask the learner
+ * A small, curated set of speaking tasks: two per category, one at B2 and one
+ * at C1. B2 tasks ask for a clear, supported opinion; C1 tasks ask the learner
  * to weigh competing views, qualify claims and speculate. Guided mode adds a
  * suggested structure; the discussion points are shown in both modes.
  */
 export interface LibraryPrompt {
   readonly id: string;
-  readonly nextPromptId?: string;
   readonly title: string;
   readonly instructions: string;
   readonly points: readonly string[];
@@ -186,124 +186,6 @@ export const PROMPT_LIBRARY: readonly LibraryPrompt[] = [
     level: 'C1',
     suggestedDurationSeconds: 120,
     structure: ['Describe the situation briefly', 'Explain your approach and why', 'Give the actual words you would use', 'Say how you would handle a defensive reaction'],
-  },
-  {
-    "id": "discussion-incident",
-    "title": "The outage · Brief the board",
-    "instructions": "A release disrupted payments for nine minutes. Explain what you know to a non-technical board. The root cause is still uncertain.",
-    "points": [
-      "What did customers experience?",
-      "Distinguish observations from hypotheses",
-      "Give a deadline for the next update"
-    ],
-    "category": "technology",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "What did customers experience?",
-      "Distinguish observations from hypotheses",
-      "Give a deadline for the next update"
-    ],
-    "nextPromptId": "discussion-challenge"
-  },
-  {
-    "id": "discussion-challenge",
-    "title": "The outage · Handle an objection",
-    "instructions": "A director says, “You told us the rollout was safe. Why should we trust you now?” Respond directly without blaming a colleague.",
-    "points": [
-      "Acknowledge the gap in the original assurance",
-      "Explain one safeguard in plain language",
-      "Say what would make you stop the next rollout"
-    ],
-    "category": "technology",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "Acknowledge the gap in the original assurance",
-      "Explain one safeguard in plain language",
-      "Say what would make you stop the next rollout"
-    ],
-    "nextPromptId": "discussion-debrief"
-  },
-  {
-    "id": "discussion-debrief",
-    "title": "The outage · Change your audience",
-    "instructions": "Address the engineering team after the incident. Logs now show that a retry policy amplified a short network failure. Correct your earlier account.",
-    "points": [
-      "Explain how the evidence changed your view",
-      "Distinguish a trigger from a contributing factor",
-      "Propose a test that might disprove your theory"
-    ],
-    "category": "technology",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "Explain how the evidence changed your view",
-      "Distinguish a trigger from a contributing factor",
-      "Propose a test that might disprove your theory"
-    ]
-  },
-  {
-    "id": "discussion-venue",
-    "title": "A family reunion · Negotiate a change",
-    "instructions": "A relative has booked a beautiful venue that your grandmother cannot enter without help. Call the organiser and ask for an alternative without dismissing their effort.",
-    "points": [
-      "Recognise what went into the booking",
-      "Describe the practical problem tactfully",
-      "Make a specific request"
-    ],
-    "category": "everyday",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "Recognise what went into the booking",
-      "Describe the practical problem tactfully",
-      "Make a specific request"
-    ],
-    "nextPromptId": "discussion-deposit"
-  },
-  {
-    "id": "discussion-deposit",
-    "title": "A family reunion · Respond to pushback",
-    "instructions": "The organiser replies, “We will lose the deposit, and nobody else has complained.” Respond diplomatically and defend the need for an accessible venue.",
-    "points": [
-      "Restate the strongest financial objection",
-      "Challenge the assumption about silence",
-      "Offer to share a concrete task"
-    ],
-    "category": "everyday",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "Restate the strongest financial objection",
-      "Challenge the assumption about silence",
-      "Offer to share a concrete task"
-    ],
-    "nextPromptId": "discussion-compromise"
-  },
-  {
-    "id": "discussion-compromise",
-    "title": "A family reunion · Resolve the dispute",
-    "instructions": "The venue offers a smaller room with step-free access, but some guests would have to join later. Send a voice note to the whole family.",
-    "points": [
-      "Explain the compromise without singling anyone out",
-      "Anticipate a reasonable objection",
-      "Ask for a decision by a clear deadline"
-    ],
-    "category": "everyday",
-    "level": "C2",
-    "suggestedDurationSeconds": 120,
-    "structure": [
-      "Set the scene in one sentence",
-      "Explain the compromise without singling anyone out",
-      "Anticipate a reasonable objection",
-      "Ask for a decision by a clear deadline"
-    ]
   },
 ];
 

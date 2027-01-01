@@ -127,10 +127,6 @@ export function GrammarSetPage() {
         }
       />
 
-      {!checked && <section className="mb-5 rounded-xl border bg-card p-4">
-        <p className="mb-2 flex flex-wrap justify-between gap-2 text-sm"><strong>{score.answered} of {score.total} answered</strong><span className="text-muted-foreground">Auto-save on</span></p>
-        <progress className="block h-2 w-full accent-brand" aria-label="Questions answered" value={score.answered} max={score.total} />
-      </section>}
       {saveError ? (
         <Notice tone="error" role="alert" className="mb-6">
           <span className="inline-flex items-center gap-1.5">

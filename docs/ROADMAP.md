@@ -55,6 +55,7 @@ Files above the upload limit are rejected with a clear message. Automatic splitt
 
 ### Later: speaking
 
+- Milo, a real-time speaking mentor with learner-controlled memory. Settings -> Memory already stores, validates and backs up the chosen facts locally; the conversation and sending them only when the learner uses Milo are planned.
 - Pronunciation and prosody feedback needs dedicated audio analysis (phoneme alignment), not a transcript; deferred.
 - A view of recurring mistakes across attempts: done in Progress (M6).
 

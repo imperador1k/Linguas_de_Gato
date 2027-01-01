@@ -325,4 +325,4 @@ export function createDictionaryLoader(options: DictionaryLoaderOptions = {}): D
  * - Dev server only: the options of `dev-dictionary-source.ts`. `import.meta.env.DEV` is the constant false in a
  *   production build, so that module is tree-shaken out of the bundle and its source maps.
  */
-export const dictionaryLoader = createDictionaryLoader(import.meta.env.DEV && import.meta.env.VITE_DICTIONARY_PILOT === 'true' ? DEV_DICTIONARY_OPTIONS : {});
+export const dictionaryLoader = createDictionaryLoader(import.meta.env.DEV ? DEV_DICTIONARY_OPTIONS : {});

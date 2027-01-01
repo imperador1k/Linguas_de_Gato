@@ -167,9 +167,9 @@ export function ReaderPage() {
               </div>
               <span className="font-mono text-xs text-muted-foreground tabular-nums">{percent}%</span>
             </div>
-            <Button variant="secondary" size="sm" aria-expanded={showSettings} aria-controls={ids.settings} onClick={() => setShowSettings((value) => !value)}>
+            <Button variant="ghost" size="sm" aria-expanded={showSettings} aria-controls={ids.settings} onClick={() => setShowSettings((value) => !value)}>
               <SlidersHorizontal aria-hidden="true" />
-              Text settings
+              Display
             </Button>
           </div>
           {showSettings ? (
@@ -205,7 +205,7 @@ export function ReaderPage() {
                 </Button>
               </p>
             ) : (
-              <Button variant="primary" onClick={() => saveProgress((progress) => ({ ...progress, completedAt: Date.now(), furthestParagraph: text.paragraphs.length - 1 }))}>
+              <Button variant="secondary" onClick={() => saveProgress((progress) => ({ ...progress, completedAt: Date.now(), furthestParagraph: text.paragraphs.length - 1 }))}>
                 <CircleCheck aria-hidden="true" />
                 I've finished reading
               </Button>

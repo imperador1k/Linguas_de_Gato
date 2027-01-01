@@ -27,7 +27,6 @@ export const GRAMMAR_TOPICS = [
   'linking_devices',
   'collocations_and_phrasal_verbs',
   'advanced_structures',
-  'conversation_grammar',
 ] as const;
 export const grammarTopicSchema = z.enum(GRAMMAR_TOPICS);
 export type GrammarTopic = z.infer<typeof grammarTopicSchema>;

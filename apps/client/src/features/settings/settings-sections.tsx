@@ -6,6 +6,7 @@ import { TranscriptionOptionsFields, useTranscriptionPreferences } from '@/featu
 import { useExplanationLanguage, useReadingPreferences } from '@/features/reading/reading-preferences';
 import { useCapabilities } from '@/hooks/use-capabilities';
 import { APP_DB_VERSION } from '@/lib/storage/app-database';
+import { useSidebarCollapsed } from '@/lib/sidebar';
 import { useTheme, type ThemePreference } from '@/lib/theme';
 
 /** A titled group of settings: the same look for every section. */
@@ -25,20 +26,37 @@ const SAVED_NOTE = 'Saved automatically on this device. Changing it here is the 
 
 export function AppearanceSettings() {
   const { preference, setPreference } = useTheme();
+  const [collapsed, setCollapsed] = useSidebarCollapsed();
   return (
-    <SettingsGroup title="Colour theme" description="Light and dark keep the same paper palette. “System” follows your device and switches with it.">
-      <ChoiceGroup<ThemePreference>
-        legend="Theme"
-        value={preference}
-        onChange={setPreference}
-        options={[
-          { value: 'light', label: 'Light' },
-          { value: 'dark', label: 'Dark' },
-          { value: 'system', label: 'System' },
-        ]}
-      />
-      <p className="text-xs text-muted-foreground">The switch at the bottom of the navigation changes the same setting.</p>
-    </SettingsGroup>
+    <div className="flex flex-col gap-6">
+      <SettingsGroup title="Colour theme" description="Light and dark keep the same paper palette. “System” follows your device and switches with it.">
+        <ChoiceGroup<ThemePreference>
+          legend="Theme"
+          value={preference}
+          onChange={setPreference}
+          options={[
+            { value: 'light', label: 'Light' },
+            { value: 'dark', label: 'Dark' },
+            { value: 'system', label: 'System' },
+          ]}
+        />
+        <p className="text-xs text-muted-foreground">The switch at the bottom of the navigation changes the same setting.</p>
+      </SettingsGroup>
+
+      <SettingsGroup title="Navigation" description="On screens 1024 px and wider. Tablets always use the icon rail, and phones use the menu.">
+        <ChoiceGroup<'expanded' | 'collapsed'>
+          legend="Sidebar"
+          wide
+          value={collapsed ? 'collapsed' : 'expanded'}
+          onChange={(value) => setCollapsed(value === 'collapsed')}
+          options={[
+            { value: 'expanded', label: 'Full', hint: 'Labels and group headings.' },
+            { value: 'collapsed', label: 'Icons only', hint: 'Names on hover and keyboard focus.' },
+          ]}
+        />
+        <p className="text-xs text-muted-foreground">The button at the top of the sidebar changes the same setting.</p>
+      </SettingsGroup>
+    </div>
   );
 }
 
@@ -76,9 +94,6 @@ export function LearningSettings() {
 
 const SENT: ReadonlyArray<{ action: string; sent: string }> = [
   { action: 'Transcribe (Listening, Speaking)', sent: 'The audio file or recording.' },
-  { action: 'Speak or listen in a conversation', sent: 'Your browser may process microphone audio or spoken text through an online speech service.' },
-  { action: 'Ask for Portuguese help', sent: 'Groq receives the partner’s current line, situation and level. The hint is kept out of the conversation history.' },
-  { action: 'Send a conversation turn, enable automatic sending or start a hands-free call', sent: 'When you send, or speech is confirmed with automatic sending on, Groq receives your text, situation, level and up to six earlier exchanges. Leaving the conversation clears it from the app.' },
   { action: 'Speaking feedback', sent: 'Your confirmed transcript and the task — never the audio.' },
   { action: 'Writing feedback, improved version', sent: 'Your text and the task.' },
   { action: 'Generate a task, text or exercises', sent: 'Your settings and any topic, interest or focus you type; for listening questions, the session’s transcript text.' },
@@ -94,15 +109,15 @@ export function PrivacySettings() {
     <div className="flex flex-col gap-6">
       <SettingsGroup title="What stays on this device">
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
-          <li>Saved practice including sessions, transcripts, the audio files and recordings you keep (kept by default for reasonable sizes; you can opt out or remove them at any time), texts, attempts, feedback, vocabulary, reviews and progress. It is stored in this browser (IndexedDB), not on a server and not in an account.</li>
-          <li>Your preferences, in this browser’s local storage.</li>
+          <li>All your practice: sessions, transcripts, the audio files and recordings you keep (kept by default for reasonable sizes; you can opt out or remove them at any time), texts, attempts, feedback, vocabulary, reviews and progress. It is stored in this browser (IndexedDB), not on a server and not in an account.</li>
+          <li>Your preferences, local profile (name and photo) and Milo memories, in this browser's local storage.</li>
           <li>Backups are files you download. They are never uploaded and contain no API keys.</li>
           <li>Progress, insights and recommendations are calculated in the browser.</li>
           <li>There are no accounts, no analytics and no tracking.</li>
         </ul>
       </SettingsGroup>
 
-      <SettingsGroup title="What is sent, and when" description="The app server forwards AI requests to Groq. Conversation practice also uses browser voice services when available.">
+      <SettingsGroup title="What is sent, and when" description="Only when you press the button for that action. The local server forwards the request to Groq, the AI provider, and returns the validated result.">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-left text-sm">
             <thead className="text-xs text-muted-foreground">

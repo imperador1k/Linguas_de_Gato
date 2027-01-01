@@ -22,6 +22,7 @@ describe('legacy Progress URLs', () => {
     expect(isProgressSection('mistakes')).toBe(true);
     expect(isProgressSection('errors')).toBe(false);
     expect(isProgressSection(undefined)).toBe(false);
+    expect(isSettingsSection('profile')).toBe(true);
     expect(isSettingsSection('data')).toBe(true);
     expect(isSettingsSection('backups')).toBe(false);
   });

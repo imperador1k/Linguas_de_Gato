@@ -7,7 +7,7 @@
 export const PROGRESS_SECTIONS = ['skills', 'mistakes', 'recommendations', 'training'] as const;
 export type ProgressSection = 'overview' | (typeof PROGRESS_SECTIONS)[number];
 
-export const SETTINGS_SECTIONS = ['appearance', 'learning', 'privacy', 'data', 'about'] as const;
+export const SETTINGS_SECTIONS = ['profile', 'appearance', 'learning', 'memory', 'privacy', 'data', 'about'] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
 const LEGACY_PROGRESS: Readonly<Record<string, string>> = {

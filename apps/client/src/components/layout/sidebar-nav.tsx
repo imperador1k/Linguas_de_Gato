@@ -42,7 +42,7 @@ export function NavItem({ to, icon: Icon, label, end, density, onNavigate, neste
           'group/nav relative flex items-center gap-3 rounded-md text-sm transition-colors duration-150',
           rail ? 'size-11 justify-center' : cn('h-10 px-3', nested && 'pl-9'),
           isActive
-            ? cn('bg-brand-subtle font-semibold text-foreground', !rail && 'before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-brand')
+            ? cn('bg-accent font-medium text-foreground', !rail && 'before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-brand')
             : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
         );
       }}
@@ -81,7 +81,7 @@ function GroupHeading({ id, group, density }: { id: string; group: ModuleGroup; 
 export function SidebarNav({ density = 'full', onNavigate, idPrefix = 'nav' }: { density?: NavDensity; onNavigate?: () => void; idPrefix?: string }) {
   const rail = density === 'rail';
   return (
-    <nav aria-label="Main" className={cn('flex flex-col', rail ? 'items-center gap-4' : 'gap-4')}>
+    <nav aria-label="Main" className={cn('flex flex-col', rail ? 'items-center gap-4' : 'gap-6')}>
       <NavItem to="/" end icon={House} label="Today" density={density} onNavigate={onNavigate} />
 
       {MODULE_GROUP_ORDER.map((group) => {

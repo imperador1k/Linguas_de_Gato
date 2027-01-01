@@ -40,6 +40,7 @@ export * from './contracts/vocabulary-pack.js';
 export * from './contracts/vocabulary-personal.js';
 export * from './contracts/dictionary.js';
 export * from './contracts/learning.js';
+export * from './contracts/milo-memory.js';
 export * from './contracts/backup.js';
 export * from './learning/index.js';
 export * from './contracts/system.js';

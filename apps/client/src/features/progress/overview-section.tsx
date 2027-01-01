@@ -1,7 +1,3 @@
-import { savedGoals } from '../speaking/milo-memory';
-import { Link } from 'react-router';
-import { buttonVariants } from '@/components/ui/button';
-import { EmptyState } from '@/components/ui/empty-state';
 import { METRIC_DEFINITIONS, RANGE_PRESETS, activitySeries, computeMetrics, rangeFor, type LearningSnapshot, type RangePreset } from '@ldg/shared';
 import { useMemo, type ReactNode } from 'react';
 import { SectionHeading } from '@/components/layout/page-header';
@@ -38,12 +34,16 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
   const totalDays = range.from === null ? null : Math.round((range.to - range.from) / 86_400_000);
   const weekly = series.length > 1 && (series[1]?.start ?? 0) - (series[0]?.start ?? 0) > 2 * 86_400_000;
 
-  const goals = savedGoals(snapshot.vocabularyEntries);
-  const attempts = goals.flatMap(goal => goal.schedule.history)
-    .filter(item => (range.from === null || item.at >= range.from) && item.at < range.to);
+  return (
+    <div className="flex flex-col gap-8">
+      <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />
 
-  const measurements = (
-    <div className="grid gap-8">
+      {metrics.events === 0 ? (
+        <p className="rounded-lg border border-dashed px-4 py-6 text-sm text-muted-foreground">
+          No practice recorded {preset === 'all' ? 'yet' : `in the last ${RANGE_LABELS[preset]}`}. Figures appear here as you complete dictation, exercises, recordings, texts and reviews.
+        </p>
+      ) : null}
+
       <section aria-labelledby="overview-activity" className="flex flex-col gap-3">
         <SectionHeading id="overview-activity" className="mb-0">
           Activity
@@ -132,52 +132,6 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
         </div>
         <p className="text-xs text-muted-foreground">There is no combined score and no CEFR level here: these figures describe your practice, they do not certify a level.</p>
       </section>
-    </div>
-  );
-
-  return (
-    <div className="flex flex-col gap-8">
-      <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />
-
-      {goals.length > 0 && (
-        <section className="grid gap-3 rounded-xl border bg-card p-5">
-          <h2 className="font-serif text-2xl">Practice with Milo</h2>
-          <p className="text-sm">{plural(goals.length, 'saved goal')} · {goals.filter(goal => goal.schedule.dueAt <= now).length} due now</p>
-          <p className="text-sm text-muted-foreground">Saved results in this period · {attempts.filter(item => item.rating === 'good').length} used in context · {attempts.filter(item => item.rating === 'again').length} to retry</p>
-          <details className="min-w-0 text-sm">
-            <summary className="cursor-pointer font-medium">Results by goal</summary>
-            <p className="mt-2 text-xs text-muted-foreground">Up to 20 recent results per goal. Dates show the next review.</p>
-            <ul className="mt-2 grid gap-2">
-              {goals.map(goal => {
-                const results = goal.schedule.history.filter(item => (range.from === null || item.at >= range.from) && item.at < range.to);
-                return (
-                  <li key={goal.id} className="grid gap-1 border-t pt-2 break-words">
-                    <strong>{goal.focus}</strong>
-                    <span>{results.filter(item => item.rating === 'good').length} used in context · {results.filter(item => item.rating === 'again').length} to retry · Due {new Date(goal.schedule.dueAt).toLocaleDateString()}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
-          <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/speaking/conversation">Practise a saved goal</Link>
-        </section>
-      )}
-      {metrics.events === 0 && !attempts.length ? (
-        <EmptyState title={preset === 'all' ? 'Start tracking your practice' : `No activity in the last ${RANGE_LABELS[preset]}`}
-          action={<div className="flex flex-wrap gap-2">
-            <Link to="/reading" className={buttonVariants()}>Start reading</Link>
-            {preset !== 'all' && <button type="button" className={buttonVariants({ variant: 'secondary' })} onClick={() => onPreset('all')}>Show all time</button>}
-          </div>}>
-          Finish a text, check an exercise or complete a review to see your results here.
-        </EmptyState>
-      ) : null}
-
-      {metrics.events > 0 ? measurements : (
-        <details>
-          <summary className="mb-4 cursor-pointer font-semibold text-brand">See what is measured</summary>
-          {measurements}
-        </details>
-      )}
     </div>
   );
 }
