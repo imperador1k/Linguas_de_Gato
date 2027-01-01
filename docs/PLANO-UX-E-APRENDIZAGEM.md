@@ -18,6 +18,14 @@ Já disponível no Milo, em cinco situações e seis níveis de A1 a C2
 - “Review with Milo” envia até seis trocas para revisão. Mostra até duas correções ou alternativas com excertos verificados nas mensagens do aluno. Tenta reformular antes de revelar a proposta. “Practise in chat” mantém a expressão à vista até a usares ou dispensares.
 - A revisão é temporária e baseada em texto. Não avalia pronúncia. “End & clear” fecha a conversa sem pedir revisão.
 
+### Memória pessoal opcional
+
+Em “Use personal memory in this chat”, autorizar o uso das memórias nesta conversa. A opção começa desligada em cada sessão. O Milo pode propor um nome, idade, profissão ou estudos, passatempo e língua em aprendizagem. Rever as sugestões em “Remember about me”. É possível corrigir, ignorar ou confirmar cada valor. Há um valor por categoria. Uma idade guardada há pelo menos 365 dias precisa de nova confirmação.
+
+“Manage memories” permite editar ou apagar dados antes de começar. Desligar a memória interrompe o envio do perfil. As mensagens da conversa atual continuam a fazer parte do contexto recente. Para começar sem esse contexto, terminar a conversa. Os backups locais incluem as memórias em texto simples. Apagar uma memória não altera ficheiros exportados anteriormente.
+
+Para uso pessoal num navegador, manter IndexedDB. Se a sincronização automática entre dispositivos se tornar necessária, planear uma base de dados no servidor com autenticação, controlo de versões e propagação de alterações e eliminações. Até lá, transferir os dados através do backup.
+
 ### Memória pedagógica opcional
 
 1. Em “Review with Milo”, abrir “Remember for next time”. Confirmar a expressão, tradução e exemplo que entram em My Vocabulary. Se houver uma correção com tema gramatical, é possível usar esse tema como objetivo em vez da expressão.

@@ -1,3 +1,4 @@
+import { MemorySuggestions, PersonalSettings, sharedFacts, usePersonalMemory } from './personal-memory';
 import { GoalPicker } from './milo-goals';
 import type { SavedGoal } from './milo-memory';
 import { MiloReview } from './milo-review';
@@ -17,6 +18,7 @@ import { useConversationVoice } from './use-conversation-voice';
 type Setup = Pick<CallRequest, 'scene' | 'level'>;
 
 export function VoiceChatPage() {
+  const memory = usePersonalMemory();
   const [params] = useSearchParams();
   const [scene, setScene] = useState<Setup['scene']>(params.get('scene') === 'cinema' ? 'cinema' : 'friends');
   const [level, setLevel] = useState<Setup['level']>('B2');
@@ -47,16 +49,17 @@ export function VoiceChatPage() {
             Começa com uma frase curta. Se não perceberes, toca em “Não percebi” para ver a tradução e duas respostas possíveis.
             No modo mãos-livres, a app envia automaticamente o que disseres quando o navegador confirmar a frase.
           </p>}
+          <PersonalSettings memory={memory} />
           <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat scene={scene} level={level} goal={goal} end={() => { setActive(false); setGoal(null); }} />}
+      ) : <Chat memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setActive(false); setGoal(null); }} />}
     </div>
   );
 }
 
-function Chat({ scene, level, end, goal }: Setup & { end: () => void; goal: SavedGoal | null }) {
+function Chat({ scene, level, end, goal, memory }: Setup & { memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
   const [next, setNext] = useState<number | null>(null);
   const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : undefined;
   const [history, setHistory] = useState<CallRequest['history']>([]);
@@ -168,8 +171,10 @@ function Chat({ scene, level, end, goal }: Setup & { end: () => void; goal: Save
     if (busy || !message || message.length > CALL_MESSAGE_LENGTH) return;
     voice.silence();
     clearErrors();
-    const answer = await job.start({ scene, level, message, target, history: history.slice(-CALL_HISTORY) });
+    const memories = memory.enabled ? sharedFacts(memory.saved, Date.now()) : undefined;
+    const answer = await job.start({ scene, level, message, target, memories, history: history.slice(-CALL_HISTORY) });
     if (!answer) return;
+    if (answer.suggestions?.length) memory.suggest(answer.suggestions);
     setHint(null);
     setReview(null);
     if (challenge && message.toLowerCase().includes(challenge.toLowerCase())) setChallenge('');
@@ -237,6 +242,7 @@ function Chat({ scene, level, end, goal }: Setup & { end: () => void; goal: Save
             </div>}
           </div>
         </div>
+        {!recordingMode && !handsFree && !busy && !voice.listening && <MemorySuggestions memory={memory} />}
         {hint && !recordingMode && !handsFree && <aside className="grid min-w-0 gap-3 rounded-xl border p-4 text-sm break-words">
           <p role="status" lang="pt-PT">{hint.translation}</p>
           <div className="flex items-center justify-between gap-2 border-y py-3">

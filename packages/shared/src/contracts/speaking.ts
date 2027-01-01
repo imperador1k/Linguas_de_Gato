@@ -394,7 +394,26 @@ export function conversationOpening(scene: keyof typeof CALL_SCENES, level: Call
 export const CALL_LEVELS = ['A1', 'A2', ...SPEAKING_LEVELS] as const;
 export const CALL_HISTORY = 6;
 export const CALL_MESSAGE_LENGTH = 1000;
-export const callReplySchema = z.object({ reply: text(450) }).strict();
+export const MILO_FACTS = ['name', 'age', 'work', 'hobby', 'language'] as const;
+const factFields = {
+  id: z.enum(MILO_FACTS),
+  value: text(60).regex(/^[\p{L}\p{M}\d '’.,+&()–-]+$/u),
+};
+function validFact({ id, value }: { id: string; value: string }) {
+  if (id === 'age') return /^[1-9]\d{0,2}$/.test(value) && Number(value) <= 120;
+  if (id === 'name') return /^[\p{L}][\p{L}\p{M} '’.-]*$/u.test(value);
+  return /\p{L}/u.test(value) && !/\d{4}/.test(value);
+}
+export const miloFactSchema = z.object(factFields).strict().refine(validFact);
+export const miloFactRecordSchema = z.object({
+  ...factFields, updatedAt: z.number().int().nonnegative().max(8_640_000_000_000_000),
+}).strict().refine(validFact);
+export type MiloFact = z.infer<typeof miloFactSchema>;
+export type MiloFactRecord = z.infer<typeof miloFactRecordSchema>;
+const facts = z.array(miloFactSchema).max(MILO_FACTS.length)
+  .refine(items => new Set(items.map(item => item.id)).size === items.length);
+const dialogueReply = z.object({ reply: text(450) }).strict();
+export const callReplySchema = dialogueReply.extend({ suggestions: facts.optional() });
 export const miloTargetSchema = z.object({
   kind: z.enum(['grammar', 'phrase']),
   focus: text(120),
@@ -405,8 +424,9 @@ export const callRequestSchema = z.object({
   scene: z.enum(['cafe', 'friends', 'interview', 'debate', 'cinema']),
   help: z.literal(true).optional(),
   target: miloTargetSchema.optional(),
+  memories: facts.optional(),
   level: z.enum(CALL_LEVELS),
-  history: z.array(callReplySchema.extend({ message: text(CALL_MESSAGE_LENGTH) })).max(CALL_HISTORY),
+  history: z.array(dialogueReply.extend({ message: text(CALL_MESSAGE_LENGTH) })).max(CALL_HISTORY),
   message: text(CALL_MESSAGE_LENGTH),
 }).strict();
 export type CallRequest = z.infer<typeof callRequestSchema>;

@@ -4,7 +4,7 @@ import { grammarSetRecordSchema } from './grammar.js';
 import { recommendationStateSchema, trainingSessionSchema } from './learning.js';
 import { dictationRecordSchema, listeningSessionSchema, transcriptRecordSchema } from './listening-records.js';
 import { readingQuestionSetSchema, readingTextRecordSchema } from './reading.js';
-import { customTopicSchema, speakingAttemptSchema } from './speaking.js';
+import { miloFactRecordSchema, customTopicSchema, speakingAttemptSchema } from './speaking.js';
 import { vocabularyEntrySchema, vocabularyPracticeSetSchema } from './vocabulary.js';
 import { writingAttemptSchema, writingDraftSchema, writingTaskRecordSchema } from './writing.js';
 
@@ -48,6 +48,7 @@ export const BACKUP_STORES = {
   dictation: { schema: dictationRecordSchema, key: (r) => `${String(r.sessionId)}\u0000${String(r.cueId)}`, updatedAt: updated, label: 'Dictation records' },
   listeningExercises: { schema: listeningExerciseSetSchema, key: byId, updatedAt: updated, label: 'Listening comprehension sets' },
   speakingAttempts: { schema: speakingAttemptSchema, key: byId, updatedAt: updated, label: 'Speaking attempts and feedback' },
+  miloFacts: { schema: miloFactRecordSchema, key: byId, updatedAt: updated, label: 'Milo personal memories' },
   speakingTopics: { schema: customTopicSchema, key: byId, updatedAt: created, label: 'Speaking topics' },
   writingTasks: { schema: writingTaskRecordSchema, key: byId, updatedAt: updated, label: 'Writing tasks' },
   writingDrafts: { schema: writingDraftSchema, key: (r) => String(r.taskId), updatedAt: updated, label: 'Writing drafts' },

@@ -445,6 +445,39 @@ describe('Voice chat turns', () => {
     headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
   });
 
+  it('suggests only details found in the current line when personal memory is enabled', async () => {
+    const name = { id: 'name', value: 'Miguel' };
+    const age = { id: 'age', value: '21' };
+    const result = { reply: 'Nice to meet you!', suggestions: [
+      name, age, { id: 'hobby', value: 'coffee' }, { id: 'age', value: '2' }, { id: 'work', value: 'engineer' },
+    ] };
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(result)));
+    const server = await build(mock);
+    const response = await server.inject({
+      method: 'POST', url: '/api/speaking/conversation',
+      payload: { ...body, message: 'My name is Miguel and I am 21.', memories: [{ id: 'work', value: 'engineer' }] },
+      headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+    });
+    expect(response.json()).toEqual({ reply: result.reply, suggestions: [name, age] });
+    expect(JSON.stringify(sentBody(mock))).toContain('engineer');
+  });
+
+  it('does not return unsolicited memory suggestions or accept arbitrary profile fields', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({
+      reply: 'Hi!', suggestions: [{ id: 'name', value: 'Miguel' }],
+    })));
+    const server = await build(mock);
+    expect((await send(server, { ...body, message: 'Hi, I am Miguel' })).json()).toEqual({ reply: 'Hi!' });
+    expect(JSON.stringify(sentBody(mock))).not.toContain('memories');
+    const invalid = await server.inject({
+      method: 'POST', url: '/api/speaking/conversation',
+      payload: { ...body, memories: [{ id: 'address', value: 'Unknown' }] },
+      headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+    });
+    expect(invalid.statusCode).toBe(400);
+    expect(mock).toHaveBeenCalledTimes(1);
+  });
+
   it('accepts short answers with bounded context and a trusted role', async () => {
     const result = { reply: 'Of course. Anything else?' };
     const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(result)));
