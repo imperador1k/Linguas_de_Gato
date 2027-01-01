@@ -1,4 +1,5 @@
-import { CALL_HISTORY, CALL_LEVELS, CALL_MESSAGE_LENGTH, CALL_SCENES, conversationOpening, callReplySchema, type CallRequest, type CallReply } from '@ldg/shared';
+import { MiloReview } from './milo-review';
+import { conversationGoal, callHintSchema, callReviewSchema, type CallHint, type CallHintRequest, type CallReview, type CallReviewRequest, CALL_HISTORY, CALL_LEVELS, CALL_MESSAGE_LENGTH, CALL_SCENES, conversationOpening, callReplySchema, type CallRequest, type CallReply } from '@ldg/shared';
 import { ChatCat } from './chat-cat';
 import { RecordReply } from './record-reply';
 import { Lightbulb, Mic, Phone, PhoneOff, Send, Settings2, Square, Volume2 } from 'lucide-react';
@@ -38,9 +39,9 @@ export function VoiceChatPage() {
               {CALL_LEVELS.map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
-          <p className="text-sm text-muted-foreground">Talk with a {CALL_SCENES[scene].role}. Start hands-free mode or take one turn at a time.</p>
+          <p className="text-sm text-muted-foreground"><strong className="text-foreground">Try this · </strong>{conversationGoal(scene, level)}</p>
           {(level === 'A1' || level === 'A2') && <p lang="pt-PT" className="rounded-lg bg-brand-subtle p-3 text-sm">
-            Começa com uma frase curta. Se não perceberes, toca em “Não percebi” para ver a tradução e uma resposta possível.
+            Começa com uma frase curta. Se não perceberes, toca em “Não percebi” para ver a tradução e duas respostas possíveis.
             No modo mãos-livres, a app envia automaticamente o que disseres quando o navegador confirmar a frase.
           </p>}
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
@@ -59,13 +60,21 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
   const [readAloud, setReadAloud] = useState(true);
   const [slow, setSlow] = useState(level === 'A1' || level === 'A2');
   const [handsFree, setHandsFree] = useState(false);
-  const [hint, setHint] = useState('');
-  const [helping, setHelping] = useState(false);
+  const [hint, setHint] = useState<CallHint | null>(null);
+  const [review, setReview] = useState<CallReview | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [challenge, setChallenge] = useState('');
+  const input = useRef<HTMLTextAreaElement>(null);
+  const hintJob = useApiJob<CallHintRequest, CallHint>('/api/speaking/conversation/hint', callHintSchema, 'Could not prepare suggestions.');
+  const reviewJob = useApiJob<CallReviewRequest, CallReview>('/api/speaking/conversation/review', callReviewSchema, 'Could not prepare your review.');
   const [readyToListen, setReadyToListen] = useState(false);
   const inCall = useRef(false);
   const voice = useConversationVoice();
   const job = useApiJob<CallRequest, CallReply>('/api/speaking/conversation', callReplySchema, 'Could not get a reply.');
-  const busy = job.state.phase === 'running';
+  const helping = hintJob.state.phase === 'running';
+  const checking = reviewJob.state.phase === 'running';
+  const busy = job.state.phase === 'running' || helping || checking;
+  const error = [job.state, hintJob.state, reviewJob.state].find(state => state.phase === 'failed');
   const partner = CALL_SCENES[scene];
   const last = history.at(-1);
   const opening = conversationOpening(scene, level);
@@ -123,22 +132,41 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
     if (voice.error || job.state.phase === 'failed') interrupt();
   }, [voice.error, job.state.phase]);
 
+  function clearErrors() {
+    job.reset();
+    hintJob.reset();
+    reviewJob.reset();
+  }
+
   async function explain() {
     pause();
-    if (hint) { setHint(''); return; }
-    setHelping(true);
-    const answer = await job.start({ scene, level, history: [], message: reply, help: true });
-    setHelping(false);
-    if (answer) setHint(answer.reply);
+    if (hint) { setHint(null); return; }
+    clearErrors();
+    setHint(await hintJob.start({ scene, level, message: reply }));
+  }
+
+  async function reviewTurns() {
+    voice.silence();
+    clearErrors();
+    if (!review) {
+      const result = await reviewJob.start({ scene, level, history: history.slice(-CALL_HISTORY) });
+      if (!result) return;
+      setReview(result);
+    }
+    setReviewing(true);
+    window.scrollTo(0, 0);
   }
 
   async function send(text: string) {
     const message = text.trim();
     if (busy || !message || message.length > CALL_MESSAGE_LENGTH) return;
     voice.silence();
+    clearErrors();
     const answer = await job.start({ scene, level, message, history: history.slice(-CALL_HISTORY) });
     if (!answer) return;
-    setHint('');
+    setHint(null);
+    setReview(null);
+    if (challenge && message.toLowerCase().includes(challenge.toLowerCase())) setChallenge('');
     setHistory([...history, { message, reply: answer.reply }]);
     setDraft('');
     if (inCall.current) playTurn(answer.reply);
@@ -161,7 +189,18 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
     setRecordingMode(true);
   }
 
-  const status = busy ? (helping ? 'A preparar ajuda…' : 'Milo is thinking…')
+  if (reviewing && review) {
+    return <MiloReview review={review} count={Math.min(history.length, CALL_HISTORY)} finish={end}
+      listen={voice.canPlay ? text => voice.play(text, speed) : undefined}
+      resume={practise => {
+        voice.silence();
+        if (practise) setChallenge(review.phrase);
+        setReviewing(false);
+        window.scrollTo(0, 0);
+      }} />;
+  }
+
+  const status = checking ? 'Reviewing your replies…' : busy ? (helping ? 'A preparar ajuda…' : 'Milo is thinking…')
     : voice.playing ? 'Milo is speaking' : voice.listening ? 'Listening…'
     : handsFree ? 'Your turn…' : draft ? 'Review your reply' : 'Your turn';
 
@@ -192,7 +231,29 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
             </div>}
           </div>
         </div>
-        {hint && <p lang="pt-PT" className="rounded-xl border p-3 text-sm break-words whitespace-pre-line" role="status">{hint}</p>}
+        {hint && !recordingMode && !handsFree && <aside className="grid min-w-0 gap-3 rounded-xl border p-4 text-sm break-words">
+          <p role="status" lang="pt-PT">{hint.translation}</p>
+          <div className="flex items-center justify-between gap-2 border-y py-3">
+            <p className="min-w-0">{hint.simpler}</p>
+            {voice.canPlay && <Button size="sm" variant="secondary" disabled={busy || voice.listening} onClick={() => voice.play(hint.simpler, 0.75)}>
+              <Volume2 aria-hidden />Slower
+            </Button>}
+          </div>
+          <p lang="pt-PT" className="font-medium">Escolhe uma ideia e adapta-a antes de enviar.</p>
+          {[hint.first, hint.second].map(option => (
+            <button key={option} type="button" disabled={busy || voice.listening || draft.length + option.length + 1 > CALL_MESSAGE_LENGTH}
+              className="min-w-0 cursor-pointer rounded-xl border bg-brand-subtle p-3 text-left hover:border-brand disabled:opacity-50"
+              onClick={() => {
+                setDraft([draft.trim(), option].filter(Boolean).join(' '));
+                setHint(null);
+                input.current?.focus();
+              }}>{option}</button>
+          ))}
+        </aside>}
+        {challenge && <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border p-3 text-sm">
+          <p className="min-w-0 break-words">Try using <strong>{challenge}</strong></p>
+          <Button size="sm" variant="ghost" onClick={() => setChallenge('')}>Dismiss</Button>
+        </div>}
         {recordingMode ? <RecordReply close={() => setRecordingMode(false)} insert={text => {
           setDraft(previous => [previous.trim(), text].filter(Boolean).join(' '));
           setRecordingMode(false);
@@ -200,7 +261,7 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
           <div className="grid justify-items-center gap-2 border-t pt-4 text-center">
             <p role="status" className="font-semibold">{status}</p>
             {handsFree ? <Button variant="destructive" onClick={pause}><Square aria-hidden />Pause call</Button>
-              : busy ? <Button variant="secondary" onClick={job.cancel}>Cancel reply</Button>
+              : busy ? <Button variant="secondary" onClick={checking ? reviewJob.cancel : helping ? hintJob.cancel : job.cancel}>Cancel reply</Button>
               : <Button variant={voice.listening ? 'destructive' : 'brand'} size="icon-lg"
                   className="size-20 flex-col gap-1 rounded-full text-xs shadow-md ring-4 ring-brand/15 [&_svg]:size-6"
                   onClick={voice.listening ? voice.finish : voice.canListen ? speak : recordInstead}>
@@ -221,14 +282,20 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
           {voice.canPlay && voice.canListen && !handsFree && !draft && !voice.listening && !busy &&
             <p className="text-center text-xs text-muted-foreground">Hands-free turns the mic on after each reply and sends confirmed speech automatically.</p>}
           <div className="flex min-w-0 items-center gap-2">
-            <textarea className={FIELD_CLASS + ' min-w-0 resize-y'} rows={2} aria-label="Your reply"
+            <textarea ref={input} className={FIELD_CLASS + ' min-w-0 resize-y'} rows={2} aria-label="Your reply"
               value={draft} placeholder="Or type your reply…" readOnly={handsFree || busy || voice.listening} onChange={e => setDraft(e.target.value)} />
             {!handsFree && <Button size="icon-lg" aria-label="Send" disabled={busy || voice.listening || !draft.trim() || tooLong} onClick={() => void send(draft)}><Send aria-hidden /></Button>}
           </div>
           {tooLong && <Notice>Shorten your reply to {CALL_MESSAGE_LENGTH} characters before sending.</Notice>}
           {!handsFree && !busy && !voice.listening && draft && <Button size="sm" variant="ghost" onClick={() => setDraft('')}>Clear draft</Button>}
         </>}
-        {job.state.phase === 'failed' && <Notice role="alert" tone="error">{job.state.message}</Notice>}
+        {error && <Notice role="alert" tone="error">{error.message}</Notice>}
+        {last && !recordingMode && !handsFree && !voice.listening && !busy && (
+          <div className="flex flex-wrap items-center gap-3 border-t pt-4">
+            <Button variant="secondary" size="sm" onClick={() => void reviewTurns()}>Review with Milo</Button>
+            <p className="flex-1 text-xs text-muted-foreground">{review ? 'Reopen your feedback.' : 'Share up to six recent exchanges with Groq for feedback.'}</p>
+          </div>
+        )}
       </div>
       {!recordingMode && !handsFree && <details className="rounded-xl border bg-card p-3 text-sm">
         <summary className="cursor-pointer font-semibold"><Settings2 className="mr-2 inline size-4" aria-hidden />Voice settings</summary>

@@ -1,6 +1,6 @@
 import type {
   AiProviderId,
-  FollowUp, FollowUpRequest, CallRequest, CallReply,
+  FollowUp, FollowUpRequest, CallRequest, CallReply, CallHintRequest, CallHint, CallReviewRequest, CallReview,
   AssessmentRequest,
   AssessmentResponse,
   GenerationRequest,
@@ -55,6 +55,8 @@ export interface TranscriptionProvider {
 export interface SpeakingAssessmentProvider {
   readonly id: AiProviderId;
   readonly model: string;
+  hint(request: CallHintRequest, signal: AbortSignal): Promise<CallHint>;
+  reviewChat(request: CallReviewRequest, signal: AbortSignal): Promise<CallReview>;
   converse(request: CallRequest, signal: AbortSignal): Promise<CallReply>;
   followUp(request: FollowUpRequest, signal: AbortSignal): Promise<FollowUp>;
   /**

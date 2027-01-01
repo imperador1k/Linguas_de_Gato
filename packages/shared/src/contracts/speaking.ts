@@ -404,3 +404,75 @@ export const callRequestSchema = z.object({
 }).strict();
 export type CallRequest = z.infer<typeof callRequestSchema>;
 export type CallReply = z.infer<typeof callReplySchema>;
+
+const goalsByScene = {
+  friends: {
+    A1: 'Answer in a short sentence and ask “And you?”',
+    A2: 'Add one detail about your day and ask a simple question.',
+    B1: 'Tell a short story and say how you felt.',
+    B2: 'Share an opinion and find out what Milo thinks.',
+    C1: 'Acknowledge another viewpoint before explaining your own.',
+    C2: 'Express a subtle distinction in casual, everyday language.',
+  },
+  cafe: {
+    A1: 'Ask for a drink and say thank you.',
+    A2: 'Order a drink and say what size you want.',
+    B1: 'Ask about ingredients and choose an alternative.',
+    B2: 'Explain a mix-up and ask politely for a replacement.',
+    C1: 'Negotiate a substitution without sounding demanding.',
+    C2: 'Resolve a misunderstanding with tact and a touch of humour.',
+  },
+  cinema: {
+    A1: 'Name a film and say if you liked it.',
+    A2: 'Describe a character in two short sentences.',
+    B1: 'Retell a scene and explain how you felt.',
+    B2: 'Explain why one scene worked for you or fell flat.',
+    C1: 'Defend a different reading of a character’s motives.',
+    C2: 'Explore what a scene implies without saying it outright.',
+  },
+  interview: {
+    A1: 'Introduce yourself and name one thing you do well.',
+    A2: 'Describe a typical day at work or school.',
+    B1: 'Explain a problem you solved and the result.',
+    B2: 'Give an example of a difficult decision and justify it.',
+    C1: 'Describe a setback and what you would do differently.',
+    C2: 'Discuss a sensitive trade-off while acknowledging uncertainty.',
+  },
+  debate: {
+    A1: 'Say where you like to work.',
+    A2: 'Give one reason for your choice.',
+    B1: 'Compare working at home and in the office.',
+    B2: 'Respond to an objection and suggest a compromise.',
+    C1: 'Concede one point before challenging an assumption.',
+    C2: 'Reframe the disagreement and propose a nuanced solution.',
+  },
+} satisfies Record<CallRequest['scene'], Record<CallRequest['level'], string>>;
+
+export function conversationGoal(scene: CallRequest['scene'], level: CallRequest['level']) {
+  return goalsByScene[scene][level];
+}
+
+export const callHintRequestSchema = callRequestSchema.pick({ scene: true, level: true, message: true });
+export const callHintSchema = z.object({
+  translation: text(800),
+  simpler: text(450),
+  first: text(240),
+  second: text(240),
+}).strict().refine(value => value.first.toLowerCase() !== value.second.toLowerCase());
+export const callReviewRequestSchema = callRequestSchema.pick({ scene: true, level: true, history: true })
+  .extend({ history: callRequestSchema.shape.history.min(1) });
+export const callReviewSchema = z.object({
+  notes: z.array(z.object({
+    kind: z.enum(['correction', 'alternative']),
+    quote: text(300),
+    revision: text(350),
+    reason: text(350),
+  }).strict()).max(2),
+  phrase: text(100),
+  meaning: text(200),
+  example: text(300),
+}).strict();
+export type CallHintRequest = z.infer<typeof callHintRequestSchema>;
+export type CallHint = z.infer<typeof callHintSchema>;
+export type CallReviewRequest = z.infer<typeof callReviewRequestSchema>;
+export type CallReview = z.infer<typeof callReviewSchema>;

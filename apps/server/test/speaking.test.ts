@@ -487,3 +487,46 @@ describe('Voice chat turns', () => {
     expect((await send(await build(mock))).statusCode).toBe(502);
   });
 });
+
+describe('Milo coaching', () => {
+  const turn = { message: 'I go yesterday.', reply: 'How was it?' };
+  const setup = { level: 'B1', scene: 'friends' };
+  const review = { ...setup, history: [turn] };
+  const hint = { ...setup, message: turn.reply };
+  const suggestions = { translation: 'Como foi?', simpler: 'Was it fun?', first: 'It was great.', second: 'I was tired.' };
+  const send = async (path: string, payload: object, output: object) => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify(output)));
+    const server = await build(mock);
+    const response = await server.inject({
+      method: 'POST', url: '/api/speaking/conversation/' + path, payload,
+      headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+    });
+    return { response, mock };
+  };
+
+  it('sends just the line to explain and returns two distinct drafts', async () => {
+    const { response, mock } = await send('hint', hint, suggestions);
+    expect(response.json()).toEqual(suggestions);
+    expect(JSON.stringify(sentBody(mock))).not.toContain(turn.message);
+    expect((await send('hint', hint, { ...suggestions, second: suggestions.first })).response.statusCode).toBe(502);
+  });
+
+  it('removes Milo quotes, invented evidence and unchanged edits', async () => {
+    const note = { kind: 'correction', quote: turn.message, revision: 'I went yesterday.', reason: 'Usa o passado.' };
+    const practice = { phrase: 'last night', meaning: 'ontem à noite', example: 'I called last night.' };
+    for (const quote of [turn.reply, 'made up', note.revision]) {
+      const { response } = await send('review', review, { ...practice, notes: [note, { ...note, quote }] });
+      expect(response.json()).toEqual({ notes: [note], ...practice });
+    }
+  });
+
+  it.each([
+    ['hint', { ...hint, history: [turn] }],
+    ['review', { ...setup, history: [] }],
+    ['review', { ...setup, history: Array(7).fill(turn) }],
+  ] as const)('rejects invalid %s context before calling Groq', async (path, payload) => {
+    const { response, mock } = await send(path, payload, {});
+    expect(response.statusCode).toBe(400);
+    expect(mock).not.toHaveBeenCalled();
+  });
+});

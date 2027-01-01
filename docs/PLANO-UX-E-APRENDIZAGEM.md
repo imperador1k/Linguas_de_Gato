@@ -9,26 +9,22 @@ O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velo
 - **Speaking** distingue conversa livre de resposta gravada a um tema. No telemóvel há atalhos para conversar e consultar o dicionário.
 - **Dictionary e Vocabulary** ligam a pesquisa à escolha do sentido, à coleção pessoal e aos packs. **Progress** permite alargar o período sem enfrentar uma lista de zeros. As secções de Progress e Settings ficam visíveis em ecrãs estreitos.
 
-## 1. Conversar sem gerir a gravação
+## 1. Transformar conversas em aprendizagem
 
-O reconhecimento do navegador pode terminar logo após tocar em Speak. A gravação com transcrição funciona no dispositivo do utilizador. A causa do encerramento continua por identificar.
+Já disponível no Milo, em cinco situações e seis níveis de A1 a C2
 
-1. Registar localmente a sequência de eventos de início, deteção de fala, erro e fim, o código de erro e a duração. Excluir áudio e transcrições do diagnóstico. Distinguir falta de permissão, ausência de voz, indisponibilidade do serviço e interrupção pela reprodução.
-2. Criar uma alternativa de um gesto. Depois de autorização explícita para enviar áudio ao serviço de transcrição, tocar para começar e terminar por pausa ou botão. Permitir escolher entre envio automático e revisão prévia. Manter a opção de escrever.
-3. Mostrar um estado de cada vez — a ouvir, a transcrever, a responder ou a falar. Oferecer cancelar e repetir. Não enviar silêncio, duplicar pedidos ou captar a voz do Milo. Desligar o microfone ao sair.
-4. Só depois experimentar interrupções a meio da resposta e áudio contínuo. Medir latência e custo por dez minutos antes de escolher um serviço.
+- Cada combinação tem um objetivo próprio. A conversa usa as seis trocas mais recentes como contexto.
+- “Não percebi” envia a fala atual do Milo para obter tradução em português europeu, uma versão inglesa simplificada e duas sugestões editáveis. Podes ouvir a versão simplificada mais devagar quando o navegador suporta voz.
+- “Review with Milo” envia até seis trocas para revisão. Mostra até duas correções ou alternativas com excertos verificados nas mensagens do aluno. Tenta reformular antes de revelar a proposta. “Practise in chat” mantém a expressão à vista até a usares ou dispensares.
+- A revisão é temporária e baseada em texto. Não avalia pronúncia. “End & clear” fecha a conversa sem pedir revisão.
 
-**Aceitação.** Fazer dez trocas no equipamento afetado sem copiar texto ou confirmar cada frase. Testar pausas longas, recusa de permissão, perda de rede, auscultadores e cancelamento. Confirmar que nenhuma gravação é enviada depois de cancelar antes do envio.
+### A seguir
 
-## 2. Transformar conversas em aprendizagem
-
-- A1–A2 recebe uma pergunta curta de cada vez, repetição lenta, explicação em português a pedido e duas respostas possíveis. B1–B2 treina contar histórias e pedir esclarecimentos. C1–C2 treina discordância, nuance e reformulação.
-- Ao terminar, oferecer duas correções com excertos reais e uma expressão para reutilizar. Repetir a resposta sem pistas. A transcrição permite avaliar o texto produzido. Avaliar pronúncia exige evidência acústica.
 - Com consentimento, guardar um resumo local, duração e expressões escolhidas. Incluir no Progress e no backup. Confirmar recuperação após exportar e importar num perfil limpo. Permitir apagar.
 
 **Aceitação.** Uma conversa terminada conta uma vez. Uma conversa descartada não deixa conteúdo no histórico. Uma expressão guardada reaparece numa revisão em contexto.
 
-## 3. Fechar o ciclo nos outros módulos
+## 2. Fechar o ciclo nos outros módulos
 
 | Módulo | Próxima melhoria | Como verificar |
 | --- | --- | --- |
@@ -39,7 +35,7 @@ O reconhecimento do navegador pode terminar logo após tocar em Speak. A gravaç
 
 Em cada entrega, repetir o percurso com histórico vazio, histórico extenso, rascunho, falha da IA e armazenamento indisponível. Verificar teclado, foco ao fechar painéis, zoom de 200%, telemóvel real e tema claro e escuro. Exportar um backup antes de migrações.
 
-## 4. Expandir o dicionário com controlo de qualidade
+## 3. Expandir o dicionário com controlo de qualidade
 
 A versão 0.3.0 contém 10 000 entradas de vários níveis. Uma entrada pode ser uma expressão ou uma combinação de palavra e classe gramatical. Uma pesquisa sem filtro inclui vocabulário elementar. A ausência de etiqueta na Octanove deixa a entrada sem classificação.
 
@@ -48,9 +44,20 @@ A versão 0.3.0 contém 10 000 entradas de vários níveis. Uma entrada pode ser
 - Reservar espaço para expressões, colocações e a lista avançada Octanove. Fixar a contagem de lemas únicos e reportar a cobertura separadamente da contagem de entradas. Apontar a 85–90% da lista. Só distribuir etiquetas A1–B2 com licença confirmada.
 - Testar atualização da cache, pesquisa após carregamento sem rede e referências antigas guardadas no vocabulário.
 
-## 5. Francês depois da validação do inglês
+## 4. Francês depois da validação do inglês
 
 Separar idioma de estudo, apoio e interface. Centralizar textos e passar o contexto aos prompts, à seleção de voz e à transcrição. Versionar contratos, migrar os registos existentes para inglês e isolar revisões por língua. Validar fontes e packs franceses antes de ativar o seletor. Alternar entre línguas e restaurar um backup antigo sem misturar progresso é o teste final. Multiutilizador fica fora do percurso atual.
+
+## 5. Conversar sem gerir a gravação
+
+O reconhecimento do navegador pode terminar logo após tocar em Speak. A gravação com transcrição funciona no dispositivo do utilizador. A causa do encerramento continua por identificar.
+
+1. Registar localmente a sequência de eventos de início, deteção de fala, erro e fim, o código de erro e a duração. Excluir áudio e transcrições do diagnóstico. Distinguir falta de permissão, ausência de voz, indisponibilidade do serviço e interrupção pela reprodução.
+2. Criar uma alternativa de um gesto. Depois de autorização explícita para enviar áudio ao serviço de transcrição, tocar para começar e terminar por pausa ou botão. Permitir escolher entre envio automático e revisão prévia. Manter a opção de escrever.
+3. Mostrar um estado de cada vez — a ouvir, a transcrever, a responder ou a falar. Oferecer cancelar e repetir. Não enviar silêncio, duplicar pedidos ou captar a voz do Milo. Desligar o microfone ao sair.
+4. Só depois experimentar interrupções a meio da resposta e áudio contínuo. Medir latência e custo por dez minutos antes de escolher um serviço.
+
+**Aceitação.** Fazer dez trocas no equipamento afetado sem copiar texto ou confirmar cada frase. Testar pausas longas, recusa de permissão, perda de rede, auscultadores e cancelamento. Confirmar que nenhuma gravação é enviada depois de cancelar antes do envio.
 
 ## Rotina experimental de seis dias
 
