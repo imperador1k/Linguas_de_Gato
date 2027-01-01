@@ -1,3 +1,4 @@
+import { SessionBar } from '@/features/daily/daily-plan';
 import { useStudy } from '@/features/guided/study';
 import { LANGUAGES } from '@ldg/shared';
 import { BookA, Mic, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
@@ -228,6 +229,7 @@ export function AppShell() {
       <main id="main" ref={mainRef} tabIndex={-1} className="min-w-0 outline-none">
         <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-8 sm:pt-12 lg:px-12">
           <UpdateBanner />
+          <SessionBar />
           <Outlet />
         </div>
       </main>

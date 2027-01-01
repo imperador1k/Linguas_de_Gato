@@ -1,3 +1,4 @@
+import { DailyPlan } from '@/features/daily/daily-plan';
 import { queue, useStudy } from '@/features/guided/study';
 import { computeMetrics, dueEntries, entriesDueForPractice, nextFacetDueAt, rangeFor, todayWork, type LearningModule as ModuleId, type Recommendation, type WorkItem, type WorkStatus } from '@ldg/shared';
 import { ArrowRight, CircleCheck, RotateCcw } from 'lucide-react';
@@ -437,7 +438,7 @@ export function DashboardPage() {
     <ReviewsSection due={today.due} practiceDue={today.practiceDue} nextDueAt={today.nextDueAt} total={today.vocabularyTotal} now={today.now} />
   );
   const now = today?.now ?? Date.now();
-  let description = 'Choose a short warm-up or explore a skill.';
+  let description = 'Pick a time and start with one small step.';
   if (today && !today.empty) {
     const parts = [
       today.due.length + today.practiceDue.length > 0 ? plural(today.due.length + today.practiceDue.length, 'review is due', 'reviews are due') : null,
@@ -452,6 +453,7 @@ export function DashboardPage() {
     <>
       <PageHeader eyebrow={formatToday(now)} title={greeting(now)} description={description} />
       <ServerNotice />
+      {state.phase !== "loading" && <DailyPlan context={{ review: today?.due.length ?? 0, train: today?.practiceDue.length ?? 0, goals: today?.miloDue ?? 0, work: today?.work.continueItems ?? [] }} />}
       {today && today.miloDue > 0 && (
         <Link to="/speaking/conversation" className="mb-5 flex items-center justify-between gap-2 rounded-xl bg-brand-subtle p-4 font-medium">
           Practise with Milo · {plural(today.miloDue, 'goal')} due <ArrowRight aria-hidden />
