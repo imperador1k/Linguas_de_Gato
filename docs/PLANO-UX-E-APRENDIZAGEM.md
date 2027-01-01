@@ -18,11 +18,15 @@ Já disponível no Milo, em cinco situações e seis níveis de A1 a C2
 - “Review with Milo” envia até seis trocas para revisão. Mostra até duas correções ou alternativas com excertos verificados nas mensagens do aluno. Tenta reformular antes de revelar a proposta. “Practise in chat” mantém a expressão à vista até a usares ou dispensares.
 - A revisão é temporária e baseada em texto. Não avalia pronúncia. “End & clear” fecha a conversa sem pedir revisão.
 
-### A seguir
+### Memória pedagógica opcional
 
-- Com consentimento, guardar um resumo local, duração e expressões escolhidas. Incluir no Progress e no backup. Confirmar recuperação após exportar e importar num perfil limpo. Permitir apagar.
+1. Em “Review with Milo”, abrir “Remember for next time”. Confirmar a expressão, tradução e exemplo que entram em My Vocabulary. Se houver uma correção com tema gramatical, é possível usar esse tema como objetivo em vez da expressão.
+2. Três dias depois, Today assinala a revisão. Em “Saved goals”, escolher “Start with goal” para enviar o objetivo a Groq e criar uma oportunidade de prática. Uma conversa normal ignora os objetivos. É possível praticar antes da data.
+3. Pedir a revisão. Só uma tentativa com excerto encontrado nas mensagens do aluno permite guardar um resultado. A avaliação é uma sugestão da IA e pode errar. Um objetivo sem tentativa identificada mantém a data anterior.
+4. “Save result to Progress” guarda o resultado e a data localmente, uma vez por objetivo nessa conversa. Uma nova tentativa após dificuldade fica para amanhã. Um uso conseguido avança no calendário. Cada objetivo conserva os vinte resultados mais recentes. A revisão do significado em Vocabulary tem calendário próprio.
+5. “Forget” elimina o objetivo e respetivos resultados. A ficha de vocabulário mantém-se. Apagar a ficha elimina também os objetivos associados. O backup inclui ambos. A conversa e o áudio ficam de fora.
 
-**Aceitação.** Uma conversa terminada conta uma vez. Uma conversa descartada não deixa conteúdo no histórico. Uma expressão guardada reaparece numa revisão em contexto.
+Ainda falta medir duração com consentimento e testar a qualidade pedagógica em conversas reais, incluindo falsos positivos. A área Grammar começa em B1.
 
 ## 2. Fechar o ciclo nos outros módulos
 

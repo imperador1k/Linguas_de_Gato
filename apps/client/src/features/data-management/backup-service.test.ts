@@ -1,3 +1,4 @@
+import { forget, recordResult, remember, savedGoals } from '../speaking/milo-memory';
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
 import { BACKUP_LIMITS, BACKUP_STORE_NAMES, type ValidatedBackup } from '@ldg/shared';
@@ -331,4 +332,34 @@ describe('personal dictionary meanings', () => {
     db.close();
     target.close();
   });
+});
+
+it('restores opted-in Milo goals and ratings without chat, double counting or changing meaning recall', async () => {
+  const db = await openAppDatabase(new IDBFactory());
+  const repo = indexedDbVocabularyRepository(db);
+  const review = {
+    phrase: 'last night', meaning: 'ontem à noite', example: 'It rained last night.',
+    notes: [{ kind: 'correction' as const, quote: 'private line', revision: 'private revision', reason: 'private reason' }],
+  };
+  const target = { kind: 'grammar' as const, focus: 'simple past' };
+  const entry = await remember(repo, review, target, NOW);
+  await remember(repo, review, target, NOW);
+  const goals = savedGoals(await repo.entries.list());
+  expect(goals).toHaveLength(1);
+  const goal = goals[0]!;
+  const day = 86_400_000;
+  expect(goal.schedule.dueAt).toBe(NOW + 3 * day);
+  expect(await recordResult(repo, goal, 'retry', NOW + 3 * day)).toBe(NOW + 4 * day);
+  await expect(recordResult(repo, goal, 'used', NOW + 3 * day)).rejects.toThrow();
+  const backup = await exported(db, false);
+  expect(JSON.stringify(backup.stores)).not.toContain('private');
+  const fresh = await openAppDatabase(new IDBFactory());
+  await applyImport(fresh, backup, 'merge', { storage: null });
+  const restored = indexedDbVocabularyRepository(fresh);
+  const [next] = savedGoals((await loadLearningData(fresh)).snapshot.vocabularyEntries);
+  expect(next!.schedule.history).toHaveLength(1);
+  expect(await recordResult(restored, next!, 'used', NOW + 4 * day)).toBe(NOW + 7 * day);
+  await forget(restored, next!);
+  expect(savedGoals(await restored.entries.list())).toHaveLength(0);
+  expect((await restored.entries.get(entry.id))?.review).toEqual(entry.review);
 });

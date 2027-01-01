@@ -511,6 +511,17 @@ describe('Milo coaching', () => {
     expect((await send('hint', hint, { ...suggestions, second: suggestions.first })).response.statusCode).toBe(502);
   });
 
+  it('only credits a selected expression with evidence from a learner turn', async () => {
+    const target = { kind: 'phrase', focus: 'yesterday' };
+    const practice = { notes: [], phrase: 'last night', meaning: 'ontem à noite', example: 'I called last night.' };
+    for (const evidence of [turn.message, turn.reply, 'I go', 'invented yesterday']) {
+      const assessment = { result: 'used', evidence, feedback: 'Boa escolha.' };
+      const { response } = await send('review', { ...review, target }, { ...practice, assessment });
+      expect(response.statusCode).toBe(200);
+      expect(response.json().assessment).toEqual(evidence === turn.message ? assessment : undefined);
+    }
+  });
+
   it('removes Milo quotes, invented evidence and unchanged edits', async () => {
     const note = { kind: 'correction', quote: turn.message, revision: 'I went yesterday.', reason: 'Usa o passado.' };
     const practice = { phrase: 'last night', meaning: 'ontem à noite', example: 'I called last night.' };

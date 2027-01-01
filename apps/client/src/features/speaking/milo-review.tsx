@@ -1,9 +1,15 @@
-import type { CallReview } from '@ldg/shared';
+import { RememberGoal, GoalResult } from './milo-goals';
+import type { SavedGoal } from './milo-memory';
+import type { CallRequest, CallReview } from '@ldg/shared';
 import { ArrowRight, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ChatCat } from './chat-cat';
 
-export function MiloReview({ review, count, resume, finish, listen }: {
+export function MiloReview({ review, count, resume, finish, listen, goal, next, onSaved, level }: {
+  level: CallRequest['level'];
+  goal: SavedGoal | null;
+  next: number | null;
+  onSaved: (time: number) => void;
   review: CallReview;
   count: number;
   resume: (practise: boolean) => void;
@@ -19,6 +25,7 @@ export function MiloReview({ review, count, resume, finish, listen }: {
           <p className="text-sm text-muted-foreground">Based on your last {count === 1 ? 'reply' : count + ' replies'}. Text only.</p>
         </div>
       </div>
+      {goal && <GoalResult level={level} goal={goal} next={next} onSaved={onSaved} review={review} />}
       {review.notes.map((note, index) => (
         <article className="grid min-w-0 gap-2 rounded-2xl border bg-card p-5" key={index}>
           <h2 className="text-xs font-semibold tracking-widest text-brand uppercase">
@@ -43,6 +50,7 @@ export function MiloReview({ review, count, resume, finish, listen }: {
         <p className="italic">{review.example}</p>
         <Button className="mt-2 justify-self-start" variant="brand" onClick={() => resume(true)}>Practise in chat <ArrowRight aria-hidden /></Button>
       </article>
+      <RememberGoal review={review} />
       <div className="flex flex-wrap justify-between gap-2">
         <Button variant="secondary" onClick={() => resume(false)}>Back to chat</Button>
         <Button variant="ghost" onClick={finish}>End &amp; clear</Button>

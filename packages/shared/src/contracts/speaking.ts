@@ -395,9 +395,16 @@ export const CALL_LEVELS = ['A1', 'A2', ...SPEAKING_LEVELS] as const;
 export const CALL_HISTORY = 6;
 export const CALL_MESSAGE_LENGTH = 1000;
 export const callReplySchema = z.object({ reply: text(450) }).strict();
+export const miloTargetSchema = z.object({
+  kind: z.enum(['grammar', 'phrase']),
+  focus: text(120),
+}).strict();
+export type MiloTarget = z.infer<typeof miloTargetSchema>;
+
 export const callRequestSchema = z.object({
   scene: z.enum(['cafe', 'friends', 'interview', 'debate', 'cinema']),
   help: z.literal(true).optional(),
+  target: miloTargetSchema.optional(),
   level: z.enum(CALL_LEVELS),
   history: z.array(callReplySchema.extend({ message: text(CALL_MESSAGE_LENGTH) })).max(CALL_HISTORY),
   message: text(CALL_MESSAGE_LENGTH),
@@ -459,14 +466,20 @@ export const callHintSchema = z.object({
   first: text(240),
   second: text(240),
 }).strict().refine(value => value.first.toLowerCase() !== value.second.toLowerCase());
-export const callReviewRequestSchema = callRequestSchema.pick({ scene: true, level: true, history: true })
+export const callReviewRequestSchema = callRequestSchema.pick({ scene: true, level: true, history: true, target: true })
   .extend({ history: callRequestSchema.shape.history.min(1) });
 export const callReviewSchema = z.object({
+  assessment: z.object({
+    result: z.enum(['used', 'retry', 'unseen']),
+    evidence: z.string().max(350),
+    feedback: text(350),
+  }).strict().optional(),
   notes: z.array(z.object({
     kind: z.enum(['correction', 'alternative']),
     quote: text(300),
     revision: text(350),
     reason: text(350),
+    grammar: text(120).nullish(),
   }).strict()).max(2),
   phrase: text(100),
   meaning: text(200),

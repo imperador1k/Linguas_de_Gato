@@ -417,6 +417,8 @@ export function DashboardPage() {
       due: due.map((entry) => ({ id: entry.id, expression: entry.expression })),
       practiceDue: practiceDue.map((entry) => ({ id: entry.id, expression: entry.expression })),
       nextDueAt: upcoming.length > 0 ? Math.min(...upcoming) : null,
+      miloDue: snapshot.vocabularyEntries.reduce((count, entry) =>
+        count + (entry.miloGoals?.filter(goal => goal.schedule.dueAt <= now).length ?? 0), 0),
       vocabularyTotal: snapshot.vocabularyEntries.length,
       empty: work.continueItems.length === 0 && work.activity.length === 0 && snapshot.vocabularyEntries.length === 0,
     };
@@ -442,6 +444,11 @@ export function DashboardPage() {
     <>
       <PageHeader eyebrow={formatToday(now)} title={greeting(now)} description={description} />
       <ServerNotice />
+      {today && today.miloDue > 0 && (
+        <Link to="/speaking/conversation" className="mb-5 flex items-center justify-between gap-2 rounded-xl bg-brand-subtle p-4 font-medium">
+          Practise with Milo · {plural(today.miloDue, 'goal')} due <ArrowRight aria-hidden />
+        </Link>
+      )}
 
       {state.phase === 'loading' ? (
         <p role="status" className="text-sm text-muted-foreground">

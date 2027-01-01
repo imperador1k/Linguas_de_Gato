@@ -1,7 +1,7 @@
 import { GRAMMAR_LEVELS, GRAMMAR_TOPICS, scoreGrammarSet, type GrammarLevel, type GrammarSetRecord, type GrammarTopic } from '@ldg/shared';
 import { ArrowRight, SpellCheck, Plus, Trash } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -46,6 +46,10 @@ export function GrammarLabPage() {
   const storage = grammarStorage.use();
   const capabilities = useCapabilities();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const focus = state?.miloFocus;
+  const miloLevel = GRAMMAR_LEVELS.find(value => value === state?.level) ?? 'B1';
+  const miloFocus = typeof focus === 'string' ? focus.trim().slice(0, 120) : '';
   const practise = usePractiseParam('grammar');
   const [sets, setSets] = useState<GrammarSetRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -76,14 +80,15 @@ export function GrammarLabPage() {
 
   // "Practise this" from Progress or Today opens the panel pre-filled.
   useEffect(() => {
-    if (practise.category) setPanel((current) => (current.open ? current : { open: true, key: current.key + 1 }));
-  }, [practise.category]);
+    if (practise.category || miloFocus) setPanel((current) => (current.open ? current : { open: true, key: current.key + 1 }));
+  }, [practise.category, miloFocus]);
 
   const openPanel = () => setPanel((current) => ({ open: true, key: current.key + 1 }));
   const closePanel = () => {
     setPanel((current) => ({ ...current, open: false }));
     setDirty(false);
     if (practise.category) practise.clear();
+    else if (miloFocus) navigate('/grammar', { replace: true, state: null });
   };
 
   const resume = useMemo(() => (sets ?? []).find((record) => statusOf(record) === 'in_progress') ?? null, [sets]);
@@ -258,7 +263,7 @@ export function GrammarLabPage() {
               ) : practise.category && !targeted.context?.profile ? null : (
                 <GrammarGenerator
                   repository={storage.repository}
-                  initial={option ? { topic: option.topic, focus: option.focus } : undefined}
+                  initial={option ? { topic: option.topic, focus: option.focus } : miloFocus ? { topic: 'conversation_grammar', focus: miloFocus, level: miloLevel } : undefined}
                   targetedPractice={targeted.context?.profile ?? null}
                   onDirtyChange={setDirty}
                   onCreated={(record) => {

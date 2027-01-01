@@ -1,3 +1,5 @@
+import { GoalPicker } from './milo-goals';
+import type { SavedGoal } from './milo-memory';
 import { MiloReview } from './milo-review';
 import { conversationGoal, callHintSchema, callReviewSchema, type CallHint, type CallHintRequest, type CallReview, type CallReviewRequest, CALL_HISTORY, CALL_LEVELS, CALL_MESSAGE_LENGTH, CALL_SCENES, conversationOpening, callReplySchema, type CallRequest, type CallReply } from '@ldg/shared';
 import { ChatCat } from './chat-cat';
@@ -18,6 +20,7 @@ export function VoiceChatPage() {
   const [params] = useSearchParams();
   const [scene, setScene] = useState<Setup['scene']>(params.get('scene') === 'cinema' ? 'cinema' : 'friends');
   const [level, setLevel] = useState<Setup['level']>('B2');
+  const [goal, setGoal] = useState<SavedGoal | null>(null);
   const [active, setActive] = useState(false);
   return (
     <div className="mx-auto max-w-2xl">
@@ -44,15 +47,18 @@ export function VoiceChatPage() {
             Começa com uma frase curta. Se não perceberes, toca em “Não percebi” para ver a tradução e duas respostas possíveis.
             No modo mãos-livres, a app envia automaticamente o que disseres quando o navegador confirmar a frase.
           </p>}
+          <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat scene={scene} level={level} end={() => setActive(false)} />}
+      ) : <Chat scene={scene} level={level} goal={goal} end={() => { setActive(false); setGoal(null); }} />}
     </div>
   );
 }
 
-function Chat({ scene, level, end }: Setup & { end: () => void }) {
+function Chat({ scene, level, end, goal }: Setup & { end: () => void; goal: SavedGoal | null }) {
+  const [next, setNext] = useState<number | null>(null);
+  const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : undefined;
   const [history, setHistory] = useState<CallRequest['history']>([]);
   const [draft, setDraft] = useState('');
   const [recordingMode, setRecordingMode] = useState(false);
@@ -149,7 +155,7 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
     voice.silence();
     clearErrors();
     if (!review) {
-      const result = await reviewJob.start({ scene, level, history: history.slice(-CALL_HISTORY) });
+      const result = await reviewJob.start({ scene, level, target, history: history.slice(-CALL_HISTORY) });
       if (!result) return;
       setReview(result);
     }
@@ -162,7 +168,7 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
     if (busy || !message || message.length > CALL_MESSAGE_LENGTH) return;
     voice.silence();
     clearErrors();
-    const answer = await job.start({ scene, level, message, history: history.slice(-CALL_HISTORY) });
+    const answer = await job.start({ scene, level, message, target, history: history.slice(-CALL_HISTORY) });
     if (!answer) return;
     setHint(null);
     setReview(null);
@@ -190,7 +196,7 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
   }
 
   if (reviewing && review) {
-    return <MiloReview review={review} count={Math.min(history.length, CALL_HISTORY)} finish={end}
+    return <MiloReview level={level} goal={goal} next={next} onSaved={setNext} review={review} count={Math.min(history.length, CALL_HISTORY)} finish={end}
       listen={voice.canPlay ? text => voice.play(text, speed) : undefined}
       resume={practise => {
         voice.silence();
@@ -250,6 +256,7 @@ function Chat({ scene, level, end }: Setup & { end: () => void }) {
               }}>{option}</button>
           ))}
         </aside>}
+        {target && <p className="rounded-xl border p-3 text-sm break-words">Your goal · <strong>{target.focus}</strong>. Choose Review with Milo after trying it.</p>}
         {challenge && <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border p-3 text-sm">
           <p className="min-w-0 break-words">Try using <strong>{challenge}</strong></p>
           <Button size="sm" variant="ghost" onClick={() => setChallenge('')}>Dismiss</Button>

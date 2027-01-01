@@ -1,3 +1,4 @@
+import { miloTargetSchema } from './speaking.js';
 import { z } from 'zod';
 import { languageCodeSchema } from '../domain/languages.js';
 
@@ -242,6 +243,13 @@ export type ReviewState = z.infer<typeof reviewStateSchema>;
 
 export const VOCABULARY_RECORD_VERSION = 1;
 
+/** An opt-in speaking goal has a separate schedule from meaning recall. */
+export const miloGoalSchema = miloTargetSchema.extend({
+  id: line(128),
+  schedule: reviewStateSchema,
+});
+export type MiloGoal = z.infer<typeof miloGoalSchema>;
+
 export const vocabularyEntrySchema = z.object({
   id: z.string().min(1).max(128),
   version: z.literal(VOCABULARY_RECORD_VERSION),
@@ -253,6 +261,7 @@ export const vocabularyEntrySchema = z.object({
   kind: expressionKindSchema,
   senses: z.array(vocabularySenseSchema).min(1).max(10),
   review: reviewStateSchema,
+  miloGoals: z.array(miloGoalSchema).max(2).optional(),
   createdAt: z.number().int().nonnegative(),
   updatedAt: z.number().int().nonnegative(),
 });
