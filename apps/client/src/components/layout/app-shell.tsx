@@ -175,7 +175,7 @@ export function AppShell() {
             <PanelLeftOpen aria-hidden="true" />
           </Button>
         ) : null}
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 [@media(max-height:840px)]:overflow-y-auto">
           <SidebarNav density="rail" idPrefix="rail" />
         </div>
         <div className="mt-4 flex flex-col items-center gap-1 border-t pt-4">

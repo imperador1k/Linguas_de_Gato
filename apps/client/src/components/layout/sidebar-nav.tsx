@@ -36,11 +36,12 @@ export function NavItem({ to, icon: Icon, label, end, density, onNavigate, neste
       end={end ?? false}
       onClick={onNavigate}
       aria-label={rail ? label : undefined}
+      title={rail ? label : undefined}
       className={({ isActive: exact }) => {
         const isActive = exact || related;
         return cn(
           'group/nav relative flex items-center gap-3 rounded-md text-sm transition-colors duration-150',
-          rail ? 'size-11 justify-center' : cn('h-10 px-3', nested && 'pl-9'),
+          rail ? 'size-11 justify-center' : cn('h-10 px-3 [@media(min-width:1024px)_and_(max-height:900px)]:h-9', nested && 'pl-9'),
           isActive
             ? cn('bg-brand-subtle font-semibold text-foreground', !rail && 'before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-brand')
             : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
@@ -81,7 +82,7 @@ function GroupHeading({ id, group, density }: { id: string; group: ModuleGroup; 
 export function SidebarNav({ density = 'full', onNavigate, idPrefix = 'nav' }: { density?: NavDensity; onNavigate?: () => void; idPrefix?: string }) {
   const rail = density === 'rail';
   return (
-    <nav aria-label="Main" className={cn('flex flex-col', rail ? 'items-center gap-4' : 'gap-4')}>
+    <nav aria-label="Main" className={cn('flex flex-col', rail ? 'items-center gap-2' : 'gap-4 [@media(min-width:1024px)_and_(max-height:900px)]:gap-2')}>
       <NavItem to="/" end icon={House} label="Today" density={density} onNavigate={onNavigate} />
 
       {MODULE_GROUP_ORDER.map((group) => {
@@ -98,7 +99,7 @@ export function SidebarNav({ density = 'full', onNavigate, idPrefix = 'nav' }: {
                 alsoActive: undefined,
               }));
         return (
-          <div key={group} className={cn('flex flex-col', rail ? 'items-center gap-1 border-t pt-4' : 'gap-1')}>
+          <div key={group} className={cn('flex flex-col', rail ? 'items-center gap-1 border-t pt-2' : 'gap-1 [@media(min-width:1024px)_and_(max-height:900px)]:gap-0.5')}>
             <GroupHeading id={headingId} group={group} density={density} />
             <ul aria-labelledby={headingId} className={cn('flex flex-col', rail ? 'items-center gap-1' : 'gap-0.5')}>
               {items.map((item) => (

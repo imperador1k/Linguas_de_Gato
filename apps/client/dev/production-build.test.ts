@@ -46,6 +46,18 @@ describe('the production build', () => {
     expect(files.some((file) => /dictionary-page-.*\.js$/.test(file.fileName))).toBe(true);
   });
 
+  it('keeps the released learning content and practice routes when reconciling branches', () => {
+    const content = (name: string) => JSON.parse(readFileSync(fileURLToPath(new URL('../public/content/' + name, import.meta.url)), 'utf8'));
+    const manifest = content('dictionary/manifest.json');
+    expect(manifest.counts.entries).toBeGreaterThanOrEqual(10_000);
+    expect(content('dictionary/' + manifest.files.cefr.path)).toBeTruthy();
+    expect(content('vocabulary/index.json').packs).toContainEqual(expect.objectContaining({ id: 'en-advanced-discussion' }));
+    expect(content('vocabulary/en/advanced-discussion.json')).toBeTruthy();
+    for (const route of ['watch-page', 'voice-chat-page', 'grammar-lab-page', 'vocabulary-page']) {
+      expect(files.some(file => file.fileName.includes(route + '-') && file.fileName.endsWith('.js'))).toBe(true);
+    }
+  });
+
   it('holds no pilot trace in code or source maps, and what it ships under public/ is a release Dictionary', () => {
     // Public files are copied to the output folder outside the bundle, so they are read from disk here.
     expect(files.filter((file) => file.fileName.startsWith('content/dictionary'))).toEqual([]);
