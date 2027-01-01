@@ -7,7 +7,7 @@ import { ChatCat } from './chat-cat';
 import { RecordReply } from './record-reply';
 import { Lightbulb, Mic, Phone, PhoneOff, Send, Settings2, Square, Volume2 } from 'lucide-react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button } from '@/components/ui/button';
 import { FIELD_CLASS, SELECT_CLASS } from '@/components/ui/choice-group';
@@ -18,10 +18,17 @@ import { useConversationVoice } from './use-conversation-voice';
 type Setup = Pick<CallRequest, 'scene' | 'level'>;
 
 export function VoiceChatPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const memory = usePersonalMemory();
   const [params] = useSearchParams();
   const [scene, setScene] = useState<Setup['scene']>(params.get('scene') === 'cinema' ? 'cinema' : 'friends');
-  const [level, setLevel] = useState<Setup['level']>('B2');
+  const [level, setLevel] = useState<Setup['level']>(() => CALL_LEVELS.find(item => item === location.state?.cinemaLevel) ?? 'B2');
+  const [cinemaDraft, setCinemaDraft] = useState(() => typeof location.state?.cinemaDraft === 'string'
+    ? String(location.state.cinemaDraft).slice(0, CALL_MESSAGE_LENGTH) : '');
+  useEffect(() => {
+    if (location.state?.cinemaDraft !== undefined) void navigate(location.pathname + location.search, { replace: true, state: null });
+  }, [location, navigate]);
   const [goal, setGoal] = useState<SavedGoal | null>(null);
   const [active, setActive] = useState(false);
   return (
@@ -49,21 +56,22 @@ export function VoiceChatPage() {
             Começa com uma frase curta. Se não perceberes, toca em “Não percebi” para ver a tradução e duas respostas possíveis.
             No modo mãos-livres, a app envia automaticamente o que disseres quando o navegador confirmar a frase.
           </p>}
+          {scene === 'cinema' && cinemaDraft && <p className="text-sm break-words">Your draft · {cinemaDraft}</p>}
           <PersonalSettings memory={memory} />
           <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setActive(false); setGoal(null); }} />}
+      ) : <Chat initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
     </div>
   );
 }
 
-function Chat({ scene, level, end, goal, memory }: Setup & { memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
+function Chat({ scene, level, end, goal, memory, initialDraft }: Setup & { initialDraft: string; memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
   const [next, setNext] = useState<number | null>(null);
   const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : undefined;
   const [history, setHistory] = useState<CallRequest['history']>([]);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialDraft);
   const [recordingMode, setRecordingMode] = useState(false);
   const [autoSend, setAutoSend] = useState(false);
   const [readAloud, setReadAloud] = useState(true);

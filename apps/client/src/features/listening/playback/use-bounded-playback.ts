@@ -28,7 +28,7 @@ const CHECK_MS = 40;
  */
 export function useBoundedPlayback(
   playback: Playback,
-  options: { initialLoop: TimeRange | null; onLoopChange?: (loop: TimeRange | null) => void },
+  options: { suspended?: boolean; initialLoop: TimeRange | null; onLoopChange?: (loop: TimeRange | null) => void },
 ): BoundedPlaybackApi {
   const { state, controls } = playback;
   const [bounded, setBounded] = useState<BoundedPlayback | null>(() =>
@@ -55,7 +55,7 @@ export function useBoundedPlayback(
   }, [persistedKey]);
 
   useEffect(() => {
-    if (!bounded || !state.playing) return;
+    if (options.suspended || !bounded || !state.playing) return;
     const timer = window.setInterval(() => {
       const action = resolveRangeAction(controls.getCurrentTime() * 1000, bounded.range, bounded.mode);
       if (action === 'wrap') {
@@ -68,7 +68,7 @@ export function useBoundedPlayback(
       }
     }, CHECK_MS);
     return () => window.clearInterval(timer);
-  }, [bounded, state.playing, controls]);
+  }, [bounded, state.playing, controls, options.suspended]);
 
   const start = useCallback(
     (next: BoundedPlayback) => {

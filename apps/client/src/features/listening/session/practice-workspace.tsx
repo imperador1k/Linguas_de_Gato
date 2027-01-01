@@ -1,3 +1,5 @@
+import { ScenePractice } from '../scene-practice';
+import { sceneLines } from '../scene-range';
 import {
   appendDictationAttempt,
   clamp,
@@ -16,9 +18,10 @@ import {
   type TimeRange,
   type TranscriptSummary,
 } from '@ldg/shared';
-import { BookOpenText, CircleCheck, ListChecks, PencilLine, TriangleAlert } from 'lucide-react';
+import { AudioLines, BookOpenText, CircleCheck, ListChecks, PencilLine, TriangleAlert } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { Notice } from '@/components/ui/notice';
 import { cn } from '@/lib/utils';
@@ -38,8 +41,8 @@ import { TranscriptPanel } from '../transcript-panel';
 import { describeTranscriptSource } from '../transcription/transcribed-session';
 import type { ListeningSessionApi, LoadedSession } from './use-listening-session';
 
-type Mode = 'read' | 'dictation' | 'exercises';
-const MODES: readonly Mode[] = ['read', 'dictation', 'exercises'];
+type Mode = 'read' | 'dictation' | 'exercises' | 'shadow';
+const MODES: readonly Mode[] = ['read', 'dictation', 'exercises', 'shadow'];
 
 export interface TranscriptChange {
   readonly content: TranscriptContent | null;
@@ -57,11 +60,12 @@ const SAVE_INTERVAL_MS = 5000;
 function ModeSwitch({ mode, transcriptAvailable, onChange }: { mode: Mode; transcriptAvailable: boolean; onChange: (mode: Mode) => void }) {
   const options: Array<{ value: Mode; label: string; icon: typeof BookOpenText; needs: string }> = [
     { value: 'read', label: 'Read along', icon: BookOpenText, needs: '' },
+    { value: 'shadow', label: 'Shadowing', icon: AudioLines, needs: 'Add subtitles or a transcript to practise shadowing' },
     { value: 'dictation', label: 'Dictation', icon: PencilLine, needs: 'Add a transcript to practise dictation' },
     { value: 'exercises', label: 'Comprehension', icon: ListChecks, needs: 'Add a transcript to generate comprehension exercises' },
   ];
   return (
-    <div role="group" aria-label="Practice mode" className="inline-flex max-w-full rounded-lg border bg-card p-1">
+    <div role="group" aria-label="Practice mode" className="inline-flex max-w-full flex-wrap rounded-lg border bg-card p-1">
       {options.map(({ value, label, icon: Icon, needs }) => {
         const selected = mode === value;
         const disabled = value !== 'read' && !transcriptAvailable;
@@ -192,7 +196,10 @@ export function PracticeWorkspace({
     [updateSession],
   );
 
-  const practice = useBoundedPlayback(playback, { initialLoop: session.loop, onLoopChange });
+  // Scene loops are temporary. Keep the learner's saved A–B loop intact.
+  const regular = useBoundedPlayback(playback, { initialLoop: session.loop, onLoopChange, suspended: mode === 'shadow' });
+  const scene = useBoundedPlayback(playback, { initialLoop: null, suspended: mode !== 'shadow' });
+  const practice = mode === 'shadow' ? scene : regular;
   const getTimeMs = useCallback(() => controls.getCurrentTime() * 1000, [controls]);
   const replayTarget = useReplayTarget(cues, practice, getTimeMs);
 
@@ -238,9 +245,9 @@ export function PracticeWorkspace({
   }, [practice]);
 
   const onKeyDown = useListeningShortcuts(controls, {
-    replayLine: hasCues ? replayLine : undefined,
-    setPointA: practice.setPointA,
-    setPointB: practice.setPointB,
+    replayLine: hasCues && mode !== 'shadow' ? replayLine : undefined,
+    setPointA: mode === 'shadow' ? undefined : practice.setPointA,
+    setPointB: mode === 'shadow' ? undefined : practice.setPointB,
     clearLoop,
   });
 
@@ -371,6 +378,21 @@ export function PracticeWorkspace({
   );
   const loop = practice.bounded?.mode === 'loop' ? practice.bounded.range : null;
   const selectedCue = hasCues ? cues[selectedIndex] : undefined;
+  const lines = useMemo(() => mode === 'shadow' && cues ? sceneLines(cues, selectedIndex, durationMs) : [], [mode, cues, selectedIndex, durationMs]);
+  const stopScene = () => {
+    controls.pause();
+    practice.clear();
+  };
+  const playScene = (offset?: number, repeat = false) => {
+    const first = lines[offset ?? 0];
+    const last = offset === undefined ? lines.at(-1) : first;
+    if (!first || !last) return;
+    const endMs = offset === undefined ? lines.reduce((end, item) => Math.max(end, item.endMs), last.endMs) : last.endMs;
+    const range = segmentPlaybackRange({ startMs: first.startMs, endMs }, { durationMs });
+    const index = selectedIndex + (offset ?? 0);
+    if (repeat) practice.loopLine(range, index);
+    else practice.playSegment(range, index);
+  };
   const tools: WorkspaceTools = { hasTranscript: hasCues, replaceTranscript: requestTranscriptChange };
 
   return (
@@ -380,6 +402,16 @@ export function PracticeWorkspace({
           mode={mode}
           transcriptAvailable={hasCues}
           onChange={(next) => {
+            if (next === mode) return;
+            if (mode === 'shadow' || next === 'shadow') {
+              const start = next === 'shadow' && cues ? findReplayCueIndex(cues, getTimeMs()) : selectedIndex;
+              controls.pause();
+              scene.clear();
+              if (regular.bounded && 'cueIndex' in regular.bounded) regular.clear();
+              setAutoPlayLine(false);
+              setParams({ mode: next, line: Math.max(0, start) });
+              return;
+            }
             // A one-off line replay belongs to the old view; A-B and line loops are kept.
             if (practice.bounded?.mode === 'segment') practice.clear();
             setAutoPlayLine(false);
@@ -398,13 +430,21 @@ export function PracticeWorkspace({
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="flex min-w-0 flex-col gap-6">
           {player(loop)}
-          <PracticeBar
+          {mode === 'shadow' ? (
+            <ScenePractice key={selectedCue?.id} task="Listen to a short passage, then practise one line and retell it in your own words."
+              audio={{
+                lines, start: selectedIndex, total: cues?.length ?? 0, ready: state.ready,
+                playing: state.playing, looping: practice.bounded?.mode === 'loop',
+                play: playScene, stop: stopScene,
+                select: index => { stopScene(); selectLine(index); },
+              }} />
+          ) : <PracticeBar
             practice={practice}
             ready={state.ready}
             canReplayLine={hasCues}
             onReplayLine={replayLine}
             onToggleLineLoop={toggleLineLoop}
-          />
+          />}
           {mode === 'dictation' && selectedCue && cues ? (
             <DictationPanel
               key={selectedCue.id}
@@ -452,7 +492,18 @@ export function PracticeWorkspace({
         </div>
 
         <div className="flex min-w-0 flex-col gap-6">
-          {mode === 'exercises' && cues ? (
+          {mode === 'shadow' ? (
+            <aside className="rounded-xl border bg-card p-4 text-sm leading-relaxed">
+              <h2 className="mb-2 font-semibold">Shadowing tips</h2>
+              <p>Start a beat behind the speaker. Match the stressed words and pauses. Slow down in the player if needed.</p>
+              <p className="mt-2 text-muted-foreground">To change the scene, seek in the player and choose the current line. Turn off any captions in the video player separately.</p>
+              <Button variant="secondary" size="sm" className="mt-3" onClick={() => {
+                const index = cues ? findReplayCueIndex(cues, getTimeMs()) : 0;
+                stopScene();
+                selectLine(Math.max(0, index));
+              }}>Start at current line</Button>
+            </aside>
+          ) : mode === 'exercises' && cues ? (
             <ExerciseSetList
               sets={exerciseMode.sets ?? []}
               activeId={exerciseMode.activeId}
@@ -485,7 +536,7 @@ export function PracticeWorkspace({
               }}
             />
           )}
-          {typeof sidebar === 'function' ? sidebar(tools) : sidebar}
+          {mode !== 'shadow' && (typeof sidebar === 'function' ? sidebar(tools) : sidebar)}
         </div>
       </div>
 
