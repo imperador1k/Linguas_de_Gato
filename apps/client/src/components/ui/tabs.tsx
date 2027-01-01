@@ -83,7 +83,7 @@ export function TabList<T extends string>({
             onClick={() => onChange(item.value)}
             className={cn(
               '-mb-px inline-flex h-11 shrink-0 items-center gap-1.5 border-b-2 px-2.5 text-sm whitespace-nowrap transition-colors duration-150 sm:gap-2 sm:px-3',
-              selected ? 'border-foreground font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+              selected ? 'border-brand bg-brand-subtle rounded-t-lg font-semibold text-foreground' : 'cursor-pointer rounded-t-lg border-transparent text-muted-foreground hover:bg-accent hover:text-foreground',
             )}
           >
             {Icon ? <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} /> : null}

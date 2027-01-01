@@ -1,5 +1,5 @@
 import { countWords, type WritingAttempt, type WritingDraft, type WritingTaskRecord } from '@ldg/shared';
-import { ArrowRight, CircleCheck, CircleDot, Plus, Trash } from 'lucide-react';
+import { ArrowRight, CircleCheck, CircleDot, PenLine, Plus, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
@@ -139,10 +139,10 @@ export function WritingLabPage() {
     <>
       <PageHeader
         eyebrow="Writing"
-        title="Write with purpose, revise with evidence."
-        description="Practise the texts you need, from B1 to C2. Feedback quotes your own words and keeps real errors apart from stylistic suggestions."
+        title="Writing practice"
+        description="Write a draft and get feedback on grammar, vocabulary and style."
         actions={
-          storage ? (
+          storage && data && (view !== 'tasks' || data.tasks.length > 0) ? (
             <Button onClick={openPanel}>
               <Plus aria-hidden="true" />
               New task
@@ -206,15 +206,15 @@ export function WritingLabPage() {
             {view === 'tasks' ? (
               data.tasks.length === 0 ? (
                 <EmptyState
-                  title="No writing tasks yet."
+                  icon={PenLine} title="Start your first draft"
                   action={
-                    <Button size="sm" onClick={openPanel}>
+                    <Button onClick={openPanel}>
                       <Plus aria-hidden="true" />
                       New task
                     </Button>
                   }
                 >
-                  Generate a task in one of twelve formats at B2, C1 or C2, edit it if you like, and write. Drafts are saved as you type.
+                  Choose a format and a level. Your draft saves as you write.
                 </EmptyState>
               ) : tasks.length === 0 ? (
                 <p className="rounded-lg border border-dashed px-4 py-5 text-sm text-muted-foreground">No tasks match.</p>
