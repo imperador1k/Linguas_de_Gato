@@ -2,9 +2,23 @@
 
 O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velocidade natural e defender ideias complexas oralmente e por escrito. A app é pessoal. O indicador mais útil será conseguir repetir uma tarefa uma semana depois, com material novo e menos ajuda.
 
+## Meta desta etapa · uma semana de prática
+
+Em **Today → Escolher nível**, selecionar o ponto de partida e o objetivo. Para experimentar C1 → C2, usar uma frase diferente em cada um dos três primeiros dias. Ouvir, repetir, escrever sem olhar e usar a expressão numa situação nova com o Milo. No sétimo dia, tentar manter uma conversa de dois minutos sobre outro tema e usar duas das expressões sem consultar exemplos. Em Pré-A1, a meta inicial é cumprimentar, apresentar-se e agradecer sem ler. A autoavaliação pode ser alterada em **Settings → Profile**.
+
+- As 21 frases são um piloto. Cada nível tem três. O objetivo fica como referência pessoal e o nível atual determina as tarefas. As revisões de outros níveis ficam guardadas até regressares.
+- A primeira exposição marca revisão para daí a 24 horas. Acertar à primeira numa revisão espaça a seguinte por 3, 7, 14 e depois 30 dias. Pedir ajuda ou falhar reinicia o intervalo. Treinar antes da data mantém o calendário.
+- **Progress** mostra a recordação da frase-modelo na última revisão de cada frase. Traduções alternativas podem ser válidas. A aplicação não valida a produção livre, a pronúncia ou o nível a partir deste exercício.
+- O plano e as datas ficam nas preferências locais incluídas no backup. O exercício não guarda o que escreves. A frase-modelo pode seguir como objetivo da conversa quando envias uma mensagem. Com memórias ativas, “Talk about my interests” prepara um pedido editável.
+- Próximo passo pedagógico — validar transferência para situações novas com áudio de locutores diferentes e comparar a necessidade de pistas por competência.
+
+### Antes de ativar outra língua
+
+Manter planos e revisões separados por língua-alvo. Cada pacote precisa de identificadores permanentes, tarefas, áudio e validação de respostas. A língua de apoio (hoje português) e a da interface (hoje maioritariamente inglês) devem ter catálogos independentes. Permitir acompanhar a língua-alvo na interface por opção, mantendo instruções acessíveis a iniciantes. Antes de ativar o seletor, migrar os registos antigos para inglês, separar memórias e histórico por contexto, parametrizar prompts, validar fontes de dicionário e testar a troca de língua e o restauro de backups.
+
 ## O que mudou na experiência
 
-- **Today** destaca a tarefa por terminar. Se não houver nenhuma, dá prioridade às revisões vencidas. Sem trabalho pendente, sugere uma conversa com o Milo.
+- **Today** destaca a tarefa por terminar. Se não houver nenhuma, dá prioridade às revisões vencidas. A prática guiada e o acesso direto ao Milo estão disponíveis no Today.
 - **Reading, Listening, Grammar e Writing** apresentam três passos e uma única ação de criação na primeira utilização. Retomar trabalho tem precedência sobre criar mais.
 - **Speaking** distingue conversa livre de resposta gravada a um tema. No telemóvel há atalhos para conversar e consultar o dicionário.
 - **Dictionary e Vocabulary** ligam a pesquisa à escolha do sentido, à coleção pessoal e aos packs. **Progress** permite alargar o período sem enfrentar uma lista de zeros. As secções de Progress e Settings ficam visíveis em ecrãs estreitos.

@@ -1,3 +1,4 @@
+import { generationLevel } from '@/features/guided/study';
 import {
   GENERATION_LEVELS,
   SPEAKING_CATEGORIES,
@@ -95,7 +96,7 @@ export interface TopicGeneratorProps {
 export function TopicGenerator({ storage, onSaved, onClose, embedded = false, onDirtyChange, initial, targetedPractice = null }: TopicGeneratorProps) {
   const job = useGenerationJob();
   const [settings, setSettings] = useState<Settings>({
-    level: 'B2',
+    level: generationLevel(),
     category: 'society',
     format: 'guided',
     targetDurationSeconds: 120,

@@ -1,3 +1,4 @@
+import { queue, useStudy } from '@/features/guided/study';
 import { computeMetrics, dueEntries, entriesDueForPractice, nextFacetDueAt, rangeFor, todayWork, type LearningModule as ModuleId, type Recommendation, type WorkItem, type WorkStatus } from '@ldg/shared';
 import { ArrowRight, CircleCheck, RotateCcw } from 'lucide-react';
 import { useId, useMemo, useState } from 'react';
@@ -120,13 +121,20 @@ function WorkRow({ item, now, emphasis = false }: { item: WorkItem; now: number;
 }
 
 function ConversationStart() {
+  const { course, language } = useStudy();
+  const plan = course && queue(language, course, Date.now());
   return (
     <section className="flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-brand-subtle p-5 text-center sm:flex-row sm:gap-6 sm:text-left">
       <ChatCat />
       <div>
-        <h2 className="font-serif text-2xl">Warm up with Milo</h2>
-        <p className="mt-1 mb-4 text-sm leading-relaxed">Choose Free chat and tell Milo one thing about your day. Ask a question back.</p>
-        <Link className={buttonVariants()} to="/speaking/conversation">Start a conversation <ArrowRight aria-hidden /></Link>
+        <h2 className="font-serif text-2xl">{course ? 'Guided practice · ' + course.level : 'Start at your level'}</h2>
+        <p className="mt-1 mb-4 text-sm leading-relaxed"><span lang="pt-PT">{plan
+          ? [plan.seen + ' de ' + plan.total + ' frases praticadas', plan.ready ? plan.ready + ' para rever' : plan.due ? 'Revisão a ' + new Date(plan.due).toLocaleString('pt-PT') : 'Aprende uma frase nova'].join(' · ')
+          : 'Escolhe o teu nível e pratica uma frase com apoio em português.'}</span></p>
+        <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+          <Link className={buttonVariants({ variant: 'brand' })} to="/practice">{!plan ? 'Escolher nível' : plan.ready ? 'Rever agora' : plan.due ? 'Treino extra' : 'Praticar'} <ArrowRight aria-hidden /></Link>
+          <Link className={buttonVariants({variant:'ghost'})} to="/speaking/conversation">Start a conversation</Link>
+        </div>
       </div>
     </section>
   );
@@ -475,6 +483,7 @@ export function DashboardPage() {
             </div>
           </div>
           <div className="lg:col-start-1 lg:row-start-2">
+            {(reviewsFirst || today.work.continueItems.length > 0) && <div className="mb-6"><ConversationStart /></div>}
             <RecommendedSection recommendations={today.recommendations} />
           </div>
           <div className="lg:col-start-1 lg:row-start-3">

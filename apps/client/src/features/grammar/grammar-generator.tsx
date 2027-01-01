@@ -1,3 +1,4 @@
+import { generationLevel } from '@/features/guided/study';
 import {
   GRAMMAR_LEVELS,
   GRAMMAR_QUESTION_TYPES,
@@ -52,7 +53,7 @@ export function GrammarGenerator({
   onDirtyChange?: (dirty: boolean) => void;
 }) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<GrammarLevel>(initial?.level ?? 'B2');
+  const [level, setLevel] = useState<GrammarLevel>(initial?.level ?? generationLevel());
   const [topic, setTopic] = useState<GrammarTopic>(initial?.topic ?? 'conditionals');
   const [types, setTypes] = useState<GrammarQuestionType[]>(['multiple_choice', 'gap_fill', 'transformation', 'error_correction']);
   const [count, setCount] = useState<number>(8);

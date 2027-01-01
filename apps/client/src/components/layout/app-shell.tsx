@@ -1,3 +1,5 @@
+import { useStudy } from '@/features/guided/study';
+import { LANGUAGES } from '@ldg/shared';
 import { BookA, Mic, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
@@ -20,6 +22,7 @@ const RAIL_TOOLTIP =
 
 /** Local profile link and Settings & data pinned at the bottom, with the quick theme switch. */
 function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
+  const { course, language } = useStudy();
   const theme = useTheme();
   const { profile } = useProfile();
   const name = displayName(profile);
@@ -37,7 +40,7 @@ function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
         <ProfileAvatar profile={profile} size="md" />
         <span className="flex min-w-0 flex-col text-xs leading-snug text-muted-foreground">
           <span className="truncate text-sm font-medium text-foreground">{name || 'Your profile'}</span>
-          <span className="truncate">English · B1 → B2</span>
+          <span className="truncate">{LANGUAGES[language].name} · {course ? [course.level, course.goal].join(' → ') : 'Set your level'}</span>
         </span>
       </Link>
       <div className="flex items-center justify-between gap-3 px-3">

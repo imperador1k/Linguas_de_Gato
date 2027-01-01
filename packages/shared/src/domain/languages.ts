@@ -14,12 +14,13 @@ export interface LanguageDefinition {
   readonly code: LanguageCode;
   /** BCP 47 tag used for `lang` attributes and speech APIs. */
   readonly bcp47: string;
+  readonly speechLocale: string;
   readonly name: string;
   readonly nativeName: string;
 }
 
 export const LANGUAGES: Readonly<Record<LanguageCode, LanguageDefinition>> = {
-  en: { code: 'en', bcp47: 'en', name: 'English', nativeName: 'English' },
+  en: { code: 'en', bcp47: 'en', speechLocale: 'en-GB', name: 'English', nativeName: 'English' },
 };
 
 export const DEFAULT_TARGET_LANGUAGE: LanguageCode = 'en';

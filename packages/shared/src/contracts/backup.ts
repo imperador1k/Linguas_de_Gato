@@ -1,3 +1,4 @@
+import { STUDY_KEY } from './study.js';
 import { z, type ZodType } from 'zod';
 import { MILO_MEMORY_STORAGE_KEY } from './milo-memory.js';
 import { LEARNING_FOCUS_STORAGE_KEY } from './learning-focus.js';
@@ -85,6 +86,7 @@ export const PREFERENCE_KEYS = [
   'ldg.profile',
   MILO_MEMORY_STORAGE_KEY,
   LEARNING_FOCUS_STORAGE_KEY,
+  STUDY_KEY,
 ] as const;
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];
 

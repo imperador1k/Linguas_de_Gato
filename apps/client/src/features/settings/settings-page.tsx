@@ -1,3 +1,4 @@
+import { StudySettings } from '@/features/guided/study-settings';
 import { Brain, Database, Info, Palette, ShieldCheck, SlidersHorizontal, UserRound, type LucideIcon } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router';
 import { isSettingsSection, type SettingsSection } from '@/app/legacy-routes';
@@ -9,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { AboutSettings, AppearanceSettings, LearningSettings, PrivacySettings } from './settings-sections';
 
 const SECTIONS: ReadonlyArray<{ id: SettingsSection; label: string; icon: LucideIcon; description: string }> = [
-  { id: 'profile', label: 'Profile', icon: UserRound, description: 'Name and photo shown in the navigation.' },
+  { id: 'profile', label: 'Profile', icon: UserRound, description: 'Name, photo, study level and goal.' },
   { id: 'appearance', label: 'Appearance', icon: Palette, description: 'Colour theme and navigation style.' },
   { id: 'learning', label: 'Learning preferences', icon: SlidersHorizontal, description: 'Transcription, reading view and explanations.' },
   { id: 'memory', label: 'Memory', icon: Brain, description: 'Facts Milo can remember about you, saved only in this browser.' },
@@ -58,7 +59,7 @@ export function SettingsPage() {
           </ul>
         </nav>
         <div className="min-w-0">
-          {section === 'profile' ? <ProfileSettings /> : null}
+          {section === 'profile' ? <div className="grid gap-6"><ProfileSettings /><StudySettings /></div> : null}
           {section === 'appearance' ? <AppearanceSettings /> : null}
           {section === 'learning' ? <LearningSettings /> : null}
           {section === 'memory' ? <MemorySettings /> : null}

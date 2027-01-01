@@ -46,3 +46,4 @@ export * from './contracts/backup.js';
 export * from './learning/index.js';
 export * from './contracts/system.js';
 export * from './contracts/transcription.js';
+export * from './contracts/study.js';

@@ -1,3 +1,4 @@
+import { DEFAULT_TARGET_LANGUAGE, LANGUAGES } from '@ldg/shared';
 import { useEffect, useRef, useState } from 'react';
 
 // Speech recognition is still prefixed in some browsers.
@@ -36,7 +37,7 @@ export function useConversationVoice() {
     silence();
     setError('');
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-GB';
+    utterance.lang = LANGUAGES[DEFAULT_TARGET_LANGUAGE].speechLocale;
     utterance.rate = rate;
     const finish = (failed: boolean) => {
       if (output.current !== utterance) return;
@@ -66,7 +67,7 @@ export function useConversationVoice() {
     try {
       const session = new Recognizer();
       input.current = session;
-      session.lang = 'en-GB';
+      session.lang = LANGUAGES[DEFAULT_TARGET_LANGUAGE].speechLocale;
       session.interimResults = true;
       session.continuous = manual;
       let finalText = '';

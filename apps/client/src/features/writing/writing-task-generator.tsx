@@ -1,3 +1,4 @@
+import { generationLevel } from '@/features/guided/study';
 import {
   SPEAKING_CATEGORIES,
   WRITING_LEVELS,
@@ -122,7 +123,7 @@ export interface WritingTaskGeneratorProps {
  */
 export function WritingTaskGenerator({ repository, onSaved, onClose, embedded = false, onDirtyChange, initial, targetedPractice = null }: WritingTaskGeneratorProps) {
   const job = useGenerationJob();
-  const [settings, setSettings] = useState<Settings>({ level: 'B2', format: 'opinion_essay', category: 'society', register: 'neutral', targetWords: 250, interest: '', objective: '', ...initial });
+  const [settings, setSettings] = useState<Settings>({ level: generationLevel(), format: 'opinion_essay', category: 'society', register: 'neutral', targetWords: 250, interest: '', objective: '', ...initial });
   const [task, setTask] = useState<{ task: WritingTask; model: string; category: WritingCategory } | null>(null);
   const [edit, setEdit] = useState<Editable | null>(null);
   const [shownTitles, setShownTitles] = useState<string[]>([]);

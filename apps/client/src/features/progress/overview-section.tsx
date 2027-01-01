@@ -1,3 +1,4 @@
+import { useStudy, queue } from '@/features/guided/study';
 import { savedGoals } from '../speaking/milo-memory';
 import { Link } from 'react-router';
 import { buttonVariants } from '@/components/ui/button';
@@ -38,6 +39,8 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
   const totalDays = range.from === null ? null : Math.round((range.to - range.from) / 86_400_000);
   const weekly = series.length > 1 && (series[1]?.start ?? 0) - (series[0]?.start ?? 0) > 2 * 86_400_000;
 
+  const { course, language } = useStudy();
+  const guided = course && queue(language, course, now);
   const goals = savedGoals(snapshot.vocabularyEntries);
   const attempts = goals.flatMap(goal => goal.schedule.history)
     .filter(item => (range.from === null || item.at >= range.from) && item.at < range.to);
@@ -137,6 +140,14 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
 
   return (
     <div className="flex flex-col gap-8">
+      {guided && (
+        <section className="grid gap-3 rounded-xl border bg-card p-5">
+          <h2 className="font-serif text-2xl">Guided practice · {course.level}</h2>
+          <p className="text-sm">{guided.seen} of {guided.total} phrases practised · {guided.ready} due now</p>
+          <p className="text-sm text-muted-foreground">{guided.recalled} recalled on the first try at their latest scheduled review. This includes all dates.</p>
+          <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/practice">Practise a phrase</Link>
+        </section>
+      )}
       <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />
 
       {goals.length > 0 && (
@@ -163,7 +174,7 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
         </section>
       )}
       {metrics.events === 0 && !attempts.length ? (
-        <EmptyState title={preset === 'all' ? 'Start tracking your practice' : `No activity in the last ${RANGE_LABELS[preset]}`}
+        <EmptyState title={guided ? 'No other results for this period' : preset === 'all' ? 'Start tracking your practice' : `No activity in the last ${RANGE_LABELS[preset]}`}
           action={<div className="flex flex-wrap gap-2">
             <Link to="/reading" className={buttonVariants()}>Start reading</Link>
             {preset !== 'all' && <button type="button" className={buttonVariants({ variant: 'secondary' })} onClick={() => onPreset('all')}>Show all time</button>}

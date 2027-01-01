@@ -1,3 +1,4 @@
+import { speakingLevel } from '@/features/guided/study';
 import { MemorySuggestions, PersonalSettings, sharedFacts, usePersonalMemory } from './personal-memory';
 import { GoalPicker } from './milo-goals';
 import type { SavedGoal } from './milo-memory';
@@ -24,11 +25,13 @@ export function VoiceChatPage() {
   const memory = usePersonalMemory();
   const [params] = useSearchParams();
   const [scene, setScene] = useState<Setup['scene']>(params.get('scene') === 'cinema' ? 'cinema' : 'friends');
-  const [level, setLevel] = useState<Setup['level']>(() => CALL_LEVELS.find(item => item === location.state?.cinemaLevel) ?? 'B2');
+  const [level, setLevel] = useState<Setup['level']>(() => CALL_LEVELS.find(item => item === location.state?.cinemaLevel) ?? speakingLevel());
+  const [practicePhrase, setPracticePhrase] = useState(() => typeof location.state?.practicePhrase === 'string'
+    ? String(location.state.practicePhrase).slice(0, 100) : '');
   const [cinemaDraft, setCinemaDraft] = useState(() => typeof location.state?.cinemaDraft === 'string'
     ? String(location.state.cinemaDraft).slice(0, CALL_MESSAGE_LENGTH) : '');
   useEffect(() => {
-    if (location.state?.cinemaDraft !== undefined) void navigate(location.pathname + location.search, { replace: true, state: null });
+    if (location.state?.cinemaDraft !== undefined || location.state?.practicePhrase !== undefined) void navigate(location.pathname + location.search, { replace: true, state: null });
   }, [location, navigate]);
   const [goal, setGoal] = useState<SavedGoal | null>(null);
   const [active, setActive] = useState(false);
@@ -59,16 +62,17 @@ export function VoiceChatPage() {
           </p>}
           {scene === 'cinema' && cinemaDraft && <p className="text-sm break-words">Your draft · {cinemaDraft}</p>}
           <PersonalSettings memory={memory} />
+          {practicePhrase && <p className="text-sm">From guided practice · {practicePhrase}</p>}
           <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. Saved memories are included only when both memory switches are on. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
+      ) : <Chat practicePhrase={goal ? '' : practicePhrase} initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setPracticePhrase(''); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
     </div>
   );
 }
 
-function Chat({ scene, level, end, goal, memory, initialDraft }: Setup & { initialDraft: string; memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
+function Chat({ scene, level, end, goal, memory, initialDraft, practicePhrase }: Setup & { practicePhrase: string; initialDraft: string; memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
   const [next, setNext] = useState<number | null>(null);
   const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : undefined;
   const [history, setHistory] = useState<CallRequest['history']>([]);
@@ -81,7 +85,7 @@ function Chat({ scene, level, end, goal, memory, initialDraft }: Setup & { initi
   const [hint, setHint] = useState<CallHint | null>(null);
   const [review, setReview] = useState<CallReview | null>(null);
   const [reviewing, setReviewing] = useState(false);
-  const [challenge, setChallenge] = useState('');
+  const [challenge, setChallenge] = useState(practicePhrase);
   const input = useRef<HTMLTextAreaElement>(null);
   const hintJob = useApiJob<CallHintRequest, CallHint>('/api/speaking/conversation/hint', callHintSchema, 'Could not prepare suggestions.');
   const reviewJob = useApiJob<CallReviewRequest, CallReview>('/api/speaking/conversation/review', callReviewSchema, 'Could not prepare your review.');
@@ -182,7 +186,7 @@ function Chat({ scene, level, end, goal, memory, initialDraft }: Setup & { initi
     clearErrors();
     const memories = memory.enabled ? sharedFacts(memory.saved, Date.now()) : undefined;
     const settingsMemory = memory.enabled ? [...miloMemoriesForPrompt()] : undefined;
-    const answer = await job.start({ scene, level, message, target, memories, settingsMemory, history: history.slice(-CALL_HISTORY) });
+    const answer = await job.start({ scene, level, message, target: target ?? (practicePhrase && challenge === practicePhrase ? { kind: 'phrase', focus: practicePhrase } : undefined), memories, settingsMemory, history: history.slice(-CALL_HISTORY) });
     if (!answer) return;
     if (answer.suggestions?.length) memory.suggest(answer.suggestions);
     setHint(null);
@@ -272,6 +276,11 @@ function Chat({ scene, level, end, goal, memory, initialDraft }: Setup & { initi
               }}>{option}</button>
           ))}
         </aside>}
+        {memory.enabled && !draft && !handsFree && !busy && !voice.listening &&
+          (sharedFacts(memory.saved, Date.now()).length > 0 || miloMemoriesForPrompt().length > 0) &&
+          <Button size="sm" variant="secondary" onClick={() => setDraft('Ask me a short question about one of my interests or goals.')}>
+            Talk about my interests
+          </Button>}
         {target && <p className="rounded-xl border p-3 text-sm break-words">Your goal · <strong>{target.focus}</strong>. Choose Review with Milo after trying it.</p>}
         {challenge && <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border p-3 text-sm">
           <p className="min-w-0 break-words">Try using <strong>{challenge}</strong></p>

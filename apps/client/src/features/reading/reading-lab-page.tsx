@@ -1,3 +1,4 @@
+import { generationLevel } from '@/features/guided/study';
 import {
   READING_LEVELS,
   READING_LIMITS,
@@ -49,7 +50,7 @@ type CreateProps = { repository: ReadingRepository; onCreated: (record: ReadingT
 
 function GenerateText({ repository, onCreated, onDirtyChange }: CreateProps) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<ReadingLevel>('B2');
+  const [level, setLevel] = useState<ReadingLevel>(generationLevel());
   const [textType, setTextType] = useState<ReadingTextType>('article');
   const [category, setCategory] = useState<WritingCategory>('culture');
   const [targetWords, setTargetWords] = useState<number>(400);
