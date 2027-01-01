@@ -1,5 +1,6 @@
 import { z, type ZodType } from 'zod';
 import { MILO_MEMORY_STORAGE_KEY } from './milo-memory.js';
+import { LEARNING_FOCUS_STORAGE_KEY } from './learning-focus.js';
 import { listeningExerciseSetSchema } from './exercise-generation.js';
 import { grammarSetRecordSchema } from './grammar.js';
 import { recommendationStateSchema, trainingSessionSchema } from './learning.js';
@@ -82,6 +83,7 @@ export const PREFERENCE_KEYS = [
   'ldg.sidebar.collapsed',
   'ldg.profile',
   MILO_MEMORY_STORAGE_KEY,
+  LEARNING_FOCUS_STORAGE_KEY,
 ] as const;
 export type PreferenceKey = (typeof PREFERENCE_KEYS)[number];
 

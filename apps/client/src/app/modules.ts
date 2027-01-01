@@ -138,8 +138,8 @@ export interface NavLinkItem {
 }
 
 export const PROGRESS_NAV: readonly NavLinkItem[] = [
-  // Recommendations and targeted practice are Progress pages without their own navigation item.
-  { label: 'Overview', path: '/progress', icon: ChartLine, end: true, alsoActive: (pathname) => pathname === '/progress/recommendations' || pathname === '/progress/training' },
+  // Focus, recommendations and targeted practice are Progress pages without their own navigation item.
+  { label: 'Overview', path: '/progress', icon: ChartLine, end: true, alsoActive: (pathname) => pathname === '/progress/recommendations' || pathname === '/progress/training' || pathname === '/progress/focus' },
   { label: 'Skills', path: '/progress/skills', icon: Sparkles },
   { label: 'Mistakes', path: '/progress/mistakes', icon: CircleAlert },
 ];

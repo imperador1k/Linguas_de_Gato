@@ -41,7 +41,7 @@ Each module has a status: **Available** (implemented), **In progress**, or **Pla
 | Grammar | Targeted B1–C2 structures | AI-generated sets in six question types on 12 areas, verified answer keys, deterministic scoring, rules and distractor explanations, retries and history | Available |
 | Reading | Comprehension of authentic-feeling and personal texts | AI-generated B1–C2 texts and pasted texts, adjustable reading view, saved progress, contextual lookups, comprehension questions grounded in the text | Available |
 | Vocabulary | Contextual lexis and collocations | Expressions saved with their sentence and contextual meaning, several meanings per expression, review schedule, practice with deterministic scoring and AI feedback on open answers. **Vocabulary Trainer:** a library of static, versioned packs (filters by CEFR where known, topic, part of speech and exercise), and local Spelling, Context and Definition rounds with hints and graded feedback, no AI; trained words join the collection and its review schedule. Two English packs ship: **Core English B1–B2** (195 original entries: false friends, commonly confused words, phrasal verbs, collocations, linking words and frequent verbs, nouns, adjectives and adverbs, with pt-PT translations, definitions and examples) and a 47-word demonstration pack (mostly A1–B1); Audio mode is planned. | Available |
-| Progress | Evidence-based self-assessment | Defined metrics with denominators, recurring mistakes with traceable evidence, strengths and improvements, recommendations, targeted practice from real mistakes, full backup and restore | Available |
+| Progress | Evidence-based self-assessment | Defined metrics with denominators, recurring mistakes with traceable evidence, strengths and improvements, recommendations, learner-selected focus areas, targeted practice from real mistakes, full backup and restore | Available |
 
 ## 5. Media Importer
 
@@ -144,6 +144,7 @@ Generation happens only when the learner presses a "Generate" button, uses the c
 | Reading texts (generated or pasted), progress and comprehension sets | IndexedDB | Until deleted (deleting a text deletes its question sets) |
 | Vocabulary entries, review history and practice sets | IndexedDB | Until deleted by the learner (entries survive deleting the text they came from) |
 | Reading preferences, explanation language | `localStorage` | Until cleared |
+| Focus areas (up to two learning categories) | `localStorage` | Until changed or cleared; included in backups |
 | Text sent for reading generation, questions (the text), lookups (selection, sentence, paragraph), vocabulary practice and evaluations | Groq (via the local server; not logged) | This app: duration of the request only. Groq: per the learner's Groq account settings and Groq's policies |
 | Text sent for writing feedback, improved versions, task generation and grammar second opinions | Groq (via the local server; not logged) | This app: duration of the request only. Groq: per the learner's Groq account settings and Groq's policies |
 | Speaking recordings | IndexedDB with the attempt, kept by default (opt-out before saving; ≤ 50 MB) | Until the learner deletes the recording or the attempt; an opted-out recording lasts only the page lifetime |
@@ -157,6 +158,7 @@ Data export and import: Progress → Data & backups exports every store and pref
 - Metrics show their definition and denominator; time is shown only where it is measured (speaking recordings, the optional writing timer); reading time is labelled an estimate; there is no total study time, combined score or CEFR level.
 - A mistake is *recurring* at ≥ 4 occurrences from ≥ 2 pieces of work with the latest within 60 days, *preliminary* from 2; a *strength* needs ≥ 6 correct answers from ≥ 2 pieces of work with ≤ 20% errors; *improving* needs clearly fewer mistakes in the last 30 days than in the 90 before.
 - Stylistic suggestions, speech-recognition fixes, unchecked work, answers accepted on a second opinion and unrated short answers are never counted as mistakes.
+- The learner can pin up to two focus areas. Their signals come only from the same traceable evidence as Skills and Mistakes; a focus is not a score, deadline or completion claim.
 
 ## 8. Experience principles
 

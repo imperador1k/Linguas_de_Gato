@@ -4,7 +4,7 @@
  * management moved to Settings. Old bookmarks and links keep working.
  */
 
-export const PROGRESS_SECTIONS = ['skills', 'mistakes', 'recommendations', 'training'] as const;
+export const PROGRESS_SECTIONS = ['skills', 'mistakes', 'recommendations', 'training', 'focus'] as const;
 export type ProgressSection = 'overview' | (typeof PROGRESS_SECTIONS)[number];
 
 export const SETTINGS_SECTIONS = ['profile', 'appearance', 'learning', 'memory', 'privacy', 'data', 'about'] as const;

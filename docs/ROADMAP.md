@@ -92,13 +92,14 @@ Files above the upload limit are rejected with a clear message. Automatic splitt
 - Error intelligence: a canonical taxonomy of 32 categories; traceable observations from Speaking and Writing feedback (errors only), checked Grammar rounds, dictation diffs, comprehension sets and vocabulary practice and reviews; Whisper corrections, suggestions, duplicates and unchecked work excluded.
 - Deterministic insights with thresholds (recurring, preliminary, improving, strength, not enough evidence), trends and evidence drill-down.
 - Recommendations ranked by frequency, recency, evidence quality, skill importance and recent practice; done/dismissed until new evidence appears.
+- Learner-selected focus in Progress: choose up to two learning categories, see only evidence from saved practice, and open the relevant existing practice activity. Focus preferences are local and included in backups.
 - Targeted practice through the existing Grammar, Writing and Speaking generators with a bounded profile (one area, ≤ 5 real examples).
 - Versioned JSON backup of every store and preference, optional bounded media, validated atomic import (merge or replace with a safety backup).
 - Database v6.
 
 ### Later: progress
 
-- Insight history over time (snapshots) and per-category goals chosen by the learner.
+- Insight history over time (snapshots).
 - Automatic periodic backup reminders; backups split into several files for large media libraries.
 
 ## M7 — UX redesign ✅

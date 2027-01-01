@@ -20,6 +20,7 @@ describe('legacy Progress URLs', () => {
 
   it('recognise valid sections only', () => {
     expect(isProgressSection('mistakes')).toBe(true);
+    expect(isProgressSection('focus')).toBe(true);
     expect(isProgressSection('errors')).toBe(false);
     expect(isProgressSection(undefined)).toBe(false);
     expect(isSettingsSection('profile')).toBe(true);
@@ -52,6 +53,7 @@ describe('navigation model', () => {
   it('marks the Progress overview as current on its related pages', () => {
     const overview = PROGRESS_NAV[0]!;
     expect(overview.alsoActive?.('/progress/recommendations')).toBe(true);
+    expect(overview.alsoActive?.('/progress/focus')).toBe(true);
     expect(overview.alsoActive?.('/progress/skills')).toBe(false);
   });
 });

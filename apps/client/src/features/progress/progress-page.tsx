@@ -9,11 +9,13 @@ import { RecommendationsSection } from '@/features/learning-insights/recommendat
 import { TrainingSection } from '@/features/personalized-training/training-section';
 import { cn } from '@/lib/utils';
 import { OverviewSection } from './overview-section';
+import { FocusSection } from './focus-section';
 import { useLearningEngine } from './use-learning-engine';
 
 /** Overview, Skills and Mistakes are in the main navigation; the other two are reached from here and from recommendations. */
 const SECTIONS: ReadonlyArray<{ id: ProgressSection; label: string; path: string }> = [
   { id: 'overview', label: 'Overview', path: '/progress' },
+  { id: 'focus', label: 'My focus', path: '/progress/focus' },
   { id: 'skills', label: 'Skills', path: '/progress/skills' },
   { id: 'mistakes', label: 'Mistakes', path: '/progress/mistakes' },
   { id: 'recommendations', label: 'Recommendations', path: '/progress/recommendations' },
@@ -67,6 +69,9 @@ export function ProgressPage() {
         break;
       case 'training':
         body = <TrainingSection derived={derived} sessions={state.data.trainingSessions} initialCategory={params.get('category')} />;
+        break;
+      case 'focus':
+        body = <FocusSection derived={derived} />;
         break;
     }
   }
