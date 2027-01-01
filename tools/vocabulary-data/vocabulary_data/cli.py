@@ -212,8 +212,8 @@ def cmd_build_dictionary(args: argparse.Namespace) -> int:
     selection = load_selection(Path(args.select)) if args.select else None
     out_dir = _dictionary_folder(args.out)
     cefr = None
-    if args.cefr:
-        sources, rows, _ = load_cefr_sources(register, Path(args.raw_dir) if args.raw_dir else TOOL_ROOT / "raw")
+    if args.cefr or args.cefr_source:
+        sources, rows, _ = load_cefr_sources(register, Path(args.raw_dir) if args.raw_dir else TOOL_ROOT / "raw", octanove_only=args.cefr_source == "octanove")
         cefr = (sources, rows)
     categories, links, sources_used = None, None, None
     if args.select:
@@ -413,7 +413,9 @@ def build_parser() -> argparse.ArgumentParser:
     dictionary.add_argument("--registry", help="Id registry of the previous version (ids.json). Without it every id is new.")
     dictionary.add_argument("--select", help="Selection list: one lemma per line, optionally a tab and a part of speech.")
     dictionary.add_argument("--shard-size", type=int, default=DEFAULT_SHARD_SIZE, help=f"Entries per file (default {DEFAULT_SHARD_SIZE}).")
-    dictionary.add_argument("--cefr", action="store_true", help="Add the CEFR layer from the pinned CEFR-J 1.6 and Octanove C1/C2 1.0 files.")
+    levels = dictionary.add_mutually_exclusive_group()
+    levels.add_argument("--cefr-source", choices=["octanove"], help="Include only the public Octanove C1/C2 layer.")
+    levels.add_argument("--cefr", action="store_true", help="Add the CEFR layer from the pinned CEFR-J 1.6 and Octanove C1/C2 1.0 files.")
     dictionary.add_argument("--raw-dir", help="Folder holding raw/<source-id>/ files (default: raw/).")
     dictionary.add_argument("--frequency", action="store_true", help="Development builds only: each word's position in the pinned Google Books list.")
     dictionary.add_argument("--corrections", help="Corrections to the source (content/dictionary-corrections.json).")

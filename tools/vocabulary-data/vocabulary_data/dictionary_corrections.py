@@ -38,6 +38,7 @@ class Corrections:
         self.variants: list[dict[str, Any]] = data["variants"]
         self.links: list[dict[str, Any]] = data.get("links", [])
         self.labels: list[dict[str, Any]] = data.get("labels", [])
+        self.duplicates: list[dict[str, Any]] = data.get("duplicates", [])
         self._kept = {(item["lemma"], item["partOfSpeech"], item["keep"]) for item in self.senses}
         quoted = [item["evidence"] for correction in self.translations for item in [*correction["add"], correction] if item.get("evidence")]
         self._pages: dict[tuple[str, str], list[dict[str, Any]]] = {(item["language"], item["page"]): [] for item in quoted}
@@ -86,7 +87,8 @@ class Corrections:
     def apply(self, entries: list[EntryDraft], portuguese: PortugueseEvidence, report: ExtractionReport) -> None:
         by_key = {(entry.lemma, entry.part_of_speech): entry for entry in entries}
         kinds = (("sense", self.senses, self._check_sense), ("variant", self.variants, self._variant), ("link", self.links, self._link),
-                 ("label", self.labels, self._label), ("translation", self.translations, self._translation))
+                 ("label", self.labels, self._label), ("translation", self.translations, self._translation),
+                 ("duplicate", self.duplicates, self._duplicate))
         for kind, items, change in kinds:
             for item in items:
                 entry = by_key.get((item["lemma"], item["partOfSpeech"]))
@@ -98,6 +100,20 @@ class Corrections:
                 report.corrections.append({"kind": kind, **item})
         for entry in entries:
             entry.unassigned = [(gloss, items) for gloss, items in entry.unassigned if items]
+
+    @staticmethod
+    def _duplicate(where: str, item: dict[str, Any], entry: EntryDraft, portuguese: PortugueseEvidence, report: ExtractionReport) -> None:
+        matches = [(i, s) for i, s in enumerate(entry.senses)
+                   if s.definition == item["definition"] and s.labels == item["labels"]]
+        if len(matches) < 2 or len(matches) != item["copies"]:
+            raise CorrectionError(f"{where}: unexpected duplicate count.")
+        first = matches[0][1]
+        for _, sense in matches[1:]:
+            if (sense.examples or sense.translations or sense.synonyms or sense.antonyms
+                    or (sense.register, sense.region) != (first.register, first.region)):
+                raise CorrectionError(f"{where}: duplicate has additional information.")
+        for index, _ in reversed(matches[1:]):
+            del entry.senses[index]
 
     @staticmethod
     def _check_sense(where: str, item: dict[str, Any], entry: EntryDraft, portuguese: PortugueseEvidence, report: ExtractionReport) -> None:

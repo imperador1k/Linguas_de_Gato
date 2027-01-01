@@ -2,7 +2,7 @@
   "format": "linguas-de-gato-dictionary",
   "schemaVersion": 1,
   "id": "en-pt",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "release": true,
   "title": "English–Portuguese Dictionary",
   "language": "en",
@@ -29,90 +29,174 @@
       "attribution": "Content from the English Wiktionary (https://en.wiktionary.org/) by Wiktionary contributors, licensed under CC BY-SA 4.0, from the enwiktionary dump of 2026-10-01 as extracted by Kaikki (https://kaikki.org/) with wiktextract (Tatu Ylonen, 'Wiktextract: Wiktionary as Machine-Readable Structured Data', LREC 2022, pp. 1317-1325). The changes made are listed in LICENSE.txt, distributed with the dictionary.",
       "changes": "English entries selected; proper nouns (except months, countries and languages), form-of senses and senses without a definition left out; current alternative spellings listed as variants; definitions, labels, forms, IPA, examples (no quotations), synonyms and antonyms reduced to the fields published; Portuguese translations freed of brackets or left out, classified by variety (Brazilian ones excluded), tied to a sense only when reliable, some corrected by hand from other Wiktionary pages; records of one word and part of speech merged; languages with a translation counted.",
       "levels": []
+    },
+    {
+      "id": "octanove-c1c2-1.0",
+      "name": "Octanove Vocabulary Profile C1/C2 1.0",
+      "version": "1.0",
+      "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+      "layer": "cefr",
+      "distribution": "public",
+      "licence": {
+        "id": "CC-BY-SA-4.0",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "terms": null,
+      "attribution": "Octanove Vocabulary Profile C1/C2 version 1.0, by Octanove Labs (https://github.com/openlanguageprofiles/olp-en-cefrj), licensed under CC BY-SA 4.0. The changes made are listed in LICENSE.txt, distributed with the dictionary.",
+      "changes": "Levels matched to entries by headword and part of speech; slash headwords split into one row per spelling; trailing spaces removed; part of speech 'vern' read as verb and the empty part of speech of 'batter' as noun.",
+      "levels": [
+        "C1",
+        "C2"
+      ]
     }
   ],
   "files": {
     "searchEnglish": {
-      "path": "en-pt/0.2.3/search-en.json",
-      "bytes": 623570,
-      "sha256": "4e99c16c192c333026f0e43f8ed99541f84f0f763e82309f5a00893661c6da2b"
+      "path": "en-pt/0.3.0/search-en.json",
+      "bytes": 1284600,
+      "sha256": "b65338601028dbacdd3d6cd312defb8ee5a51bad1f111d78e33cc710696f36d6"
     },
     "searchPortuguese": {
-      "path": "en-pt/0.2.3/search-pt.json",
-      "bytes": 720512,
-      "sha256": "8a548d6e456b2e58bd6825e8045796110c1fd06eb309be1da2338c01dc4ce5ee"
+      "path": "en-pt/0.3.0/search-pt.json",
+      "bytes": 1390583,
+      "sha256": "bd813efaa58f0ec3b7fb4d7392baa87e4a1a183d98f4186f3aa414ce9364f206"
     },
     "entries": [
       {
-        "path": "en-pt/0.2.3/entries/000.json",
-        "bytes": 1221602,
-        "sha256": "a6712b9daaf002dfb2b1f042e477d68648e24528afa2d7e0a22603288cff603d"
+        "path": "en-pt/0.3.0/entries/000.json",
+        "bytes": 1034620,
+        "sha256": "a3836e4608d0ed8e89d6141b626f9ed20f4afbffd83f042012a27277e29a0783"
       },
       {
-        "path": "en-pt/0.2.3/entries/001.json",
-        "bytes": 1471524,
-        "sha256": "15bfceae1e7d42ea6805bfd76eb0becad948304dab18101b4a58c6e225b6fdc1"
+        "path": "en-pt/0.3.0/entries/001.json",
+        "bytes": 1075811,
+        "sha256": "6f30ed483c8f93b73f28d72456a1faa44746d2dede3471e33a79db11fb246293"
       },
       {
-        "path": "en-pt/0.2.3/entries/002.json",
-        "bytes": 1238051,
-        "sha256": "2359f7eaf35a9230cd5e1041dafa7596f9b3ef96df834b227c0bd4d54a790a19"
+        "path": "en-pt/0.3.0/entries/002.json",
+        "bytes": 1298993,
+        "sha256": "bc762bf91735f11ba77f6622fc10454bfa5b478931acafa445c88d0a326189d2"
       },
       {
-        "path": "en-pt/0.2.3/entries/003.json",
-        "bytes": 1211864,
-        "sha256": "6b3066558c2f722ca670a5ac0f618936730d556e3438d7ed4a440bd1fc702be2"
+        "path": "en-pt/0.3.0/entries/003.json",
+        "bytes": 1241922,
+        "sha256": "8d12dcdae750b2e98045232ed0d30dfe30fa24f757c7acd2ab46abe5ab315cc6"
       },
       {
-        "path": "en-pt/0.2.3/entries/004.json",
-        "bytes": 1382278,
-        "sha256": "503cfbe4d2fe1678530d20f9467cff3f634f2acc5d152b856b4aff8bcdc08bc6"
+        "path": "en-pt/0.3.0/entries/004.json",
+        "bytes": 1109952,
+        "sha256": "93a5e52de3f80335959e62b3746acb6d5b1b9d8d39d541e616b74aa9f2eacbfe"
       },
       {
-        "path": "en-pt/0.2.3/entries/005.json",
-        "bytes": 1099216,
-        "sha256": "052053fc949f31b6f952b4a26d1f46d9ef094e20b90a0b6dbae1d54145a149f3"
+        "path": "en-pt/0.3.0/entries/005.json",
+        "bytes": 1184489,
+        "sha256": "8f82543cb499146b8b8e3244e9ecef7130683447d134c7f2fedc2aa4ce336f5a"
       },
       {
-        "path": "en-pt/0.2.3/entries/006.json",
-        "bytes": 1279102,
-        "sha256": "959b049278e85c1cd6e30da29d5ba05d7d36d286d36d951516a8890f137868fc"
+        "path": "en-pt/0.3.0/entries/006.json",
+        "bytes": 1202682,
+        "sha256": "c963655f2a533bfacb3b8375ef19faddd4e571f2e53f0bd3396f169f961bf443"
       },
       {
-        "path": "en-pt/0.2.3/entries/007.json",
-        "bytes": 1167507,
-        "sha256": "434ea52eb3b5925f6ac272f02f189f8aa186ec99814e851221e306aec5471358"
+        "path": "en-pt/0.3.0/entries/007.json",
+        "bytes": 905835,
+        "sha256": "a17d4c6784e96949524a95de41fd74c00f2afff6dde8f4448ae14c887fb30e6f"
       },
       {
-        "path": "en-pt/0.2.3/entries/008.json",
-        "bytes": 1346306,
-        "sha256": "0a15e284cac64b244c8d62628ad7360fbfe064faf1c3e2c36d027f5049c5e5de"
+        "path": "en-pt/0.3.0/entries/008.json",
+        "bytes": 1229101,
+        "sha256": "2aaa3f8dbba1674b3f70736c4f8d6d3584dd704c2036738d71c66c8efbe4c811"
       },
       {
-        "path": "en-pt/0.2.3/entries/009.json",
-        "bytes": 1332133,
-        "sha256": "6bab8d7b801335f585760e002f240a9e65fc8dbdb106c0e31de0c2d55a8d4e8a"
+        "path": "en-pt/0.3.0/entries/009.json",
+        "bytes": 1149088,
+        "sha256": "de97f1b536fb806c382e07505545b4467db75ecd0ffcff6fd0e3ed3963a3a1e9"
       },
       {
-        "path": "en-pt/0.2.3/entries/010.json",
-        "bytes": 1328494,
-        "sha256": "f0df777f96f4365cdbbec51f9d5614a5a99f025a8d41a048587016e937d33c63"
+        "path": "en-pt/0.3.0/entries/010.json",
+        "bytes": 1094941,
+        "sha256": "57c00d8473df04e2eec633877f2f72f2c9c756ceca89cd5d3f433e75cdee5d37"
       },
       {
-        "path": "en-pt/0.2.3/entries/011.json",
-        "bytes": 1176875,
-        "sha256": "f661192faeefdd6b438233e183487290222be2a59375d55b0ea128c805afdf84"
+        "path": "en-pt/0.3.0/entries/011.json",
+        "bytes": 870026,
+        "sha256": "e4eca6e9c2c93c4babfcc8783120f74160804894445ba4ca9f66c292c803a3ca"
       },
       {
-        "path": "en-pt/0.2.3/entries/012.json",
-        "bytes": 620636,
-        "sha256": "98a6fe2b0e9a71afff158d20013de42292dba59e0af1f282fd95d4e466b25c26"
+        "path": "en-pt/0.3.0/entries/012.json",
+        "bytes": 1138676,
+        "sha256": "758d27b7960b54540cdaaa8b9b895da6fa32d42f264420f7b4a88edf8fe054ed"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/013.json",
+        "bytes": 1120141,
+        "sha256": "6a73fe8d1bac6277b78ca648b95428039bbcedf2c17dec70b1a8fa8b0fe643c9"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/014.json",
+        "bytes": 970355,
+        "sha256": "61e6eb1dac750e8c9aa451483d2ae05e72444bbd1e7397474873a12cecbf3beb"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/015.json",
+        "bytes": 1074360,
+        "sha256": "05ea0189b42a2c1202ec84524baef7054fad22a12456823551fd011f52a35468"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/016.json",
+        "bytes": 1223892,
+        "sha256": "4e42d2daadb3307ea35fc1e51a3992a967504fb215b360e36dd5297eb4e42746"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/017.json",
+        "bytes": 1138710,
+        "sha256": "3572100379bb89a99c0cde8f3dd191835e4f116397d1e77acdb719a4c3a04d1b"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/018.json",
+        "bytes": 1224682,
+        "sha256": "bd9ba24399d975a78b7fbd6d7991e05296718c8eb7922c474daaa17c9b2495a6"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/019.json",
+        "bytes": 1166663,
+        "sha256": "4bdd29aa8f03ad1cf7d1aacf71d752428212b423f9b555b9866d79fa48be3b30"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/020.json",
+        "bytes": 1156117,
+        "sha256": "d1d66240af56ddd7ef1e28a26bab1ce273d7fd711e3bd79070a69ba54b14f725"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/021.json",
+        "bytes": 1257702,
+        "sha256": "36a2ee932639f6ffbd6d3d5706215860569c6db1885ccc48cac13efcd13e2755"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/022.json",
+        "bytes": 1088917,
+        "sha256": "79a884d2323c48406be413a6b392765d1607f1532479e8ad33d3f33374a9dd91"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/023.json",
+        "bytes": 1061021,
+        "sha256": "ebfb7fce85cd4ba8bb322b65723b268817406f19e3372c2f3bddba69dae890cc"
+      },
+      {
+        "path": "en-pt/0.3.0/entries/024.json",
+        "bytes": 1104263,
+        "sha256": "daf26ef3f597328ca0235d3c44b778af23d6914efaa573a855de0522e542bd34"
       }
     ],
-    "cefr": null
+    "cefr": {
+      "path": "en-pt/0.3.0/cefr.json",
+      "bytes": 131468,
+      "sha256": "ef51a7621a1a37d1f2c946ba032f916891c0b3207225c3dc223a3d5d4a64792e"
+    }
   },
   "counts": {
-    "entries": 5000,
-    "senses": 31345
+    "entries": 10000,
+    "senses": 55541
   }
 }

@@ -16,7 +16,7 @@ from vocabulary_data.cli import main
 from vocabulary_data.dictionary import build_dictionary, write_build
 from vocabulary_data.dictionary_expansion import SIGNAL_SOURCES, Row, SelectionError, evidence_factor, merge_rows, not_eligible, read_inventory, select_expansion
 from vocabulary_data.dictionary_gates import gate_report, gates_markdown
-from vocabulary_data.dictionary_review import REVIEW_GROUPS, review_sample
+from vocabulary_data.dictionary_review import REMAINDER_GROUPS, REVIEW_GROUPS, freeze_pair, freeze_review, review_sample
 from vocabulary_data.manifest import TOOL_ROOT, SourceRegister, sha256_file
 from vocabulary_data.wiktextract import PARTS_OF_SPEECH, PORTUGUESE_USED_IN_PORTUGAL, extract_entries
 
@@ -515,10 +515,55 @@ class SelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(SelectionError, "Portugal"):
             self.pick(self.rows(), config)
 
-    def test_nothing_in_the_selection_needs_cefr(self):
-        for module in ("dictionary_expansion.py", "dictionary_gates.py"):
-            source = (TOOL_ROOT / "vocabulary_data" / module).read_text(encoding="utf-8")
-            self.assertNotRegex(source, r"import .*cefr|from \.dictionary_cefr|from \.dictionary_selection|raw/cefr")
+    def test_priority_targets_are_unique_and_must_qualify(self):
+        config = configuration(target=1)
+        config["priority"] = [["nuance", "noun"]] * 2
+        rows = [row("nuance"), row("retired", old=2)]
+        chosen = select_expansion(merge_rows(rows), {}, set(), set(), config)
+        self.assertEqual(self.strata(chosen), {("nuance", "noun"): "priority"})
+        for lemma in ("retired", "absent"):
+            config["priority"] = [[lemma, "noun"]]
+            with self.assertRaisesRegex(SelectionError, "does not qualify"):
+                select_expansion(merge_rows(rows), {}, set(), set(), config)
+
+    def test_advanced_is_optional_exact_and_subject_to_quality_rules(self):
+        rows = [row("nuance"), row("idiom"), row("retired", old=2), row("absent", translations=[])]
+        config = configuration(target=1)
+        config["quotas"]["advanced"] = 1
+        config["generalMaxRank"] = 10000
+        advanced = {("nuance", "noun"), ("idiom", "verb"), ("retired", "noun"), ("absent", "noun")}
+        with self.assertRaises(SelectionError):
+            select_expansion(merge_rows(rows), {}, set(), set(), config)
+        chosen = select_expansion(merge_rows(rows), {}, set(), set(), config, advanced=advanced)
+        self.assertEqual(self.strata(chosen), {("nuance", "noun"): "advanced"})
+
+    def test_phase_two_retains_published_nationality_adjectives(self):
+        from unittest.mock import patch
+        from vocabulary_data import dictionary_expansion as expansion
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            closed = {"nationalities": {"criterion": "closed", "category": None, "items": ["Argentinian"], "partsOfSpeech": ["adjective"]}}
+            (root / "dictionary-phase-1.json").write_text(json.dumps(configuration(closedLists=closed)), encoding="utf-8")
+            (root / "next.json").write_text(json.dumps({"base": "dictionary-phase-1.json", "target": 1}), encoding="utf-8")
+            active = {"lemma": "Argentinian", "partOfSpeech": "adjective", "status": "active"}
+            (root / "registry.json").write_text(json.dumps({"lastVersion": "0.2.3", "entries": [active]}), encoding="utf-8")
+            rows = [row("Argentinian", "adjective", languages=2)]
+            with (patch.object(expansion, "load_ranks", return_value=({}, {})),
+                  patch.object(expansion, "load_wordnet", return_value=(set(), {})),
+                  patch.object(expansion, "read_inventory", return_value=rows)):
+                result = expansion.run_expansion(root / "next.json", root / "registry.json", root / "next.json", root / "cache", REGISTER, root)
+            self.assertEqual(result["entries"][0]["keptBecause"], "Published closed list: nationalities")
+
+    def test_phase_two_compounds_capitals_and_extended_rank(self):
+        config = configuration(target=4, generalMaxRank=10000)
+        config["quotas"].update({"compounds": 1, "capitalised": 1, "without-portuguese": 1})
+        rows = [row("real house"), row("Paris"), row("market"), row("walk", "verb", translations=[])]
+        chosen = select_expansion(merge_rows(rows), {**self.ranks, "market": 8000}, self.wordnet, set(), config)
+        self.assertEqual(set(self.strata(chosen).values()), {"compounds", "capitalised", "general", "without-portuguese"})
+
+    def test_phase_one_uses_only_approved_signals(self):
+        self.assertNotIn("octanove", json.dumps(self.pick(self.rows())).lower())
         self.assertEqual(set(SIGNAL_SOURCES), {"wiktionary-kaikki", "google-books-top-wordlists", "oewn-2025"})
         for source in SIGNAL_SOURCES:
             self.assertEqual(REGISTER.sources[source]["status"], "approved")
@@ -634,6 +679,37 @@ class GateTests(unittest.TestCase):
                 self.assertIn(gate, self.failing())
                 path.write_bytes(original)
 
+    def test_public_octanove_layer_passes_and_internal_sources_stay_blocked(self):
+        from vocabulary_data.dictionary_cefr import OCTANOVE, CefrRow
+        cefr = ([(OCTANOVE, REGISTER.sources[OCTANOVE.id])], [CefrRow("give up", "verb", "C2", OCTANOVE.id, "fixture")])
+        self.selection["inputs"].append({"source": OCTANOVE.id})
+        self.selection["entries"][2]["stratum"] = "advanced"
+        path = write_jsonl(self.root, self.OLD + self.NEW)
+        for name in ("public", "repeat"):
+            result = build_dictionary(path, "0.2.0", REGISTER, json.loads((self.root / "old/ids.json").read_bytes()),
+                                      {(item["lemma"], item["partOfSpeech"]) for item in self.selection["entries"]},
+                                      categories={("May", "noun"): "month", ("isn't", "verb"): "contraction"},
+                                      links={("isn't", "verb"): [("be", "verb")]}, cefr=cefr)
+            write_build(self.root / name, result)
+        def report():
+            return gate_report(self.root / "public", self.root / "old", self.selection, REGISTER, self.root / "repeat")
+        check = report()
+        self.assertTrue(check["passed"], [gate for gate in check["gates"] if gate["failures"]])
+        self.selection["inputs"].append({"source": "cefr-j-1.6"})
+        self.assertFalse(report()["passed"])
+
+    def test_checks_a_published_baseline_without_a_private_report(self):
+        (self.root / "old" / "build-report.json").unlink()
+        self.assertFalse(self.failing())
+
+    def test_advanced_selection_requires_levels_and_the_target_size(self):
+        self.selection["entries"][2]["stratum"] = "advanced"
+        self.selection["inputs"].append({"source": "octanove-c1c2-1.0"})
+        self.assertTrue({"sources", "selection"} <= self.failing())
+        self.selection["entries"][2]["stratum"] = "general"
+        self.selection["target"] = 10000
+        self.assertIn("selection", self.failing())
+
     def test_a_selection_made_with_an_internal_source_fails(self):
         self.selection["inputs"].append({"source": "cefr-j-1.6"})
         self.assertIn("sources", self.failing())
@@ -651,6 +727,45 @@ class ReviewSampleTests(unittest.TestCase):
         sample = {"id": f"en:w{number}:noun", "lemma": f"w{number}", "partOfSpeech": "noun", "kind": "word", "variants": [], "pronunciations": [], "unassignedTranslations": [],
                   "senses": [{"id": "s1", "definition": "x", "labels": [], "region": None, "translations": []}]}
         return {**sample, **values}
+
+    def test_phase_two_reviews_new_selection_strata(self):
+        from vocabulary_data.dictionary_review import PHASE_TWO_GROUPS
+        self.assertEqual(sum(PHASE_TWO_GROUPS.values()), 150)
+        groups = {"advanced": 1, "compounds": 1, "capitalised": 1}
+        entries = [self.entry(i) for i in range(4)]
+        strata = {(f"w{i}", "noun"): name for i, name in enumerate(groups)}
+        sample = review_sample(entries, set(), strata, groups)
+        self.assertEqual([rows[0]["lemma"] for rows in sample.values()], ["w0", "w1", "w2"])
+
+    def test_paired_review_reserves_both_samples_or_neither(self):
+        self.assertEqual(sum(REMAINDER_GROUPS.values()), 150)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            entries = [self.entry(i) for i in range(13)]
+            def draw(salt, n):
+                return freeze_pair(root, "1.0.0", salt, entries, {"en:w0:noun"}, {}, {"general": n})
+            with self.assertRaises(ValueError):
+                draw("short", 7)
+            self.assertFalse(list(root.iterdir()))
+            a, b = draw("pair", 6)
+            self.assertEqual([len(s["general"]) for s in (a, b)], [6, 6])
+            self.assertEqual({e["id"] for s in (a, b) for e in s["general"]}, {e["id"] for e in entries[1:]})
+            with self.assertRaises(ValueError):
+                draw("next", 1)
+
+    def test_freeze_prevents_resampling_and_overwriting(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            entries = [self.entry(i) for i in range(10)]
+            def draw(salt):
+                return {e["id"] for e in freeze_review(root, "1.0.0", salt, entries, set(), {}, {"general": 5})["general"]}
+            first = draw("first")
+            with self.assertRaisesRegex(ValueError, "already frozen"):
+                draw("first")
+            self.assertFalse(first & draw("second"))
+            with self.assertRaises(ValueError):
+                draw("third")
+            self.assertFalse((root / "third.json").exists())
 
     def test_only_new_entries_once_each_by_risk_and_whatever_the_order(self):
         entries = [self.entry(number) for number in range(40)] + [self.entry(number, kind="phrasal_verb") for number in range(40, 80)]

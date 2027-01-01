@@ -5007,6 +5007,440 @@
     "partOfSpeech": "adj",
     "gloss": "yellow; cowardly (lacking courage)"
    }
+  },
+  {
+   "lemma": "block",
+   "partOfSpeech": "noun",
+   "gloss": "set of paper sheets",
+   "remove": [
+    "resma"
+   ],
+   "add": [],
+   "reason": "The sheets are joined at one end. A ream is a quantity of loose sheets.",
+   "finding": "review-03 #129"
+  },
+  {
+   "lemma": "board",
+   "partOfSpeech": "noun",
+   "gloss": "A rebound.",
+   "remove": [
+    "rebatida"
+   ],
+   "add": [],
+   "reason": "A basketball rebound is not a hit with a bat.",
+   "finding": "review-03 #115"
+  },
+  {
+   "lemma": "catch a cold",
+   "partOfSpeech": "verb",
+   "gloss": "contract a cold",
+   "remove": [
+    "gripar"
+   ],
+   "add": [],
+   "reason": "A common cold and influenza are different illnesses.",
+   "finding": "review-03 #73"
+  },
+  {
+   "lemma": "framework",
+   "partOfSpeech": "noun",
+   "gloss": "A basic conceptual structure.",
+   "remove": [
+    "infraestrutura"
+   ],
+   "add": [],
+   "reason": "A conceptual framework describes the organisation of ideas, not supporting infrastructure.",
+   "finding": "review-03 #134"
+  },
+  {
+   "lemma": "heavy",
+   "partOfSpeech": "adjective",
+   "gloss": "of a person: doing the specified activity more intensely than most other people",
+   "remove": [
+    "sério"
+   ],
+   "add": [],
+   "reason": "A heavy smoker smokes a lot. This sense is about intensity, not seriousness.",
+   "finding": "review-03 #101"
+  },
+  {
+   "lemma": "set out",
+   "partOfSpeech": "verb",
+   "gloss": "to start an activity",
+   "remove": [
+    "dispor"
+   ],
+   "add": [],
+   "reason": "Starting a task requires a different construction from arranging objects.",
+   "finding": "review-03 #56"
+  },
+  {
+   "lemma": "understand",
+   "partOfSpeech": "verb",
+   "gloss": "to believe",
+   "remove": [
+    "compreender"
+   ],
+   "add": [],
+   "reason": "Believing a report is different from comprehending its meaning.",
+   "finding": "review-03 #45"
+  },
+  {
+   "lemma": "drawing",
+   "partOfSpeech": "noun",
+   "gloss": "act of producing a picture",
+   "remove": [],
+   "add": [
+    {
+     "text": "desenho",
+     "evidence": {
+      "page": "desenho",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "drawing"
+     }
+    }
+   ],
+   "reason": "Add the common term for the activity.",
+   "finding": "pair-04 a139"
+  },
+  {
+   "lemma": "justice",
+   "partOfSpeech": "noun",
+   "gloss": "a judge of certain courts",
+   "remove": [
+    "chefe de justiça"
+   ],
+   "add": [
+    {
+     "text": "juiz",
+     "evidence": {
+      "page": "juiz",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "judge"
+     }
+    }
+   ],
+   "reason": "The title Justice does not imply Chief Justice.",
+   "finding": "pair-04 b125"
+  },
+  {
+   "lemma": "keep",
+   "partOfSpeech": "noun",
+   "gloss": "support",
+   "remove": [
+    "apoio"
+   ],
+   "add": [
+    {
+     "text": "sustento",
+     "evidence": {
+      "page": "sustento",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "sustenance, support"
+     }
+    }
+   ],
+   "reason": "This sense means the food and money a person needs to live.",
+   "finding": "pair-04 a130"
+  },
+  {
+   "lemma": "post",
+   "partOfSpeech": "noun",
+   "gloss": "location on a basketball court",
+   "remove": [
+    "pivô"
+   ],
+   "add": [],
+   "reason": "The player or playing position is not the area on the court.",
+   "finding": "pair-04 b61"
+  },
+  {
+   "lemma": "prayer",
+   "partOfSpeech": "noun",
+   "gloss": "A meeting held for the express purpose of praying.",
+   "remove": [
+    "missa"
+   ],
+   "add": [],
+   "reason": "A meeting for prayer need not be a celebration of the Eucharist.",
+   "finding": "pair-04 a95"
+  },
+  {
+   "lemma": "set out",
+   "partOfSpeech": "verb",
+   "gloss": "To start an activity with the intention of finishing it.",
+   "remove": [],
+   "add": [
+    {
+     "text": "começar",
+     "evidence": {
+      "page": "começar",
+      "language": "pt",
+      "partOfSpeech": "verb",
+      "gloss": "to start; to begin; to commence"
+     }
+    }
+   ],
+   "reason": "Starting an activity, not arranging objects.",
+   "finding": "pair-04 03-56",
+   "sense": "To start an activity with the intention of finishing it."
+  },
+  {
+   "lemma": "there",
+   "partOfSpeech": "adverb",
+   "gloss": "in existence (expletive, as in \"there be\" but with other verbs)",
+   "remove": [
+    "aí"
+   ],
+   "add": [],
+   "reason": "The existential subject does not indicate a location.",
+   "finding": "pair-04 a69"
+  },
+  {
+   "lemma": "block",
+   "partOfSpeech": "noun",
+   "gloss": "A set of sheets (of paper) joined together at one end, forming a cuboid shape.",
+   "remove": [],
+   "add": [
+    {
+     "text": "bloco",
+     "evidence": {
+      "page": "bloco",
+      "language": "pt",
+      "partOfSpeech": "noun",
+      "gloss": "pad, notebook"
+     }
+    }
+   ],
+   "reason": "A pad of paper has sheets fastened at one end.",
+   "finding": "pair-04 03-129",
+   "sense": "A set of sheets (of paper) joined together at one end, forming a cuboid shape."
+  },
+  {
+   "lemma": "gloss over",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "encobrir",
+     "evidence": {
+      "language": "pt",
+      "page": "encobrir",
+      "partOfSpeech": "verb",
+      "gloss": "to hide, cover up, mask"
+     }
+    }
+   ],
+   "reason": "Covering up a mistake or crime is a specific sense of encobrir.",
+   "finding": "phase-two priority",
+   "sense": "To cover up a mistake or a crime; to hush up or whitewash."
+  },
+  {
+   "lemma": "tell on",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [],
+   "add": [
+    {
+     "text": "delatar",
+     "evidence": {
+      "language": "pt",
+      "page": "delatar",
+      "partOfSpeech": "verb",
+      "gloss": "to grass; to snitch (to inform on)"
+     }
+    }
+   ],
+   "reason": "Report someone to an authority.",
+   "finding": "phase-two #64",
+   "sense": "To inform on, to rat out; to tell a person in authority that someone else has done something wrong."
+  },
+  {
+   "lemma": "nuance",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "subtil",
+    "sutileza"
+   ],
+   "add": [
+    {
+     "text": "subtileza",
+     "evidence": {
+      "language": "pt",
+      "page": "subtileza",
+      "partOfSpeech": "noun",
+      "gloss": "European Portuguese standard spelling of sutileza"
+     }
+    }
+   ],
+   "reason": "Subtil is an adjective. Prefer the European spelling subtileza.",
+   "finding": "phase-two priority",
+   "sense": "Subtlety or fine detail."
+  },
+  {
+   "lemma": "bring forth",
+   "partOfSpeech": "verb",
+   "gloss": "To give birth.",
+   "remove": [
+    "conceber",
+    "procriar"
+   ],
+   "add": [],
+   "reason": "Conception and reproduction are distinct from giving birth.",
+   "finding": "phase-two #55"
+  },
+  {
+   "lemma": "wit",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "intelectual",
+    "humorístico",
+    "engraçado"
+   ],
+   "add": [],
+   "reason": "Keep the abstract nouns for intellectual ability and spoken humour.",
+   "finding": "phase-two #121"
+  },
+  {
+   "lemma": "ass",
+   "partOfSpeech": "noun",
+   "gloss": "vulgar slang: sex",
+   "remove": [
+    "xiri",
+    "xibiu",
+    "bunda"
+   ],
+   "add": [],
+   "reason": "Anatomical terms are misleading as translations for the act.",
+   "finding": "phase-two #130"
+  },
+  {
+   "lemma": "musical",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [
+    "musicista"
+   ],
+   "add": [],
+   "reason": "A musician is a person, not the adjective for musical aptitude.",
+   "finding": "phase-two #141"
+  },
+  {
+   "lemma": "coach",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "ônibus",
+    "ônibus rodoviario"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "carbon dioxide",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "gás carbônico"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "collegiate",
+   "partOfSpeech": "adjective",
+   "gloss": null,
+   "remove": [
+    "acadêmica"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "telephone number",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "número telefônico"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "ghost",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "lêmure"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "marry",
+   "partOfSpeech": "verb",
+   "gloss": null,
+   "remove": [
+    "dar em matrimônio"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "peter",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "pênis"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "tone",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "tônus"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "chap",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "cabra"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
+  },
+  {
+   "lemma": "kid",
+   "partOfSpeech": "noun",
+   "gloss": null,
+   "remove": [
+    "piá"
+   ],
+   "add": [],
+   "reason": "Exclude Brazilian usage or orthography from the European Portuguese index.",
+   "finding": "phase-two variety"
   }
  ],
  "senses": [
@@ -5656,6 +6090,26 @@
    ],
    "reason": "The greeting is used wherever English is spoken: Open English WordNet gives it with no region.",
    "finding": "review-01 #71"
+  }
+ ],
+ "duplicates": [
+  {
+   "lemma": "pound",
+   "partOfSpeech": "noun",
+   "definition": "Various non-English units of measure.",
+   "labels": [],
+   "copies": 3,
+   "finding": "phase-2 duplicate definition",
+   "reason": "Keep the first occurrence and discard only empty repeats with identical labels."
+  },
+  {
+   "lemma": "tune",
+   "partOfSpeech": "verb",
+   "definition": "To adjust the frequency of a transmitter or receiver, such as on a radio or TV transmitter or receiver, so as to send or receive an electromagnetic signal through a desired frequency band or channel.",
+   "labels": [],
+   "copies": 2,
+   "finding": "phase-2 duplicate definition",
+   "reason": "Keep the first occurrence and discard only empty repeats with identical labels."
   }
  ]
 }

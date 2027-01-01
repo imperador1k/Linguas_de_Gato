@@ -2,7 +2,7 @@
 
 A bilingual **English ↔ Portuguese reference library**: look up English words and expressions in Portuguese, and Portuguese words in English. It is separate from the Vocabulary Trainer and its curated packs (`docs/VOCABULARY_PACKS.md`): different files, formats, sources and licences.
 
-**Status (2026-12-30): stages 1–11 done; dictionary 0.2.3 published.** Release build 0.2.3 ships 5,000 entries and 31,345 senses under `apps/client/public/content/dictionary/` (Wiktionary CC BY-SA 4.0 only; no CEFR layer, no frequency ranks). All 15 automatic gates pass; the owner chose to publish it before a fresh 150-entry review, so the stage-12 review gate remains open for expansions beyond 5,000. Stages 13–16 remain planned.
+**Dictionary 0.3.0** ships 10,000 entries and 55,541 senses under `apps/client/public/content/dictionary/`. Wiktionary provides the lexical content and Octanove provides C1/C2 assessments, both under CC BY-SA 4.0. No ranks or CEFR-J data ship. All 15 automatic gates pass. See the [phase 2 review](vocabulary-review/dictionary-phase-two-01.md) for the sample of 150 new entries and its limitations. The app supports saving individual meanings and local lookup in Reading.
 
 Done so far:
 - contracts, search functions and this document;
@@ -14,9 +14,9 @@ Done so far:
 - lexical decisions on the same entries (§16): what the source says is kept, and what cannot be read safely is listed for the owner;
 - CEFR sources, licences and a publication strategy (§17): the lexicon can be published without CEFR; CEFR-J's levels wait for a permission;
 - the last technical gaps before the first publication (§18): the link to each entry's Wiktionary page, the licence file, and pages older than the dictionary;
-- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), its first phase of 5,000 (§19), and the publication of 0.2.3.
+- a plan to grow to 15,000 entries (`docs/vocabulary-review/dictionary-expansion-plan.md`), its first phase of 5,000 (§19), and the second phase of 10,000 (0.3.0).
 
-The earlier pilots remain development builds under `tools/vocabulary-data/output/` (not committed). The id registry of the published 0.2.3 is committed at `tools/vocabulary-data/content/dictionary-ids.json`.
+The earlier pilots remain development builds under `tools/vocabulary-data/output/` (not committed). The id registry of 0.3.0 is committed at `tools/vocabulary-data/content/dictionary-ids.json`.
 
 ## 1. Scope
 
@@ -47,7 +47,7 @@ Principles:
   - a dictionary version can replace the cache wholesale;
   - the browser evicting the cache never touches learning progress;
   - the backup keeps covering progress only.
-- **Independent of the Trainer.** The Trainer is not changed. Entry ids share the packs' scheme (`en:<slug>:<part of speech>`), so a dictionary entry can point to the pack entry with the same id. Saving to My Vocabulary will copy the sense, like library words do (stage 13).
+- **Independent of the Trainer.** The Trainer is not changed. Entry ids share the packs' scheme (`en:<slug>:<part of speech>`), so a dictionary entry can point to the pack entry with the same id. Saving to My Vocabulary copies a selected sense with a versioned source reference.
 
 The contracts live in `packages/shared/src/contracts/dictionary.ts`. Search is in `packages/shared/src/domain/dictionary-search.ts`.
 
@@ -579,8 +579,8 @@ It reads a finished build and its selection and writes `quality-report.json` and
 | 10 | Ready for the first publication (§18): the link to each entry's Wiktionary page, an attribution that points to `LICENSE.txt`, an `outdated` error with a reload for a page older than the dictionary, the `schemaVersion` rule, a lexicon-only release build (0.1.4) | **Done** (no new entries; nothing published) |
 | 11 | Audit of the dump and plan for the expansion (`docs/vocabulary-review/dictionary-expansion-plan.md`) | **Done** (no data or code changed) |
 | 12 | Expansion, phase 1 (§19): a selection without CEFR-J, 5,000 entries, frequency ranks, names and contractions, Brazilian-only evidence, automatic gates, a review of 150 new entries | **Published 0.2.3:** 5,000 entries, 31,345 senses, 15/15 gates, release build; the 150-entry review found 7 serious errors (limit 4), so expansion beyond 5,000 waits for a new review |
-| 13 | Save to My Vocabulary (a `dictionary` source kind); link to the trainer's pack entry with the same id | Planned |
-| 14 | Reading: dictionary first, the AI lookup as "explain in context" | Planned |
+| 13 | Save to My Vocabulary (a `dictionary` source kind); link to the trainer's pack entry with the same id | Saving implemented. Pack cross-link pending. |
+| 14 | Reading: dictionary first, the AI lookup as "explain in context" | Implemented |
 | 15 | Download for offline use (`navigator.storage.persist()`). The app itself still needs the network to open, because there is no service worker | Planned |
 | 16 | Expansion, phases 2 and 3: 10,000 and 15,000 entries; CEFR layer; optional Tatoeba examples | Planned, after phase 1 is accepted |
 
@@ -780,7 +780,7 @@ Errors use the loader's kinds:
 
 ### The local pilot in development
 
-The only real build is a development build: its manifest lists CEFR-J 1.6 (`approved_internal`). It is served for local work only, never from `public/`:
+Development uses the public release by default. An optional local pilot lists CEFR-J 1.6 (`approved_internal`). It is served for local work only, never from `public/`:
 - **`apps/client/dev/dictionary-pilot.ts`** is a Vite plugin with `apply: 'serve'`. It does not exist in `vite build`.
   - It serves `tools/vocabulary-data/output/dictionary/pilot-04/content/dictionary/` (git-ignored) at `/__dev/dictionary-pilot/`: pilot 04 (0.1.2) since stage 9; stage 8 served pilot 03 and stages 5–7 `pilot-02-stage4`.
   - Only `manifest.json`, `LICENSE.txt` (stage 10) and the lexical files that manifest lists are served: the indexes and the entries files. **Never `cefr.json`**, never another path (no `..`, no other folder), read only.
@@ -792,7 +792,7 @@ The only real build is a development build: its manifest lists CEFR-J 1.6 (`appr
 
 To use it:
 1. Build the pilot if it is missing, with `build-dictionary` as in §9: `--version 0.1.2 --out pilot-04 --registry output/dictionary/pilot-03/ids.json` (the registry keeps the earlier pilots' ids). The pipeline writes it under `tools/vocabulary-data/output/dictionary/`.
-2. Run `npm run dev`.
+2. Set `VITE_DICTIONARY_PILOT=true` when running `npm run dev` to opt into this local build.
 3. Open `/dictionary`.
 
 Without the build, the page says no local pilot was found.
@@ -1319,6 +1319,6 @@ Build 0.2.2 (`expansion-03`, a release build from the pinned dump) has 5,000 ent
 
 ### 20.6 What is still needed before 10,000
 
-1. Review 150 new entries of 0.2.2, with a new salt, leaving out the entries already read (600, not 450: see §21).
+1. Review 150 new entries of 0.2.3, with a new salt, leaving out the entries already read (600, not 450: see §21).
 2. If that passes, confirm it on a second sample: three samples gave 2, 1 and 7 serious errors.
 3. Read, sense by sense, the translations of nouns, verbs and adjectives with many senses. The serious errors left are translations that have a Portuguese page, but for another sense.

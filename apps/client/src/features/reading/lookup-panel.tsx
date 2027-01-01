@@ -1,3 +1,4 @@
+import { ReadingDictionary } from './reading-dictionary';
 import {
   VOCABULARY_LIMITS,
   containsWords,
@@ -117,7 +118,7 @@ export function LookupPanel({
     <div className="flex flex-col gap-4">
       {!available ? (
         <Notice>
-          Looking up expressions needs a Groq API key in <code className="font-mono text-xs">apps/server/.env</code>.
+          AI explanations need a Groq API key in <code className="font-mono text-xs">apps/server/.env</code>.
         </Notice>
       ) : null}
 
@@ -155,6 +156,8 @@ export function LookupPanel({
           Find
         </Button>
       </form>
+      {current && <ReadingDictionary key={JSON.stringify([text.id, current.paragraphIndex, current.start, current.end, current.text])}
+        query={current.text} textId={text.id} sentence={sentenceAround(text.paragraphs[current.paragraphIndex] ?? '', current.start, current.end).slice(0, 600)} />}
       {queryError ? <p className="-mt-2 text-sm text-destructive">{queryError}</p> : null}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -166,7 +169,7 @@ export function LookupPanel({
         ) : (
           <Button onClick={() => current && void analyse(current)} disabled={!current || !available || (result !== null && result.selection === current)}>
             <Search aria-hidden="true" />
-            Look up in context
+            Explain in context with AI
           </Button>
         )}
         <label className="inline-flex cursor-pointer items-center gap-2 text-sm">
