@@ -67,13 +67,15 @@ REGISTER = frozenset({
 SEMANTIC = frozenset({
     "figuratively", "literally", "idiomatic", "broadly", "narrowly", "metonymically", "synecdoche", "metaphoric", "hyperbole",
     "by-extension", "in extended use", "in the broad sense", "in the narrow sense", "general", "material", "physical", "abstract",
-    "strict-sense", "specific", "natural", "extended", "mixed", "phonetic", "including",
+    "strict-sense", "specific", "natural", "extended", "mixed", "phonetic", "transcription", "including",
     "hypothetical", "reduced", "place",
 })
 
 # Words an editor put in brackets after a Portuguese translation, read one by one (stage 12): "carga (elétrica)",
 # "tomara (que)", "há muito tempo (atrás)", "à uma (hora)", "por (aqui)", "relógio de bolso (pocketwatch)".
-TRANSLATION_NOTES = frozenset({"elétrica", "que", "atrás", "hora", "aqui", "pocketwatch"})
+TRANSLATION_NOTES = frozenset({"elétrica", "que", "atrás", "hora", "aqui", "pocketwatch",
+                               "unidimensional", "alguém", "bovino", "uma", "marcha", "programa",
+                               "desordenado", "somewhat", "rainha", "-se"})
 
 # Wiktextract bookkeeping: it says how the source page is built, never something about a word. Never a label.
 META = frozenset({

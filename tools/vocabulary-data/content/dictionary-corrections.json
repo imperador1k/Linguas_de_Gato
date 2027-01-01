@@ -5868,5 +5868,25 @@
    "reason": "The greeting is used wherever English is spoken: Open English WordNet gives it with no region.",
    "finding": "review-01 #71"
   }
+ ],
+ "duplicates": [
+  {
+   "lemma": "pound",
+   "partOfSpeech": "noun",
+   "definition": "Various non-English units of measure.",
+   "labels": [],
+   "copies": 3,
+   "finding": "phase-2 duplicate definition",
+   "reason": "Keep the first occurrence and discard only empty repeats with identical labels."
+  },
+  {
+   "lemma": "tune",
+   "partOfSpeech": "verb",
+   "definition": "To adjust the frequency of a transmitter or receiver, such as on a radio or TV transmitter or receiver, so as to send or receive an electromagnetic signal through a desired frequency band or channel.",
+   "labels": [],
+   "copies": 2,
+   "finding": "phase-2 duplicate definition",
+   "reason": "Keep the first occurrence and discard only empty repeats with identical labels."
+  }
  ]
 }
