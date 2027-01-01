@@ -347,10 +347,6 @@ export function SpeakingAttemptPage() {
         </Notice>
       ) : null}
 
-      {attempt.prompt.source === 'library' && <NextSpeakingStep key={attempt.id} attempt={attempt} storage={storage} />}
-
-      <Conversation key={`conversation-${attempt.id}`} attempt={attempt} storage={storage} available={feedbackAvailable} onChange={setAttempt} />
-
       {/* Your answer first: recording (first on small screens) and transcript, then the feedback on it. */}
       <div className="flex flex-col gap-6 xl:grid xl:grid-cols-[minmax(0,1fr)_24rem] xl:items-start">
         <div className="flex min-w-0 flex-col gap-6">
@@ -486,6 +482,10 @@ export function SpeakingAttemptPage() {
           <FluencyPanel fluency={attempt.fluency} onSeek={onSeek} />
         </div>
       </div>
+
+      {attempt.prompt.source === 'library' && <NextSpeakingStep key={attempt.id} attempt={attempt} storage={storage} />}
+
+      <Conversation key={`conversation-${attempt.id}`} attempt={attempt} storage={storage} available={feedbackAvailable} onChange={setAttempt} />
 
       <ConfirmDialog
         open={confirmDelete}

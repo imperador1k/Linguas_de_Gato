@@ -1,6 +1,6 @@
 import { SPEAKING_CATEGORIES, SPEAKING_LEVELS, formatTimestamp, type SpeakingCategory, type SpeakingLevel } from '@ldg/shared';
 import { ArrowRight, PenLine, Plus, Search, Sparkles, Trash, X } from 'lucide-react';
-import { useId, useMemo, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -250,11 +250,13 @@ export function TopicsView({
 }) {
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const previewId = useId();
+  const [showAllLibrary, setShowAllLibrary] = useState(false);
   const visible = useMemo(() => filterTopics(catalogue, filters), [catalogue, filters]);
   // On desktop something is always previewed; on phones nothing is open until chosen.
   const selected = visible.find((entry) => entry.key === selectedKey) ?? (desktop ? (visible[0] ?? null) : null);
   const personal = visible.filter((entry) => entry.source === 'personal');
   const curated = visible.filter((entry) => entry.source === 'curated');
+  const libraryToShow = hasFilters(filters) || showAllLibrary ? curated : curated.slice(0, 5);
   const personalTotal = catalogue.filter((entry) => entry.source === 'personal').length;
 
   const list = (entries: TopicEntry[]) => (
@@ -312,7 +314,18 @@ export function TopicsView({
             ) : null}
             {curated.length > 0 ? (
               <Group title="Library" count={curated.length}>
-                {list(curated)}
+                {list(libraryToShow)}
+                {curated.length > 5 && !hasFilters(filters) ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="mt-2"
+                    onClick={() => setShowAllLibrary((current) => !current)}
+                  >
+                    {showAllLibrary ? 'Show fewer topics' : `Show all ${curated.length} topics`}
+                  </Button>
+                ) : null}
               </Group>
             ) : null}
           </div>

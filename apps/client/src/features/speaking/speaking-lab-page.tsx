@@ -139,22 +139,19 @@ export function SpeakingLabPage() {
         description="Chat with Milo or choose a topic below for a recorded answer with feedback."
         actions={
           storage ? (
-            <Button variant="secondary" onClick={() => openPanel()}>
-              <Plus aria-hidden="true" />
-              New topic
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link className={buttonVariants({ variant: 'secondary' })} to="/speaking/conversation">
+                <ChatCat className="size-8 shrink-0" />
+                Chat with Milo
+              </Link>
+              <Button onClick={() => openPanel()}>
+                <Plus aria-hidden="true" />
+                New topic
+              </Button>
+            </div>
           ) : null
         }
       />
-
-      <section className="mb-7 flex flex-col items-center gap-3 rounded-2xl border bg-card p-5 text-center sm:flex-row sm:gap-6 sm:text-left">
-        <ChatCat />
-        <div>
-          <h2 className="font-serif text-2xl">Talk with Milo</h2>
-          <p className="mb-4 mt-1 text-sm text-muted-foreground">Pick a scene from A1 to C2. Speak or type and listen to each reply.</p>
-          <Link className={buttonVariants()} to="/speaking/conversation">Start a conversation</Link>
-        </div>
-      </section>
 
       {storage?.fallbackReason ? <Notice className="mb-6">{storage.fallbackReason.message} Attempts will last until you close this tab.</Notice> : null}
       {ready && !capabilities.data.feedback.available ? (

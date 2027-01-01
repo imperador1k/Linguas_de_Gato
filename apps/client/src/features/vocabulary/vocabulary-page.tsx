@@ -24,12 +24,12 @@ import {
   type VocabularyPracticeSet,
   type VocabularyQuestionType,
 } from '@ldg/shared';
-import { ArrowRight, BookA, Dumbbell, Eye, Library, LoaderCircle, Plus, Sparkles, Trash } from 'lucide-react';
+import { ArrowRight, Dumbbell, Eye, Library, LoaderCircle, Plus, Sparkles, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { CheckGroup, SELECT_CLASS } from '@/components/ui/choice-group';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -435,18 +435,13 @@ export function VocabularyPage() {
                 icon={Library}
                 title="Start your collection"
                 action={
-                  <div className="flex flex-wrap gap-2">
-                    <Link to="/dictionary" className={buttonVariants()}>
-                      <BookA aria-hidden />Find a word
-                    </Link>
-                    <Button variant="secondary" onClick={() => setAdding((current) => ({ open: true, key: current.key + 1, dirty: false }))}>
-                      <Plus aria-hidden />Add manually
-                    </Button>
-                    <Button variant="secondary" onClick={() => setView('library')}>Browse packs</Button>
-                  </div>
+                  <Button onClick={() => setAdding((current) => ({ open: true, key: current.key + 1, dirty: false }))}>
+                    <Plus aria-hidden="true" />
+                    Add a word
+                  </Button>
                 }
               >
-                Find a word in the dictionary and save the meaning you want to practise. For a ready-made set, open Library.
+                Save a meaning from Dictionary, or start with a ready-made pack in Library.
               </EmptyState>
             ) : view === 'collection' ? (
               <>

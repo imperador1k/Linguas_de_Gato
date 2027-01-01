@@ -1,6 +1,6 @@
-export function ChatCat({ talking, listening }: { talking?: boolean; listening?: boolean }) {
+export function ChatCat({ talking, listening, className = 'size-24 shrink-0 sm:size-32' }: { talking?: boolean; listening?: boolean; className?: string }) {
   return (
-    <svg viewBox="0 0 160 160" aria-hidden="true" className="size-24 shrink-0 sm:size-32">
+    <svg viewBox="0 0 160 160" aria-hidden="true" className={className}>
       <circle cx="80" cy="82" r="73" fill="currentColor" className="text-brand" opacity=".13" />
       <g stroke="#402a25" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M37 83 C6 0 149 0 124 83" fill="none" strokeWidth="9" />

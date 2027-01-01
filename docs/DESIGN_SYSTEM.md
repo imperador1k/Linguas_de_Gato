@@ -110,9 +110,13 @@ Every learning hub (Listening, Reading, Speaking, Writing, Grammar, Vocabulary) 
 5. `HelpDisclosure` at the bottom.
 6. Creation happens in the shared `SidePanel`: source → settings → preview → generate or save. AI is called only on *Generate*; generated tasks and topics can be regenerated and edited before *Save*; a running request or an unsaved preview makes the panel ask before discarding, and a running request blocks closing until it is cancelled.
 
+Long libraries may reveal an initial batch with an explicit *Show all* control. Search and filters must still expose every matching item; no result may be hidden without a clear way to reveal it.
+
 ### Feedback pages (M7.3)
 
 Order: the learner's work (recording and transcript, or the submitted text) → inline marks → *Focus on first* / *Work on next* priorities → task achievement → the one corrections list (errors and suggestions labelled differently) → per-dimension notes folded in a `<details>` → targeted exercises. No numeric scores beyond what the record supports; levels are labelled as practice guidance.
+
+Optional repeat, compare and conversation-continuation actions follow the learner's work and feedback; they never precede the evidence being reviewed.
 
 ### Copy (M7.3)
 
