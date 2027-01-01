@@ -1,3 +1,4 @@
+import { CATEGORY_INFO } from '@ldg/shared';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { ArrowRight, Check, Clock3, Pause, Play, SkipForward } from 'lucide-react';
@@ -6,6 +7,7 @@ import { queue, useStudy } from '../guided/study';
 import { buildSteps, dayKey, finish, planSchema, remaining, type Context, type Plan, type Step } from './planner';
 
 const prompts: Record<Step['kind'], [string, string]> = {
+  targeted: ['Treino personalizado', 'Pratica a dificuldade que apareceu em vários trabalhos.'],
   learn: ['Prática guiada', 'Ouve uma frase, repete e escreve sem olhar.'],
   recall: ['Frases para rever', 'Tenta recordar a frase antes de veres o exemplo.'],
   review: ['Vocabulário em revisão', 'Recorda o significado antes de virar cada cartão.'],
@@ -103,7 +105,28 @@ function Timer({ plan }: { plan: Plan }) {
     </Button>
   );
 }
+function title(step: Step) {
+  return step.evidence ? 'Treino · ' + CATEGORY_INFO[step.evidence.category].label : prompts[step.kind][0];
+}
+function reason(step: Step) {
+  if (step.evidence) {
+    const { errors, sources, focus } = step.evidence;
+    return (focus ? 'My Focus · ' : '') + errors + ' erros em ' + sources + ' trabalhos.';
+  }
+  if (step.weeklyCount !== undefined)
+    return step.weeklyCount === 0
+      ? 'Sem atividade registada nos últimos 7 dias.'
+      : 'Nos últimos 7 dias, praticaste menos esta competência.';
+  return null;
+}
 function instruction(step: Step, level?: Context['level']) {
+  if (step.evidence) {
+    if (step.path.includes('?practise=') && !step.path.startsWith('/vocabulary'))
+      return 'Gera um exercício sobre este tema e tenta responder sem pistas.';
+    if (step.path.startsWith('/listening')) return 'Ouve novamente a passagem e verifica o que te escapou.';
+    if (step.path.startsWith('/reading')) return 'Relê o texto e procura a frase que justifica cada resposta.';
+    return 'Escolhe as expressões mais difíceis e pratica-as em contexto.';
+  }
   if (step.kind === 'chat') {
     if (!level || level === 'Pre-A1' || level === 'A1')
       return 'Diz “Hello!” ao Milo. Usa a lâmpada se precisares de ajuda.';
@@ -145,8 +168,12 @@ export function SessionBar() {
         <Link to="/" className="text-sm underline">
           Plano de hoje
         </Link>
-        <Link to={step.path} className={buttonVariants({ size: 'sm' })} onClick={() => start(plan, step)}>
-          Seguinte · {prompts[step.kind][0]} <ArrowRight />
+        <Link
+          to={step.path}
+          className={buttonVariants({ size: 'sm', className: 'h-auto max-w-full whitespace-normal py-2' })}
+          onClick={() => start(plan, step)}
+        >
+          Seguinte · {title(step)} <ArrowRight />
         </Link>
       </div>
     );
@@ -160,7 +187,7 @@ export function SessionBar() {
           Plano de hoje
         </Link>
         <h2 className="font-semibold">
-          {prompts[step.kind][0]} · {step.minutes} min
+          {title(step)} · {step.minutes} min
         </h2>
         <p className="text-sm">{instruction(step, course?.level)}</p>
       </div>
@@ -189,15 +216,17 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
   }, [day]);
   const minutes = Number(budget);
   const valid = Number.isInteger(minutes) && minutes > 0 && minutes <= 60;
+  const previous = plan?.steps.filter((s) => s.result) ?? [];
   const proposal = valid
     ? buildSteps(minutes, {
         ...context,
+        covered: previous,
         level: course?.level,
         weekday: new Date().getDay(),
         recall: !!course && queue(language, course, Date.now()).ready > 0,
       })
     : [];
-  const previous = plan?.steps.filter((s) => s.result) ?? [];
+
   const choosing = !plan || editing;
   const steps = choosing ? proposal : plan.steps;
   const current = steps.find((s) => !s.result);
@@ -288,9 +317,10 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
               </span>
               <div className="min-w-0 flex-1">
                 <span className={s === current ? 'font-semibold' : 'text-sm'}>
-                  {prompts[s.kind][0]}
+                  {title(s)}
                   {s.result === 'skip' ? ' · saltado' : ''}
                 </span>
+                {reason(s) && <p className="mt-1 text-sm text-muted-foreground">{reason(s)}</p>}
                 {s === current && (
                   <p className="mt-1 text-sm text-muted-foreground">{instruction(s, course?.level)}</p>
                 )}

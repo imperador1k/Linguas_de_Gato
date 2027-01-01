@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { STUDY_LEVELS } from '@ldg/shared';
-import { buildSteps, dayKey, finish, remaining, planSchema, type Context, type Plan } from './planner';
+import {
+  dailyTargets,
+  buildSteps,
+  dayKey,
+  finish,
+  remaining,
+  planSchema,
+  type Context,
+  type Plan,
+} from './planner';
 
 const context: Context = { level: 'C1', review: 0, train: 0, goals: 0, recall: false, work: [], weekday: 0 };
 describe('daily plan', () => {
@@ -57,5 +66,49 @@ describe('daily plan', () => {
       false,
     );
     expect(dayKey(new Date(2027, 0, 1, 23, 59))).not.toEqual(dayKey(new Date(2027, 0, 2)));
+  });
+});
+
+describe('adaptive blocks', () => {
+  const active = [
+    { category: 'prepositions', preliminary: false, action: { type: 'train', category: 'prepositions' } },
+    {
+      category: 'reading_inference',
+      preliminary: false,
+      action: { type: 'open', path: '/reading/texts/example', label: 'Read' },
+    },
+  ] as const;
+  const insights = [
+    { category: 'prepositions', status: 'recurring', errors: 6, sources: 3 },
+    { category: 'reading_inference', status: 'recurring', errors: 4, sources: 2 },
+  ] as const;
+  const targets = dailyTargets(active, insights, ['reading_inference']);
+  it('only considers active recurring patterns and prefers a matching personal focus', () => {
+    expect(dailyTargets([], insights, [])).toEqual([]);
+    expect(dailyTargets(active, [{ ...insights[0], status: 'improving' }], [])).toEqual([]);
+    expect(dailyTargets([{ ...active[0], preliminary: true }], insights, [])).toEqual([]);
+    expect(
+      dailyTargets([{ ...active[1], action: { ...active[1].action, path: '//other.site' } }], insights, []),
+    ).toEqual([]);
+    expect(targets[0]?.path).toBe('/reading/texts/example');
+    expect(targets[1]?.path).toBe('/grammar?practise=prepositions');
+  });
+  it('preserves reviews, avoids repeating a skipped topic and leaves beginners on supported tasks', () => {
+    const first = buildSteps(15, { ...context, targets, recall: true });
+    expect(first.map((s) => s.kind)).toEqual(['recall', 'targeted', 'chat']);
+    const covered = first.map((s) => ({ ...s, result: 'skip' as const }));
+    expect(buildSteps(5, { ...context, targets, covered })[0]?.evidence?.category).toBe('prepositions');
+    expect(buildSteps(15, { ...context, targets, level: 'A2' }).some((s) => s.evidence)).toBe(false);
+    expect(buildSteps(3, { ...context, targets })[0]?.kind).toBe('learn');
+  });
+  it('fills remaining time from less practised skills and keeps the selected budget', () => {
+    const week = { listening: 4, reading: 3, writing: 0 };
+    expect(buildSteps(30, { ...context, week }).at(-1)).toMatchObject({ kind: 'write', weeklyCount: 0 });
+    for (let n = 1; n <= 60; n++) {
+      const steps = buildSteps(n, { ...context, week, targets, goals: 1, review: 3 });
+      expect(steps.reduce((a, s) => a + s.minutes, 0)).toBe(n);
+      expect(steps.filter((s) => s.evidence).length).toBeLessThanOrEqual(1);
+      expect(planSchema.safeParse({ date: '2027-1-1', language: 'en', steps }).success).toBe(true);
+    }
   });
 });

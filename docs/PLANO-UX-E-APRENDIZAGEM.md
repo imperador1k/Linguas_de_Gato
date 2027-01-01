@@ -8,6 +8,14 @@ No **Today**, experimentar o plano sugerido de 15 minutos ou escolher entre 1 e 
 
 Cada bloco tem um temporizador que continua em segundo plano até ser pausado. **Concluir bloco** regista a tua confirmação. O fim do tempo e **Saltar bloco** não contam como conclusão. Volta ao Today para ajustar os minutos restantes. O plano diário fica neste navegador, fora do backup, e é renovado com a mudança de dia local. Os exercícios continuam a guardar os seus próprios resultados.
 
+### Como o Today escolhe um treino
+
+Depois das revisões, se ainda houver pelo menos cinco minutos e o perfil estiver entre B1 e C2, o plano pode incluir um treino dirigido. O motor procura dificuldades recorrentes nas recomendações ativas. São precisos pelo menos quatro erros em dois ou mais trabalhos e um erro nos últimos 60 dias. Uma área que já aparece como estando a melhorar fica de fora. As áreas de **My Focus** têm prioridade entre os padrões elegíveis.
+
+O cartão mostra o tema, o número de erros e o número de trabalhos. Abre o gerador com o tema escolhido ou o material de leitura, escuta ou vocabulário relevante. A geração continua a depender da tua confirmação. O plano guarda apenas o destino, a categoria, contagens e a indicação de foco, sem exemplos das respostas. Ao ajustar o plano, temas concluídos ou saltados nesse dia ficam de fora do novo treino dirigido.
+
+Quando sobra tempo para leitura, escrita ou escuta, o plano favorece os módulos com menos atividades registadas nos últimos sete dias, evitando repetir módulos já incluídos. Em caso de empate, a ordem roda com o dia da semana. A contagem mede atividade registada e não permite inferir fluência.
+
 ## Meta desta etapa · uma semana de prática
 
 Em **Today → Escolher nível**, selecionar o ponto de partida e o objetivo. Para experimentar C1 → C2, usar uma frase diferente em cada um dos três primeiros dias. Ouvir, repetir, escrever sem olhar e usar a expressão numa situação nova com o Milo. No sétimo dia, tentar manter uma conversa de dois minutos sobre outro tema e usar duas das expressões sem consultar exemplos. Em Pré-A1, a meta inicial é cumprimentar, apresentar-se e agradecer sem ler. A autoavaliação pode ser alterada em **Settings → Profile**.

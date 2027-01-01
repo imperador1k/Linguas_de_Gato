@@ -1,7 +1,17 @@
-import { type StudyLevel, type WorkItem, languageCodeSchema } from '@ldg/shared';
+import { practisePath } from '../personalized-training/practise-links';
+import {
+  LEARNING_CATEGORIES,
+  type CategoryInsight,
+  type LearningCategory,
+  type Recommendation,
+  type StudyLevel,
+  type WorkItem,
+  languageCodeSchema,
+} from '@ldg/shared';
 import { z } from 'zod';
 
 const activity = z.enum([
+  'targeted',
   'learn',
   'recall',
   'review',
@@ -14,7 +24,15 @@ const activity = z.enum([
   'write',
   'repeat',
 ]);
+const evidence = z.object({
+  category: z.enum(LEARNING_CATEGORIES),
+  errors: z.number().int().positive(),
+  sources: z.number().int().positive(),
+  focus: z.boolean(),
+});
 const step = z.object({
+  evidence: evidence.optional(),
+  weeklyCount: z.number().int().nonnegative().optional(),
   kind: activity,
   minutes: z.number().int().min(1).max(60),
   path: z
@@ -44,6 +62,39 @@ export interface Context {
   goals: number;
   work: readonly WorkItem[];
   weekday: number;
+  week?: Record<'reading' | 'writing' | 'listening', number>;
+  targets?: readonly Target[];
+  covered?: readonly Step[];
+}
+
+type Target = { path: string; evidence: z.infer<typeof evidence> };
+
+// Preserve the engine's ranking within each group. Never persist examples or source titles.
+export function dailyTargets(
+  active: readonly Pick<Recommendation, 'action' | 'category' | 'preliminary'>[],
+  insights: readonly Pick<CategoryInsight, 'category' | 'status' | 'errors' | 'sources'>[],
+  focus: readonly LearningCategory[],
+): Target[] {
+  const targets: Target[] = [];
+  for (const rec of active) {
+    const category = rec.category;
+    if (!category || rec.preliminary) continue;
+    const insight = insights.find((i) => i.category === category && i.status === 'recurring');
+    if (!insight) continue;
+    const path = rec.action.type === 'train' ? practisePath(category) : rec.action.path;
+    if (
+      !path ||
+      path === '/vocabulary/review' ||
+      path === '/vocabulary?train=due' ||
+      !step.shape.path.safeParse(path).success
+    )
+      continue;
+    targets.push({
+      path,
+      evidence: { category, errors: insight.errors, sources: insight.sources, focus: focus.includes(category) },
+    });
+  }
+  return targets.sort((a, b) => Number(b.evidence.focus) - Number(a.evidence.focus));
 }
 
 export function dayKey(date: Date) {
@@ -66,16 +117,33 @@ export function buildSteps(minutes: number, context: Context): Step[] {
   if (!context.level || context.recall) add(context.recall ? 'recall' : 'learn', '/practice', 5);
   if (context.review) add('review', '/vocabulary/review', Math.min(5, Math.max(2, context.review)));
   if (context.train) add('train', '/vocabulary?train=due', 5);
+  const target = context.targets?.find(
+    (t) => !context.covered?.some((s) => s.evidence?.category === t.evidence.category),
+  );
+  if (!novice && target && left >= 5) {
+    add('targeted', target.path, left >= 15 ? 10 : 5);
+    steps[steps.length - 1]!.evidence = target.evidence;
+  }
   if (context.goals) add('goal', '/speaking/conversation', 10);
-  if (resume && !novice && left >= 5) add('resume', resume.path, 10);
+  if (resume && !novice && left >= 5 && !steps.some((s) => s.kind === 'targeted')) add('resume', resume.path, 10);
   if (!steps.length || (novice && !steps.some((s) => s.path === '/practice'))) add('learn', '/practice', 5);
   if (novice && left > 12) add('repeat', '/practice', Math.min(10, left - 10));
   if (!context.goals) add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
   if (!novice) {
-    const rotation = ['listen', 'read', 'write'] as const;
-    for (let i = 0; i < rotation.length; i++) {
-      const kind = rotation[(context.weekday + i) % rotation.length]!;
-      add(kind, { listen: '/listening/watch', read: '/reading', write: '/writing' }[kind], 15);
+    const skills = [
+      { kind: 'listen', path: '/listening/watch', count: context.week?.listening ?? 0 },
+      { kind: 'read', path: '/reading', count: context.week?.reading ?? 0 },
+      { kind: 'write', path: '/writing', count: context.week?.writing ?? 0 },
+    ] as const;
+    const offset = context.weekday % skills.length;
+    const rotation = [...skills.slice(offset), ...skills.slice(0, offset)];
+    const used = (path: string) =>
+      [...(context.covered ?? []), ...steps].some((s) => s.path.split(/[/?]/)[1] === path.split('/')[1]);
+    rotation.sort((a, b) => Number(used(a.path)) - Number(used(b.path)) || a.count - b.count);
+    for (const skill of rotation) {
+      if (!left) break;
+      add(skill.kind, skill.path, 15);
+      if (skills.some((s) => s.count > skill.count)) steps[steps.length - 1]!.weeklyCount = skill.count;
     }
   }
   while (left) {

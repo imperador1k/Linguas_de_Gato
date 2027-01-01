@@ -1,3 +1,5 @@
+import { dailyTargets } from '@/features/daily/planner';
+import { useLearningFocus } from '@/features/progress/learning-focus';
 import { DailyPlan } from '@/features/daily/daily-plan';
 import { queue, useStudy } from '@/features/guided/study';
 import { computeMetrics, dueEntries, entriesDueForPractice, nextFacetDueAt, rangeFor, todayWork, type LearningModule as ModuleId, type Recommendation, type WorkItem, type WorkStatus } from '@ldg/shared';
@@ -402,6 +404,7 @@ function formatToday(now: number): string {
 
 export function DashboardPage() {
   const { state, derived } = useLearningEngine();
+  const { focus } = useLearningFocus();
 
   const today = useMemo(() => {
     if (state.phase !== 'ready' || !derived) return null;
@@ -417,6 +420,7 @@ export function DashboardPage() {
     ].filter((at) => at > now && Number.isFinite(at));
     return {
       now,
+      targets: dailyTargets(derived.recommendations.active, derived.insights, focus.categories),
       work,
       week: computeMetrics(snapshot, rangeFor('7d', now)),
       // Due reviews have their own section, so they are not repeated as a recommendation.
@@ -431,7 +435,7 @@ export function DashboardPage() {
       vocabularyTotal: snapshot.vocabularyEntries.length,
       empty: work.continueItems.length === 0 && work.activity.length === 0 && snapshot.vocabularyEntries.length === 0,
     };
-  }, [state, derived]);
+  }, [state, derived, focus]);
 
   const reviewsFirst = today && today.work.continueItems.length === 0 && today.due.length + today.practiceDue.length > 0;
   const reviews = today && (
@@ -453,7 +457,16 @@ export function DashboardPage() {
     <>
       <PageHeader eyebrow={formatToday(now)} title={greeting(now)} description={description} />
       <ServerNotice />
-      {state.phase !== "loading" && <DailyPlan context={{ review: today?.due.length ?? 0, train: today?.practiceDue.length ?? 0, goals: today?.miloDue ?? 0, work: today?.work.continueItems ?? [] }} />}
+      {state.phase !== 'loading' && (
+        <DailyPlan context={{
+          review: today?.due.length ?? 0,
+          train: today?.practiceDue.length ?? 0,
+          goals: today?.miloDue ?? 0,
+          work: today?.work.continueItems ?? [],
+          targets: today?.targets,
+          week: today?.week.eventsByModule,
+        }} />
+      )}
       {today && today.miloDue > 0 && (
         <Link to="/speaking/conversation" className="mb-5 flex items-center justify-between gap-2 rounded-xl bg-brand-subtle p-4 font-medium">
           Practise with Milo · {plural(today.miloDue, 'goal')} due <ArrowRight aria-hidden />
