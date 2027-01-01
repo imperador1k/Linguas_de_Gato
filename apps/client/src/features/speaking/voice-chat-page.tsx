@@ -1,3 +1,5 @@
+import { CoachingSuggestion } from './coaching';
+import type { MiloTarget } from '@ldg/shared';
 import { speakingLevel } from '@/features/guided/study';
 import { MemorySuggestions, PersonalSettings, sharedFacts, usePersonalMemory } from './personal-memory';
 import { GoalPicker } from './milo-goals';
@@ -33,6 +35,7 @@ export function VoiceChatPage() {
   useEffect(() => {
     if (location.state?.cinemaDraft !== undefined || location.state?.practicePhrase !== undefined) void navigate(location.pathname + location.search, { replace: true, state: null });
   }, [location, navigate]);
+  const [coaching, setCoaching] = useState<MiloTarget | null>(null);
   const [goal, setGoal] = useState<SavedGoal | null>(null);
   const [active, setActive] = useState(false);
   return (
@@ -63,18 +66,20 @@ export function VoiceChatPage() {
           {scene === 'cinema' && cinemaDraft && <p className="text-sm break-words">Your draft · {cinemaDraft}</p>}
           <PersonalSettings memory={memory} />
           {practicePhrase && <p className="text-sm">From guided practice · {practicePhrase}</p>}
+          {scene === 'friends' && !practicePhrase && level !== 'A1' && level !== 'A2' &&
+            <CoachingSuggestion level={level} start={selected => { setCoaching(selected); setActive(true); }} />}
           <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
           <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. Saved memories are included only when both memory switches are on. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat practicePhrase={goal ? '' : practicePhrase} initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setPracticePhrase(''); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
+      ) : <Chat coaching={coaching} practicePhrase={goal ? '' : practicePhrase} initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setCoaching(null); setPracticePhrase(''); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
     </div>
   );
 }
 
-function Chat({ scene, level, end, goal, memory, initialDraft, practicePhrase }: Setup & { practicePhrase: string; initialDraft: string; memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
+function Chat({ coaching, scene, level, end, goal, memory, initialDraft, practicePhrase }: Setup & { coaching: MiloTarget | null; practicePhrase: string; initialDraft: string; memory: ReturnType<typeof usePersonalMemory>; end: () => void; goal: SavedGoal | null }) {
   const [next, setNext] = useState<number | null>(null);
-  const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : undefined;
+  const target = goal && !next ? { kind: goal.kind, focus: goal.focus } : coaching ?? undefined;
   const [history, setHistory] = useState<CallRequest['history']>([]);
   const [draft, setDraft] = useState(initialDraft);
   const [recordingMode, setRecordingMode] = useState(false);
@@ -99,7 +104,7 @@ function Chat({ scene, level, end, goal, memory, initialDraft, practicePhrase }:
   const error = [job.state, hintJob.state, reviewJob.state].find(state => state.phase === 'failed');
   const partner = CALL_SCENES[scene];
   const last = history.at(-1);
-  const opening = conversationOpening(scene, level);
+  const opening = conversationOpening(scene, level, goal ?? coaching ?? undefined);
   const reply = last?.reply ?? opening;
   const speed = slow ? 0.75 : 1;
   const tooLong = draft.length > CALL_MESSAGE_LENGTH;
@@ -215,7 +220,7 @@ function Chat({ scene, level, end, goal, memory, initialDraft, practicePhrase }:
   }
 
   if (reviewing && review) {
-    return <MiloReview level={level} goal={goal} next={next} onSaved={setNext} review={review} count={Math.min(history.length, CALL_HISTORY)} finish={end}
+    return <MiloReview coaching={coaching} level={level} goal={goal} next={next} onSaved={setNext} review={review} count={Math.min(history.length, CALL_HISTORY)} finish={end}
       listen={voice.canPlay ? text => voice.play(text, speed) : undefined}
       resume={practise => {
         voice.silence();

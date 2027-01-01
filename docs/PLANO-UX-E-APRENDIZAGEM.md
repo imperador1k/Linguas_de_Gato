@@ -16,6 +16,16 @@ O cartão mostra o tema, o número de erros e o número de trabalhos. Abre o ger
 
 Quando sobra tempo para leitura, escrita ou escuta, o plano favorece os módulos com menos atividades registadas nos últimos sete dias, evitando repetir módulos já incluídos. Em caso de empate, a ordem roda com o dia da semana. A contagem mede atividade registada e não permite inferir fluência.
 
+### Da gramática à conversa
+
+Em **Speaking → Conversation practice → Free chat**, do B1 ao C2, o Milo pode sugerir uma conversa com base num padrão gramatical recorrente. As mesmas recomendações ativas do Today e as prioridades de My Focus determinam o tema. Há 15 temas com perguntas diferentes para B1–B2 e C1–C2. Se não existir um padrão elegível, a sugestão não aparece.
+
+1. Escolher **Start with this topic** para praticar a estrutura na situação apresentada. **Start conversation** mantém a conversa livre. A sugestão não interfere com cenas específicas ou frases vindas da prática guiada.
+2. Em **Review with Milo**, procurar a citação que justifica a avaliação. O servidor só aceita uma tentativa cuja citação aparece nas respostas recentes. A correção gramatical continua a ser uma apreciação da IA.
+3. Em **Remember for next time**, confirmar a expressão e o objetivo para os guardar em My Vocabulary. Um novo objetivo volta para revisão ao fim de três dias. É possível retomar em **Saved goals** ou removê-lo.
+
+A seleção ocorre no dispositivo. Dos dados usados para a sugestão, só o nome do tema acompanha as mensagens e a revisão. As memórias pessoais continuam a ter controlos separados. A conversa não altera automaticamente o nível ou o histórico de erros.
+
 ## Meta desta etapa · uma semana de prática
 
 Em **Today → Escolher nível**, selecionar o ponto de partida e o objetivo. Para experimentar C1 → C2, usar uma frase diferente em cada um dos três primeiros dias. Ouvir, repetir, escrever sem olhar e usar a expressão numa situação nova com o Milo. No sétimo dia, tentar manter uma conversa de dois minutos sobre outro tema e usar duas das expressões sem consultar exemplos. Em Pré-A1, a meta inicial é cumprimentar, apresentar-se e agradecer sem ler. A autoavaliação pode ser alterada em **Settings → Profile**.

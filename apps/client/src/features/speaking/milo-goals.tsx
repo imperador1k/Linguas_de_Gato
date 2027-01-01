@@ -56,13 +56,13 @@ export function GoalPicker({ start }: { start: (goal: SavedGoal) => void }) {
   );
 }
 
-export function RememberGoal({ review }: { review: CallReview }) {
+export function RememberGoal({ review, suggestedGrammar }: { review: CallReview; suggestedGrammar?: string }) {
   const storage = vocabularyStorage.use();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState('');
   const [error, setError] = useState('');
-  const grammar = review.notes.find(note => note.kind === 'correction' && note.grammar)?.grammar;
-  const [useGrammar, setUseGrammar] = useState(false);
+  const grammar = suggestedGrammar ?? review.notes.find(note => note.kind === 'correction' && note.grammar)?.grammar;
+  const [useGrammar, setUseGrammar] = useState(Boolean(suggestedGrammar));
   const target: MiloTarget = useGrammar && grammar ? { kind: 'grammar', focus: grammar } : { kind: 'phrase', focus: review.phrase };
   if (!storage) return null;
   if (!storage.persistent) return <Notice>Saving goals needs local storage.</Notice>;
@@ -74,7 +74,7 @@ export function RememberGoal({ review }: { review: CallReview }) {
         <p>Save the expression, translation and example in My Vocabulary on this device. New goals return in three days. No chat or audio is saved.</p>
         {grammar && <label className="flex items-start gap-2">
           <input type="checkbox" className="mt-1" checked={useGrammar} disabled={saving} onChange={event => setUseGrammar(event.target.checked)} />
-          Focus on grammar instead · {grammar}
+          Use this grammar goal · {grammar}
         </label>}
         <p>Goal · <strong>{target.focus}</strong></p>
         <Button className="justify-self-start" variant="secondary" disabled={saving} onClick={async () => {

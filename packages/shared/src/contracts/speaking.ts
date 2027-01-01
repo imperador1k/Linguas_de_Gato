@@ -1,3 +1,4 @@
+import { coachingQuestion } from '../learning/coaching.js';
 import { z } from 'zod';
 import { languageCodeSchema } from '../domain/languages.js';
 import { MILO_MEMORY_LIMITS } from './milo-memory.js';
@@ -381,7 +382,11 @@ export const CALL_SCENES = {
   interview: { title: 'Job interview', role: 'hiring manager', opening: 'Thanks for joining us. Could you tell me about a project you enjoyed working on?' },
   debate: { title: 'Remote work debate', role: 'colleague who prefers the office', opening: 'I miss working together in person. How would you feel about coming back to the office?' },
 } as const;
-export function conversationOpening(scene: keyof typeof CALL_SCENES, level: CallRequest['level']): string {
+export function conversationOpening(scene: keyof typeof CALL_SCENES, level: CallRequest['level'], target?: MiloTarget): string {
+  if (scene === 'friends' && level !== 'A1' && level !== 'A2' && target?.kind === 'grammar') {
+    const question = coachingQuestion(target.focus, level === 'C1' || level === 'C2');
+    if (question) return question;
+  }
   if (level !== 'A1' && level !== 'A2') return CALL_SCENES[scene].opening;
   return {
     friends: 'Hi! How are you today?',

@@ -47,3 +47,4 @@ export * from './learning/index.js';
 export * from './contracts/system.js';
 export * from './contracts/transcription.js';
 export * from './contracts/study.js';
+export * from './learning/coaching.js';
