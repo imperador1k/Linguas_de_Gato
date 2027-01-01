@@ -255,7 +255,7 @@ export function DictionaryPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader eyebrow="Language" title="Dictionary" description="Look up English words and expressions, or Portuguese ones in English: meanings, translations, pronunciation and examples." className="mb-0 sm:mb-0" />
+      <PageHeader eyebrow="Language" title="Dictionary" description="Find a meaning, save it or practise saying it." className="mb-0 sm:mb-0" />
 
       {import.meta.env.DEV && manifest && !manifest.release ? (
         <Notice>{DEV_BUILD_NOTICE}</Notice>
@@ -325,6 +325,14 @@ export function DictionaryPage() {
                 ) : null}
               </form>
 
+              {index && !trimmed && !level && !entryOpen && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm text-muted-foreground">Try</span>
+                  {(direction === 'en-pt' ? ['book', 'gloss over', 'nuance'] : ['livro', 'encobrir', 'matiz']).map(word => (
+                    <Button key={word} variant="secondary" size="sm" onClick={() => { changeQuery(word); inputRef.current?.focus(); }}>{word}</Button>
+                  ))}
+                </div>
+              )}
               <p id={statusId} role="status" className="min-h-5 text-sm text-muted-foreground">
                 {!index && indexState.status !== 'error' ? 'Loading the dictionary…' : index && trimmed ? resultSummary(trimmed, results.length) : browse && found ? `${results.length} entries · Octanove` : null}
               </p>

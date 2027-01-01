@@ -11,6 +11,14 @@ import { cn } from '@/lib/utils';
 import { OverviewSection } from './overview-section';
 import { useLearningEngine } from './use-learning-engine';
 
+const GUIDES: Record<ProgressSection, string> = {
+  overview: 'Choose a period to see your study time and results.',
+  skills: 'See which skills you practised and where you need more evidence.',
+  mistakes: 'Find recurring mistakes and review examples from your own work.',
+  recommendations: 'Pick a next step based on your recent practice.',
+  training: 'Revisit exercises built around your recurring mistakes.',
+};
+
 /** Overview, Skills and Mistakes are in the main navigation; the other two are reached from here and from recommendations. */
 const SECTIONS: ReadonlyArray<{ id: ProgressSection; label: string; path: string }> = [
   { id: 'overview', label: 'Overview', path: '/progress' },
@@ -73,9 +81,9 @@ export function ProgressPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Your progress" title={section === 'overview' ? 'Progress' : activeLabel} description="What you have practised and which mistakes keep coming back, with the evidence behind every figure. No points, no streaks, no invented scores." />
+      <PageHeader eyebrow="Your progress" title={activeLabel} description={GUIDES[section]} />
       <nav aria-label="Progress sections" className="mb-8">
-        <ul className="-mx-1 flex gap-0.5 overflow-x-auto overflow-y-hidden border-b px-1 sm:gap-1">
+        <ul className="flex flex-wrap gap-1 border-b pb-2">
           {SECTIONS.map((candidate) => (
             <li key={candidate.id} className="shrink-0">
               <NavLink
@@ -83,8 +91,8 @@ export function ProgressPage() {
                 end
                 className={({ isActive }) =>
                   cn(
-                    '-mb-px inline-flex h-11 items-center border-b-2 px-2.5 text-sm whitespace-nowrap transition-colors duration-150 sm:px-3',
-                    isActive ? 'border-foreground font-medium text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
+                    'inline-flex h-10 items-center rounded-lg border px-2.5 text-sm whitespace-nowrap transition-colors duration-150 sm:px-3',
+                    isActive ? 'border-brand/40 bg-brand-subtle font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:bg-accent hover:text-foreground',
                   )
                 }
               >

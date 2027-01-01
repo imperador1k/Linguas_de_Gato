@@ -1,3 +1,6 @@
+import { Link } from 'react-router';
+import { buttonVariants } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { METRIC_DEFINITIONS, RANGE_PRESETS, activitySeries, computeMetrics, rangeFor, type LearningSnapshot, type RangePreset } from '@ldg/shared';
 import { useMemo, type ReactNode } from 'react';
 import { SectionHeading } from '@/components/layout/page-header';
@@ -34,16 +37,8 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
   const totalDays = range.from === null ? null : Math.round((range.to - range.from) / 86_400_000);
   const weekly = series.length > 1 && (series[1]?.start ?? 0) - (series[0]?.start ?? 0) > 2 * 86_400_000;
 
-  return (
-    <div className="flex flex-col gap-8">
-      <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />
-
-      {metrics.events === 0 ? (
-        <p className="rounded-lg border border-dashed px-4 py-6 text-sm text-muted-foreground">
-          No practice recorded {preset === 'all' ? 'yet' : `in the last ${RANGE_LABELS[preset]}`}. Figures appear here as you complete dictation, exercises, recordings, texts and reviews.
-        </p>
-      ) : null}
-
+  const measurements = (
+    <div className="grid gap-8">
       <section aria-labelledby="overview-activity" className="flex flex-col gap-3">
         <SectionHeading id="overview-activity" className="mb-0">
           Activity
@@ -132,6 +127,29 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
         </div>
         <p className="text-xs text-muted-foreground">There is no combined score and no CEFR level here: these figures describe your practice, they do not certify a level.</p>
       </section>
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col gap-8">
+      <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />
+
+      {metrics.events === 0 ? (
+        <EmptyState title={preset === 'all' ? 'Start tracking your practice' : `No activity in the last ${RANGE_LABELS[preset]}`}
+          action={<div className="flex flex-wrap gap-2">
+            <Link to="/reading" className={buttonVariants()}>Start reading</Link>
+            {preset !== 'all' && <button type="button" className={buttonVariants({ variant: 'secondary' })} onClick={() => onPreset('all')}>Show all time</button>}
+          </div>}>
+          Finish a text, check an exercise or complete a review to see your results here.
+        </EmptyState>
+      ) : null}
+
+      {metrics.events > 0 ? measurements : (
+        <details>
+          <summary className="mb-4 cursor-pointer font-semibold text-brand">See what is measured</summary>
+          {measurements}
+        </details>
+      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { ChatCat } from './chat-cat';
 import type { CustomTopic, SpeakingAttempt } from '@ldg/shared';
 import { Plus } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
@@ -134,11 +135,11 @@ export function SpeakingLabPage() {
     <>
       <PageHeader
         eyebrow="Speaking"
-        title="Speak, review, improve."
-        description="Answer a question out loud, check what the app heard, and get feedback tied to your own words."
+        title="Speaking practice"
+        description="Chat with Milo or choose a topic below for a recorded answer with feedback."
         actions={
           storage ? (
-            <Button onClick={() => openPanel()}>
+            <Button variant="secondary" onClick={() => openPanel()}>
               <Plus aria-hidden="true" />
               New topic
             </Button>
@@ -146,12 +147,13 @@ export function SpeakingLabPage() {
         }
       />
 
-      <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-brand-subtle p-5">
+      <section className="mb-7 flex flex-col items-center gap-3 rounded-2xl border bg-card p-5 text-center sm:flex-row sm:gap-6 sm:text-left">
+        <ChatCat />
         <div>
-          <h2 className="font-serif text-xl">Conversation practice</h2>
-          <p className="text-sm text-muted-foreground">Speak or type, hear a reply and keep the conversation going.</p>
+          <h2 className="font-serif text-2xl">Talk with Milo</h2>
+          <p className="mb-4 mt-1 text-sm text-muted-foreground">Pick a scene from A1 to C2. Speak or type and listen to each reply.</p>
+          <Link className={buttonVariants()} to="/speaking/conversation">Start a conversation</Link>
         </div>
-        <Link className={buttonVariants({ variant: 'brand' })} to="/speaking/conversation">Start a conversation</Link>
       </section>
 
       {storage?.fallbackReason ? <Notice className="mb-6">{storage.fallbackReason.message} Attempts will last until you close this tab.</Notice> : null}

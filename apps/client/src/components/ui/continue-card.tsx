@@ -10,9 +10,9 @@ import { buttonVariants } from './button';
  */
 export function ContinueCard({ title, detail, to, action = 'Continue', secondary }: { title: string; detail: ReactNode; to: string; action?: string; secondary?: ReactNode }) {
   return (
-    <section aria-label="Continue where you left off" className="mb-8 flex flex-col gap-3 rounded-lg border bg-card px-4 py-4 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
+    <section aria-label="Continue where you left off" className="mb-6 flex flex-col gap-3 rounded-xl border border-brand/30 bg-brand-subtle px-4 py-4 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase">Continue where you left off</p>
+        <p className="text-xs font-semibold tracking-[0.1em] text-brand uppercase">Continue where you left off</p>
         <p className="mt-1.5 font-serif text-[1.1875rem] leading-snug break-words">{title}</p>
         <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
       </div>

@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react';
+import { BookA, Menu, Mic, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { titleForPath } from '@/app/modules';
@@ -25,7 +25,7 @@ function LearnerProfile() {
 function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
   const theme = useTheme();
   return (
-    <div className="mt-6 flex flex-col gap-4 border-t pt-4">
+    <div className="mt-3 flex flex-col gap-2 border-t pt-3">
       <div className="flex flex-col gap-0.5">
         <SettingsNavItem onNavigate={onNavigate} />
         <SignOutButton />
@@ -79,7 +79,7 @@ export function AppShell() {
 
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r bg-background px-4 py-6 lg:flex">
-        <Link to="/" className="mb-8 rounded-md px-3 py-1" aria-label={`${APP_NAME} — today`}>
+        <Link to="/" className="mb-5 rounded-md px-3 py-1" aria-label={`${APP_NAME} — today`}>
           <BrandMark />
         </Link>
         <div className="flex-1 overflow-y-auto pr-1">
@@ -93,7 +93,7 @@ export function AppShell() {
         <Link to="/" className="mb-6 rounded-md p-1" aria-label={`${APP_NAME} — today`}>
           <BrandMark compact />
         </Link>
-        <div className="flex-1">
+        <div className="min-h-0 flex-1 overflow-y-auto">
           <SidebarNav density="rail" idPrefix="rail" />
         </div>
         <div className="flex flex-col items-center gap-1 border-t pt-4">
@@ -107,9 +107,13 @@ export function AppShell() {
         <Link to="/" className="rounded-md" aria-label={`${APP_NAME} — today`}>
           <BrandMark />
         </Link>
-        <Button ref={menuButtonRef} variant="ghost" size="icon" aria-label="Open navigation" aria-haspopup="dialog" onClick={openDrawer}>
-          <Menu aria-hidden="true" />
-        </Button>
+        <div className="flex items-center gap-1">
+          <Link to="/dictionary" title="Dictionary" aria-label="Dictionary" className="grid size-10 place-items-center rounded-full border bg-card"><BookA className="size-4" aria-hidden /></Link>
+          <Link to="/speaking/conversation" title="Conversation practice" aria-label="Conversation practice" className="grid size-10 place-items-center rounded-full bg-brand-subtle text-brand"><Mic className="size-4" aria-hidden /></Link>
+          <Button ref={menuButtonRef} variant="ghost" size="icon" aria-label="Open navigation" aria-haspopup="dialog" onClick={openDrawer}>
+            <Menu aria-hidden="true" />
+          </Button>
+        </div>
       </header>
 
       <dialog

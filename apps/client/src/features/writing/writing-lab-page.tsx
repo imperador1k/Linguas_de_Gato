@@ -1,3 +1,4 @@
+import { PracticeStart } from '@/components/ui/practice-start';
 import { countWords, type WritingAttempt, type WritingDraft, type WritingTaskRecord } from '@ldg/shared';
 import { ArrowRight, CircleCheck, CircleDot, PenLine, Plus, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
@@ -205,17 +206,13 @@ export function WritingLabPage() {
 
             {view === 'tasks' ? (
               data.tasks.length === 0 ? (
-                <EmptyState
-                  icon={PenLine} title="Start your first draft"
-                  action={
-                    <Button onClick={openPanel}>
-                      <Plus aria-hidden="true" />
-                      New task
-                    </Button>
-                  }
-                >
-                  Choose a format and a level. Your draft saves as you write.
-                </EmptyState>
+                <PracticeStart
+                  icon={PenLine}
+                  title="Start your first draft"
+                  steps={["Choose a format and level.", "Write at your pace. Drafts save as you type.", "Submit for feedback, then revise."]}
+                  action="New task"
+                  onStart={openPanel}
+                />
               ) : tasks.length === 0 ? (
                 <p className="rounded-lg border border-dashed px-4 py-5 text-sm text-muted-foreground">No tasks match.</p>
               ) : (
