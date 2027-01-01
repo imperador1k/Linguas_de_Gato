@@ -144,6 +144,11 @@ function SenseItem({ entry, manifest, sense, number, match, focusRef }: { entry:
         ) : null}
         <WordList label="Synonyms" words={sense.synonyms} />
         <WordList label="Antonyms" words={sense.antonyms} />
+        <Link className={cn(LINK, 'inline-flex min-h-10 items-center text-sm font-medium text-brand')}
+          to={`/speaking/practice/dictionary/${encodeURIComponent(entry.id)}?sense=${encodeURIComponent(sense.id)}`}
+          aria-label={`Practise speaking with ${entry.lemma} · ${sense.definition}`}>
+          Practise speaking · 1 min
+        </Link>
         <SaveMeaningButton key={entry.id + sense.id} entry={entry} manifest={manifest} sense={sense} />
       </div>
     </li>
