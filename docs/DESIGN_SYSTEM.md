@@ -138,4 +138,4 @@ Order: the learner's work (recording and transcript, or the submitted text) → 
 
 ## Anti-patterns (do not do)
 
-XP, streaks, badges, confetti, mascots, gradient hero banners, glassmorphism, emoji as icons, fake statistics, placeholder-only labels, colour-only status, red for anything that is not an error, long privacy paragraphs repeated on every page.
+XP, streaks, badges, confetti, decorative mascots (Milo's speaking mascot is the one intentional exception), gradient hero banners, glassmorphism, emoji as icons, fake statistics, placeholder-only labels, colour-only status, red for anything that is not an error, long privacy paragraphs repeated on every page.
