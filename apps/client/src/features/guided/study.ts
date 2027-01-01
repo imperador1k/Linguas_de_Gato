@@ -5,6 +5,7 @@ import {
   type Course,
   type LanguageCode,
   type Study,
+  type StudySkill,
 } from '@ldg/shared';
 import { useMemo, useSyncExternalStore } from 'react';
 import { english } from './english';
@@ -55,13 +56,18 @@ export function updateCourse(language: LanguageCode, change: (previous?: Course)
     return false;
   }
 }
+function skillLevel(skill: StudySkill) {
+  const course = read(snapshot()).course;
+  const level = course?.assessment?.enabled ? course.assessment.levels[skill] : undefined;
+  return level ?? course?.level ?? 'B2';
+}
 export function speakingLevel() {
-  const level = read(snapshot()).course?.level ?? 'B2';
+  const level = skillLevel('Speaking');
   return level === 'Pre-A1' ? 'A1' : level;
 }
-export function generationLevel() {
-  const level = speakingLevel();
-  return level === 'A1' || level === 'A2' ? 'B1' : level;
+export function generationLevel(skill: StudySkill) {
+  const level = skillLevel(skill);
+  return level === 'Pre-A1' || level === 'A1' || level === 'A2' ? 'B1' : level;
 }
 export function queue(language: LanguageCode, course: Course, now: number) {
   const tasks = packs[language][course.level];

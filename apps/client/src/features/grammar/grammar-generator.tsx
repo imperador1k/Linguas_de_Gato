@@ -53,7 +53,7 @@ export function GrammarGenerator({
   onDirtyChange?: (dirty: boolean) => void;
 }) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<GrammarLevel>(initial?.level ?? generationLevel());
+  const [level, setLevel] = useState<GrammarLevel>(initial?.level ?? generationLevel('Grammar'));
   const [topic, setTopic] = useState<GrammarTopic>(initial?.topic ?? 'conditionals');
   const [types, setTypes] = useState<GrammarQuestionType[]>(['multiple_choice', 'gap_fill', 'transformation', 'error_correction']);
   const [count, setCount] = useState<number>(8);

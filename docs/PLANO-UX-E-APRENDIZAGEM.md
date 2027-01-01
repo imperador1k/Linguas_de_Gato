@@ -2,6 +2,14 @@
 
 O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velocidade natural e defender ideias complexas oralmente e por escrito. A app é pessoal. O indicador mais útil será conseguir repetir uma tarefa uma semana depois, com material novo e menos ajuda.
 
+## Encontrar um nível de partida
+
+**Today → Discover my level** abre uma avaliação opcional de inglês. A seleção de perguntas começa em B1 em cada área e pesquisa as bandas de A1 a C2. Duas respostas certas na mesma banda levam a uma banda superior quando disponível. Dois erros baixam o limite. Um empate pede uma terceira resposta. O resultado Pré-A1 significa que a amostra não confirmou A1.
+
+O banco contém 72 itens originais. Cada percurso usa 4 a 9 perguntas por área. O áudio é sintetizado pelo navegador. A voz e a disponibilidade dependem do dispositivo. Pode saltar-se uma área sem lhe atribuir um nível. Writing e Speaking são tarefas de autoavaliação e não são corrigidas automaticamente. A sugestão geral usa a mediana inferior de pelo menos três áreas com perguntas. O teste é curto, reutiliza itens e não foi calibrado para certificar um nível.
+
+Até confirmar, as escolhas ficam neste navegador, fora do backup. O rascunho de escrita não é gravado. Rever as respostas antes de guardar. O perfil confirmado entra nas preferências do backup, mantém o nível geral escolhido e as revisões e substitui a avaliação anterior. A opção em **Settings → Profile** permite desativar a personalização. Os geradores têm um mínimo de B1 e a conversa começa em A1. Quando não há trabalho prioritário, um novo plano de B1 ou superior pode começar por uma competência abaixo do nível geral. Um plano em curso não é alterado.
+
 ## Começar pelo tempo disponível
 
 No **Today**, experimentar o plano sugerido de 15 minutos ou escolher entre 1 e 60 minutos. Nos dias difíceis, começar com cinco. Sem tarefas pendentes, uma sessão de quinze minutos combina cinco de prática guiada com dez de conversa. Com revisões, o plano dá prioridade às frases e palavras em atraso e aos objetivos do Milo. A partir de B1 pode retomar trabalho guardado e alternar escuta, leitura e escrita consoante o dia da semana. O plano é calculado no navegador sem pedidos de IA.

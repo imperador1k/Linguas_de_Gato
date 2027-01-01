@@ -8,6 +8,8 @@ import { buildSteps, dayKey, finish, planSchema, remaining, type Context, type P
 
 const prompts: Record<Step['kind'], [string, string]> = {
   targeted: ['Treino personalizado', 'Pratica a dificuldade que apareceu em vários trabalhos.'],
+  grammar: ['Gramática', 'Cria um exercício curto e revê as respostas.'],
+  words: ['Vocabulário', 'Escolhe uma coleção e pratica cinco palavras.'],
   learn: ['Prática guiada', 'Ouve uma frase, repete e escreve sem olhar.'],
   recall: ['Frases para rever', 'Tenta recordar a frase antes de veres o exemplo.'],
   review: ['Vocabulário em revisão', 'Recorda o significado antes de virar cada cartão.'],
@@ -109,6 +111,7 @@ function title(step: Step) {
   return step.evidence ? 'Treino · ' + CATEGORY_INFO[step.evidence.category].label : prompts[step.kind][0];
 }
 function reason(step: Step) {
+  if (step.prioritySkill) return 'Prioridade do teu perfil · ' + step.prioritySkill;
   if (step.evidence) {
     const { errors, sources, focus } = step.evidence;
     return (focus ? 'My Focus · ' : '') + errors + ' erros em ' + sources + ' trabalhos.';
@@ -221,6 +224,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
     ? buildSteps(minutes, {
         ...context,
         covered: previous,
+        levels: course?.assessment?.enabled ? course.assessment.levels : undefined,
         level: course?.level,
         weekday: new Date().getDay(),
         recall: !!course && queue(language, course, Date.now()).ready > 0,
@@ -242,6 +246,9 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
           <Clock3 className="size-4" aria-hidden />
           Plano de hoje {course && '· ' + course.level}
         </span>
+        <Link className="text-sm font-medium underline underline-offset-4" to="/placement">
+          Discover my level
+        </Link>
         {plan && (
           <Button
             size="sm"

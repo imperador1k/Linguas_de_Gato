@@ -30,6 +30,10 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: DashboardPage },
       {
+        path: 'placement',
+        lazy: async () => ({ Component: (await import('@/features/placement/placement-page')).PlacementPage }),
+      },
+      {
         path: 'practice',
         lazy: async () => ({ Component: (await import('@/features/guided/guided-page')).GuidedPage }),
       },

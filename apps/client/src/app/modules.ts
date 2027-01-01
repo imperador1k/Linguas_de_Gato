@@ -156,6 +156,7 @@ export function findModuleByPath(pathname: string): LearningModule | undefined {
 
 /** Document title for any route: module name, Settings, or the app alone. */
 export function titleForPath(pathname: string): string | null {
+  if (pathname === '/placement') return 'Discover my level';
   if (pathname === '/practice') return 'Guided practice';
   if (pathname === '/settings' || pathname.startsWith('/settings/')) return 'Settings & data';
   return findModuleByPath(pathname)?.label ?? null;

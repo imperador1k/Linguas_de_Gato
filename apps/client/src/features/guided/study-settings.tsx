@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { CEFR_LEVELS, LANGUAGES, STUDY_LEVELS, type CefrLevel, type StudyLevel } from '@ldg/shared';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ export function StudySettings({ start = false }: { start?: boolean }) {
   const { course, language } = useStudy();
   const [level, setLevel] = useState<StudyLevel>(course?.level ?? 'Pre-A1');
   const [goal, setGoal] = useState<CefrLevel>(course?.goal ?? 'C1');
+  const [enabled, setEnabled] = useState(course?.assessment?.enabled ?? false);
   const [status, setStatus] = useState('');
   return (
     <form
@@ -25,11 +27,26 @@ export function StudySettings({ start = false }: { start?: boolean }) {
       onChange={() => setStatus('')}
       onSubmit={(e) => {
         e.preventDefault();
-        const saved = updateCourse(language, (old) => ({ level, goal, reviews: old?.reviews ?? {} }));
+        const saved = updateCourse(language, (old) => ({
+          ...old,
+          level,
+          goal,
+          reviews: old?.reviews ?? {},
+          assessment: old?.assessment ? { ...old.assessment, enabled } : undefined,
+        }));
         setStatus(saved ? 'Plano guardado.' : 'Não foi possível guardar. Verifica o armazenamento do navegador.');
       }}
     >
       <h2 className="font-serif text-2xl">{LANGUAGES[language].name} · Plano de estudo</h2>
+      <Link to="/placement" className="text-sm font-semibold text-brand underline">
+        Discover my level
+      </Link>
+      {course?.assessment && (
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />
+          Usar os níveis por competência no plano e nos exercícios
+        </label>
+      )}
       <p className="text-sm">Escolhe o que já consegues fazer. Podes mudar de nível sem perder as revisões.</p>
       <label className="grid gap-2 text-sm">
         Nível atual

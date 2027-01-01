@@ -1,5 +1,8 @@
 import { practisePath } from '../personalized-training/practise-links';
 import {
+  STUDY_SKILLS,
+  STUDY_LEVELS,
+  type StudySkill,
   LEARNING_CATEGORIES,
   type CategoryInsight,
   type LearningCategory,
@@ -12,6 +15,8 @@ import { z } from 'zod';
 
 const activity = z.enum([
   'targeted',
+  'grammar',
+  'words',
   'learn',
   'recall',
   'review',
@@ -31,6 +36,7 @@ const evidence = z.object({
   focus: z.boolean(),
 });
 const step = z.object({
+  prioritySkill: z.enum(STUDY_SKILLS).optional(),
   evidence: evidence.optional(),
   weeklyCount: z.number().int().nonnegative().optional(),
   kind: activity,
@@ -55,6 +61,7 @@ export const planSchema = z.object({
 export type Plan = z.infer<typeof planSchema>;
 export type Step = z.infer<typeof step>;
 export interface Context {
+  levels?: Partial<Record<StudySkill, StudyLevel>>;
   level?: StudyLevel;
   recall: boolean;
   review: number;
@@ -126,9 +133,34 @@ export function buildSteps(minutes: number, context: Context): Step[] {
   }
   if (context.goals) add('goal', '/speaking/conversation', 10);
   if (resume && !novice && left >= 5 && !steps.some((s) => s.kind === 'targeted')) add('resume', resume.path, 10);
+  // Preserve due work and active recommendations. Add at most one placement priority.
+  const priorities = STUDY_SKILLS.filter((skill) => {
+    const value = context.levels?.[skill];
+    return (
+      value &&
+      context.level &&
+      STUDY_LEVELS.indexOf(value) < STUDY_LEVELS.indexOf(context.level) &&
+      !context.covered?.some((s) => s.prioritySkill === skill)
+    );
+  }).sort((a, b) => STUDY_LEVELS.indexOf(context.levels![a]!) - STUDY_LEVELS.indexOf(context.levels![b]!));
+  const priority = priorities[0];
+  const routes: Record<StudySkill, [Step['kind'], string]> = {
+    Grammar: ['grammar', '/grammar'],
+    Vocabulary: ['words', '/vocabulary'],
+    Reading: ['read', '/reading'],
+    Speaking: ['chat', '/speaking/conversation'],
+    Listening: ['listen', '/listening/watch'],
+    Writing: ['write', '/writing'],
+  };
+  if (!novice && !steps.length && priority && left >= 5) {
+    const [kind, path] = routes[priority];
+    add(kind, path, priority === 'Speaking' ? 15 : 5);
+    steps[0]!.prioritySkill = priority;
+  }
   if (!steps.length || (novice && !steps.some((s) => s.path === '/practice'))) add('learn', '/practice', 5);
   if (novice && left > 12) add('repeat', '/practice', Math.min(10, left - 10));
-  if (!context.goals) add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
+  if (!context.goals && steps[0]?.kind !== 'chat')
+    add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
   if (!novice) {
     const skills = [
       { kind: 'listen', path: '/listening/watch', count: context.week?.listening ?? 0 },

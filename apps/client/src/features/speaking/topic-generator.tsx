@@ -96,7 +96,7 @@ export interface TopicGeneratorProps {
 export function TopicGenerator({ storage, onSaved, onClose, embedded = false, onDirtyChange, initial, targetedPractice = null }: TopicGeneratorProps) {
   const job = useGenerationJob();
   const [settings, setSettings] = useState<Settings>({
-    level: generationLevel(),
+    level: generationLevel('Speaking'),
     category: 'society',
     format: 'guided',
     targetDurationSeconds: 120,

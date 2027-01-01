@@ -59,7 +59,7 @@ export function ExerciseSetGenerator({
   onCancel?: (() => void) | undefined;
 }) {
   const job = useGenerationJob();
-  const [level, setLevel] = useState<GenerationLevel>(generationLevel());
+  const [level, setLevel] = useState<GenerationLevel>(generationLevel('Listening'));
   const [count, setCount] = useState<number>(6);
   const [types, setTypes] = useState<ListeningQuestionType[]>([...LISTENING_QUESTION_TYPES]);
   const prepared = useMemo(() => prepareListeningTranscript(cues), [cues]);
