@@ -12,6 +12,10 @@ import { loadConfig } from '../src/config/env.js';
 import { SERVERLESS_MAX_UPLOAD_BYTES, createServerlessHandler, loadServerlessConfig, type ServerlessHandler } from '../src/serverless.js';
 import { TEST_PASSWORD, TEST_PASSWORD_HASH, TEST_SESSION_SECRET, sessionCookie } from './helpers/auth.js';
 
+vi.mock('@fastify/static', () => {
+  throw new Error('Serverless tests must not load the client static plugin.');
+});
+
 /**
  * Drives the serverless bootstrap the way the platform does: a Node.js HTTP
  * server hands each (req, res) pair to the exported handler. Requests carry

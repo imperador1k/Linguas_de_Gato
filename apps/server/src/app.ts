@@ -1,7 +1,6 @@
 import { tmpdir } from 'node:os';
 import helmet from '@fastify/helmet';
 import multipart from '@fastify/multipart';
-import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { isLoopbackHost, type AppConfig } from './config/env.js';
 import { createAiProviders, type AiProviderDependencies } from './modules/ai/providers.js';
@@ -125,6 +124,7 @@ export async function buildApp(config: AppConfig, dependencies: AppDependencies 
   }, { prefix: '/api' });
 
   if (config.clientDistDir) {
+    const { default: fastifyStatic } = await import('@fastify/static');
     await app.register(fastifyStatic, {
       root: config.clientDistDir,
       wildcard: false,
