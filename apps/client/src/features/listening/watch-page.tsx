@@ -1,5 +1,6 @@
+import { ScenePractice } from './scene-practice';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Bike, BriefcaseBusiness, Bus, Coffee, Film, Globe, GraduationCap, Landmark, Rocket, Umbrella } from 'lucide-react';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -17,9 +18,19 @@ const picks = [
 ] as const;
 
 export function WatchPage() {
+  const [params, setParams] = useSearchParams();
+  const pick = picks.find(item => item.title === params.get('title'));
   const [band, setBand] = useState('All levels');
   const [kind, setKind] = useState('All titles');
   const filtered = picks.filter(p => (band === 'All levels' || p.band === band) && (kind === 'All titles' || p.kind === kind));
+  if (pick) return (
+    <div className="mx-auto max-w-2xl">
+      <PageHeader eyebrow={pick.kind + ' · ' + pick.band} title={pick.title} back={{ to: '/listening/watch', label: 'Film & series club' }}
+        description="Watch on your own service. Use these steps alongside the scene." />
+      <ScenePractice key={pick.title} title={pick.title} level={pick.band.slice(-2)} task={pick.task} />
+      <p className="mt-5 text-sm text-muted-foreground">Have an authorised clip? <Link to="/listening?new=1" className="text-brand underline">Open a file</Link>, add English subtitles and choose Shadowing.</p>
+    </div>
+  );
   return (
     <>
       <PageHeader eyebrow="Listening" title="Film & series club" back={{ to: '/listening', label: 'Listening' }}
@@ -45,15 +56,17 @@ export function WatchPage() {
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map(({ title, color, icon: Icon, ...pick }) => (
-          <article key={title} className="overflow-hidden rounded-xl border bg-card">
+          <article key={title} className="flex flex-col overflow-hidden rounded-xl border bg-card">
             <div className="relative isolate flex min-h-40 flex-col justify-between overflow-hidden p-5 text-white" style={{ backgroundColor: color }}>
               <Icon aria-hidden strokeWidth={1} className="absolute -right-4 -top-3 -z-10 size-40 rotate-12 opacity-20" />
               <p className="text-xs font-medium uppercase tracking-widest">{pick.kind} · {pick.band}</p>
               <h2 className="font-serif text-3xl">{title}</h2>
             </div>
-            <div className="p-5">
+            <div className="flex flex-1 flex-col p-5">
               <p className="text-xs font-medium text-muted-foreground">{pick.accent} English</p>
-              <p className="mt-2 text-sm leading-relaxed">{pick.task}</p>
+              <p className="mt-2 mb-4 text-sm leading-relaxed">{pick.task}</p>
+              <Button variant="secondary" className="mt-auto self-start" aria-label={'Practise a scene from ' + title}
+                onClick={() => { setParams({ title }); window.scrollTo(0, 0); }}>Practise a scene</Button>
             </div>
           </article>
         ))}

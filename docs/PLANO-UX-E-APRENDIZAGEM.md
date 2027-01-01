@@ -38,9 +38,18 @@ Ainda falta medir duração com consentimento e testar a qualidade pedagógica e
 
 ## 2. Fechar o ciclo nos outros módulos
 
+### Listening e cinema
+
+- **Film & series club** oferece nove sugestões com tarefas por nível. Escolher “Practise a scene” e ver 30–60 segundos num serviço a que tenhas acesso. O clube não inclui filmes nem controla leitores externos.
+- **Shadowing** está disponível em sessões com legendas ou transcrição. Posicionar o leitor no início pretendido. Ouvir até 45 segundos, escolher uma fala, repeti-la em ciclo e esconder o texto. Desligar separadamente eventuais legendas integradas no vídeo.
+- **Save an expression** guarda a expressão e o significado indicado em My Vocabulary. Para uma fala curta, “Use line and edit” permite selecionar apenas a expressão que interessa.
+- **Talk with Milo** abre uma conversa sobre cinema. O título do clube e o resumo opcional ficam num rascunho editável. Só são enviados ao escolher enviar. O ficheiro e as legendas não são anexados à conversa. A atividade não avalia a pronúncia nem atribui uma classificação ao resumo.
+
+### Próximas melhorias
+
 | Módulo | Próxima melhoria | Como verificar |
 | --- | --- | --- |
-| Listening e cinema | Usar uma cena de 30–90 segundos de uma fonte autorizada. Ouvir sem legendas, confirmar com legendas em inglês, imitar e recontar. | Resumir a cena sem apoio e comparar com o original. |
+| Listening e cinema | Permitir guardar os tempos de uma cena e agendar nova audição sem legendas. | Resumir a cena sem apoio e comparar com o original. |
 | Reading | Ligar uma expressão guardada a uma pergunta sobre a intenção do autor. | Explicar a expressão numa frase nova. |
 | Writing e Grammar | Levar um erro recorrente a um exercício e a uma segunda versão do texto. | Comparar versões e procurar o mesmo erro uma semana depois. |
 | Progress | Mostrar prática por competência, ajuda usada e erros que voltaram. | Concluir uma atividade C2 de cada módulo e verificar o registo sem duplicações. |
