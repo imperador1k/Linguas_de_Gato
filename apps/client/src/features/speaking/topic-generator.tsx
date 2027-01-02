@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
@@ -21,7 +22,7 @@ import {
   type TargetedPractice,
   type VocabularyItem,
 } from '@ldg/shared';
-import { LoaderCircle, RefreshCw, Sparkles, X } from 'lucide-react';
+import { RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { AutoGrowTextarea } from '@/components/ui/auto-grow-textarea';
@@ -278,18 +279,7 @@ export function TopicGenerator({ storage, onSaved, onClose, embedded = false, on
 
         <div className="flex flex-wrap items-center gap-2">
           {running ? (
-            <>
-              <Button disabled>
-                <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-                Generating…
-              </Button>
-              <Button variant="ghost" onClick={job.cancel}>
-                Cancel
-              </Button>
-              <span className="text-sm text-muted-foreground tabular-nums" role="status">
-                Designing your task · {elapsed}s
-              </span>
-            </>
+            <GenerationStatus label="Designing your task" elapsed={elapsed} cancel={job.cancel} />
           ) : (
             <Button onClick={() => void generate()} disabled={saving}>
               {draft ? <RefreshCw aria-hidden="true" /> : <Sparkles aria-hidden="true" />}

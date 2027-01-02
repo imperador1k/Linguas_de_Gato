@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { beginPractice } from '@/features/daily/activity';
 import type { GrammarSetRecord } from '@ldg/shared';
 import { useState } from 'react';
@@ -108,9 +109,7 @@ export function WeeklyReview({
           {job.state.phase === 'failed' && <p role="alert">{job.state.message} Your review is still due.</p>}
           {unavailable && <p role="alert">No distinct question found. Try again later.</p>}
           {busy ? (
-            <Button variant="secondary" onClick={job.cancel}>
-              Cancel generation
-            </Button>
+            <GenerationStatus label="Preparing your review" cancel={job.cancel} />
           ) : (
             <Button onClick={generate}>Generate review</Button>
           )}

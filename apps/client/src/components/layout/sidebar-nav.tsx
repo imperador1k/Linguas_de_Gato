@@ -1,4 +1,4 @@
-import { House, Settings2, type LucideIcon } from 'lucide-react';
+import { Compass, House, Settings2, type LucideIcon } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router';
 import { MODULE_GROUP_LABELS, MODULE_GROUP_ORDER, MODULES, PROGRESS_NAV, type ModuleGroup } from '@/app/modules';
 import { cn } from '@/lib/utils';
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
  * - `rail`: tablet icon rail (icons only, with an accessible name and a
  *   tooltip on hover and keyboard focus).
  * Groups follow docs/M7_INFORMATION_ARCHITECTURE.md: Today, Practise,
- * Language, Your progress; Settings & data is pinned separately.
+ * Language, Your progress; Settings & data lives in the account menu.
  */
 
 export type NavDensity = 'full' | 'rail';
@@ -40,10 +40,10 @@ export function NavItem({ to, icon: Icon, label, end, density, onNavigate, neste
       className={({ isActive: exact }) => {
         const isActive = exact || related;
         return cn(
-          'group/nav relative flex items-center gap-3 rounded-md text-sm transition-colors duration-150',
+          'group/nav relative flex items-center gap-3 rounded-lg text-sm transition-colors duration-150',
           rail ? 'size-11 justify-center' : cn('h-10 px-3 [@media(min-width:1024px)_and_(max-height:900px)]:h-9', nested && 'pl-9'),
           isActive
-            ? cn('bg-brand-subtle font-semibold text-foreground', !rail && 'before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-brand')
+            ? cn('bg-brand-subtle font-semibold text-foreground [&>svg]:text-brand', !rail && 'before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-brand')
             : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground',
         );
       }}
@@ -73,7 +73,7 @@ function GroupHeading({ id, group, density }: { id: string; group: ModuleGroup; 
     );
   }
   return (
-    <h2 id={id} className="px-3 pb-1 text-[0.6875rem] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+    <h2 id={id} className="flex items-center gap-3 px-3 pb-1 text-[0.65rem] font-semibold tracking-[0.14em] after:h-px after:flex-1 after:bg-border text-muted-foreground uppercase">
       {MODULE_GROUP_LABELS[group]}
     </h2>
   );
@@ -83,7 +83,10 @@ export function SidebarNav({ density = 'full', onNavigate, idPrefix = 'nav' }: {
   const rail = density === 'rail';
   return (
     <nav aria-label="Main" className={cn('flex flex-col', rail ? 'items-center gap-2' : 'gap-4 [@media(min-width:1024px)_and_(max-height:900px)]:gap-2')}>
-      <NavItem to="/" end icon={House} label="Today" density={density} onNavigate={onNavigate} />
+      <div className="grid gap-1">
+        <NavItem to="/" end icon={House} label="Today" density={density} onNavigate={onNavigate} />
+        <NavItem to="/practice" icon={Compass} label="Guided practice" density={density} onNavigate={onNavigate} />
+      </div>
 
       {MODULE_GROUP_ORDER.map((group) => {
         const headingId = `${idPrefix}-group-${group}`;
@@ -115,7 +118,7 @@ export function SidebarNav({ density = 'full', onNavigate, idPrefix = 'nav' }: {
   );
 }
 
-/** Pinned at the bottom of every navigation variant. */
+/** Shared account settings destination. */
 export function SettingsNavItem({ density = 'full', onNavigate }: { density?: NavDensity; onNavigate?: () => void }) {
   return (
     <nav aria-label="Settings">

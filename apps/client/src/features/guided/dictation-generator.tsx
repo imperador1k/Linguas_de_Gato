@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import {
@@ -144,7 +145,7 @@ export function DictationGenerator({
               backup. A IA pode errar. A voz é do navegador.
             </p>
           </form>
-          {running && <p role="status">A preparar o ditado…</p>}
+          {running && <GenerationStatus label="A preparar o ditado…" />}
           {job.state.phase === 'failed' && <p role="alert">{job.state.message}</p>}
           {error && <p role="alert">{error}</p>}
           {full && <p>Remove um conjunto para criar outro.</p>}

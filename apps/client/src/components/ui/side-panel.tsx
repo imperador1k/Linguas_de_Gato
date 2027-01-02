@@ -81,8 +81,7 @@ export function SidePanel({
         if (event.target === event.currentTarget) requestClose();
       }}
       className={cn(
-        'm-0 ml-auto h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground shadow-2xl sm:max-w-xl sm:border-l',
-        'backdrop:bg-foreground/35',
+        'm-0 mt-auto ml-auto h-[calc(100dvh-2rem)] max-h-none w-full max-w-none rounded-t-2xl bg-background p-0 text-foreground shadow-2xl sm:h-dvh sm:max-w-xl sm:rounded-none sm:border-l',
         className,
       )}
     >

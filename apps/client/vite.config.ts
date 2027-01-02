@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MiloSplash } from './src/components/layout/milo-splash.tsx';
 import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -26,7 +29,21 @@ export default defineConfig(({ command }) => {
   const buildId = command === 'build' ? new Date().toISOString() : 'dev';
   return {
     // devDictionaryPilot applies to the dev server only (apply: 'serve'); see dev/dictionary-pilot.ts.
-    plugins: [react(), tailwindcss(), versionFile(buildId), devDictionaryPilot(REPOSITORY_ROOT)],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'ldg-initial-screen',
+        transformIndexHtml(html) {
+          return html.replace(
+            '<div id="root"></div>',
+            () => '<div id="root">' + renderToStaticMarkup(createElement(MiloSplash)) + '</div>',
+          );
+        },
+      },
+      versionFile(buildId),
+      devDictionaryPilot(REPOSITORY_ROOT),
+    ],
     define: {
       __APP_BUILD_ID__: JSON.stringify(buildId),
     },
@@ -43,7 +60,15 @@ export default defineConfig(({ command }) => {
       fs: {
         // Vite's defaults, plus the vocabulary pipeline: its sources and builds (CEFR-J among them) are not app files,
         // so /@fs/ must not reach them. The local dictionary pilot is served only through devDictionaryPilot.
-        deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/tools/vocabulary-data/**'],
+        deny: [
+          '.env',
+          '.env.*',
+          '*.{crt,pem,key,p12,pfx,cer,der}',
+          '.npmrc',
+          '.yarnrc.yml',
+          '**/.git/**',
+          '**/tools/vocabulary-data/**',
+        ],
       },
       proxy: {
         '/api': { target: API_TARGET },

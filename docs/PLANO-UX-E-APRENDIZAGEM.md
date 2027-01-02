@@ -18,6 +18,15 @@ Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.m
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
 
+### Entrega visual · navegação e esperas
+
+Esta entrega antecipou uma revisão visual a pedido do utilizador. A próxima prioridade continua a ser a primeira semana Pré-A1, seguida da retenção em Writing e Speaking e do treino de pronúncia.
+
+- O ecrã inicial mostra o Milo desde a chegada do HTML e durante a verificação de sessão. A navegação entre páginas usa uma barra discreta nas transições mais lentas. Nenhuma espera artificial foi introduzida.
+- A geração mostra a atividade em curso com uma barra indeterminada, o tempo decorrido onde disponível e a opção de cancelar. As animações respeitam a redução de movimento.
+- O avatar abre o perfil, as definições, o tema e a saída. A prática guiada fica junto de Today. Os diálogos usam um fundo escurecido com desfoque. Mantêm a confirmação de saída e a proteção de trabalho por guardar.
+- Verificação em Chromium a 375, 820 e 1280 px com pedidos atrasados de teste. Cobrir arranque, navegação, menu reduzido, mudança de tema, fecho por Escape e clique fora, geração e cancelamento em Grammar. A qualidade das respostas de IA e o desempenho em telemóvel físico continuam fora deste teste.
+
 ### Prioridade revista · aprender desde o zero e reter o que se pratica
 
 O tempo perdido na preparação de blocos curtos motivou a alteração de prioridade. Já foi implementado o arranque por ação de estudo, a reposição do relógio e a extensão até três horas. O Milo pisca os olhos, inclina a cabeça quando escuta e mexe a boca ao falar, respeitando a redução de movimento. A animação representa o estado da conversa e não avalia a pronúncia.

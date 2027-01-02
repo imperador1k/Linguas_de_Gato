@@ -73,7 +73,6 @@ export function Dialog({
       }}
       className={cn(
         'm-auto w-[calc(100%-2rem)] max-w-md rounded-xl border bg-card p-0 text-card-foreground shadow-2xl',
-        'backdrop:bg-foreground/35',
         className,
       )}
     >

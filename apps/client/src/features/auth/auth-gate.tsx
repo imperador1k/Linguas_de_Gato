@@ -1,3 +1,4 @@
+import { MiloSplash } from '@/components/layout/milo-splash';
 import type { SessionResponse } from '@ldg/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BrandMark } from '@/components/layout/brand-mark';
@@ -108,9 +109,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   switch (state.status) {
     case 'checking':
       return (
-        <p role="status" className="grid min-h-dvh place-items-center text-sm text-muted-foreground">
-          A verificar a sessão…
-        </p>
+        <MiloSplash label="A verificar a sessão…" />
       );
     case 'not-configured':
       return <NotConfiguredScreen onRetry={check} />;

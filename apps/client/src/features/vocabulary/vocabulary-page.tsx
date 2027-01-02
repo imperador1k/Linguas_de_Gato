@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import {
   EXPRESSION_KINDS,
   KNOWLEDGE_FILTERS,
@@ -24,7 +25,7 @@ import {
   type VocabularyPracticeSet,
   type VocabularyQuestionType,
 } from '@ldg/shared';
-import { ArrowRight, BookA, Dumbbell, Eye, Library, LoaderCircle, Plus, Sparkles, Trash } from 'lucide-react';
+import { ArrowRight, BookA, Dumbbell, Eye, Library, Plus, Sparkles, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
@@ -147,18 +148,7 @@ function PracticeGenerator({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {running ? (
-          <>
-            <Button disabled>
-              <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-              Generating…
-            </Button>
-            <Button variant="ghost" onClick={job.cancel}>
-              Cancel
-            </Button>
-            <span role="status" className="text-sm text-muted-foreground tabular-nums">
-              Writing exercises · {elapsed}s
-            </span>
-          </>
+          <GenerationStatus label="Writing exercises" elapsed={elapsed} cancel={job.cancel} />
         ) : (
           <Button onClick={() => void generate()} disabled={pool.length === 0 || effectiveTypes.length === 0}>
             <Sparkles aria-hidden="true" />

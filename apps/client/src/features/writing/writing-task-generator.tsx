@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
@@ -15,7 +16,7 @@ import {
   type WritingTaskRecord,
   type TargetedPractice,
 } from '@ldg/shared';
-import { LoaderCircle, RefreshCw, Sparkles, X } from 'lucide-react';
+import { RefreshCw, Sparkles, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { AutoGrowTextarea } from '@/components/ui/auto-grow-textarea';
 import { Badge } from '@/components/ui/badge';
@@ -267,18 +268,7 @@ export function WritingTaskGenerator({ repository, onSaved, onClose, embedded = 
 
         <div className="flex flex-wrap items-center gap-2">
           {running ? (
-            <>
-              <Button disabled>
-                <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-                Generating…
-              </Button>
-              <Button variant="ghost" onClick={job.cancel}>
-                Cancel
-              </Button>
-              <span role="status" className="text-sm text-muted-foreground tabular-nums">
-                Designing your task · {elapsed}s
-              </span>
-            </>
+            <GenerationStatus label="Designing your task" elapsed={elapsed} cancel={job.cancel} />
           ) : (
             <Button onClick={() => void generate()} disabled={saving}>
               {task ? <RefreshCw aria-hidden="true" /> : <Sparkles aria-hidden="true" />}

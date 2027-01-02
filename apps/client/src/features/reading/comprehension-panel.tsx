@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { beginPractice } from '@/features/daily/activity';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
@@ -15,7 +16,7 @@ import {
   type ReadingQuestionType,
   type ReadingTextRecord,
 } from '@ldg/shared';
-import { CircleCheck, CircleDashed, CircleX, Eye, LoaderCircle, Plus, RotateCcw, Sparkles, Trash } from 'lucide-react';
+import { CircleCheck, CircleDashed, CircleX, Eye, Plus, RotateCcw, Sparkles, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { AutoGrowTextarea } from '@/components/ui/auto-grow-textarea';
 import { Badge } from '@/components/ui/badge';
@@ -94,18 +95,7 @@ function Generator({ text, repository, onCreated, onCancel }: { text: ReadingTex
       <ChoiceGroup legend="Number of questions" value={count} disabled={running} options={[4, 6, 8, 10].map((value) => ({ value, label: <span className="font-mono tabular-nums">{value}</span> }))} onChange={setCount} />
       <div className="flex flex-wrap items-center gap-2">
         {running ? (
-          <>
-            <Button disabled>
-              <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-              Generating…
-            </Button>
-            <Button variant="ghost" onClick={job.cancel}>
-              Cancel
-            </Button>
-            <span role="status" className="text-sm text-muted-foreground tabular-nums">
-              Writing and checking questions · {elapsed}s
-            </span>
-          </>
+          <GenerationStatus label="Writing and checking questions" elapsed={elapsed} cancel={job.cancel} />
         ) : (
           <>
             <Button onClick={() => void generate()} disabled={types.length === 0}>

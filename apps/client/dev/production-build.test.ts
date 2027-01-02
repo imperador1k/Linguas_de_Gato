@@ -42,6 +42,14 @@ beforeAll(async () => {
 }, 120_000);
 
 describe('the production build', () => {
+  it('ships Milo before startup and keeps the unprefixed blur after CSS optimisation', () => {
+    const html = files.find(file => file.fileName === 'index.html')?.text;
+    expect(html).toContain('data-milo="idle"');
+    expect(html).toContain('role="status"');
+    const css = files.filter(file => file.fileName.endsWith('.css')).map(file => file.text).join('');
+    expect(css).toMatch(/dialog::backdrop\s*\{(?:[^}]*;)?\s*backdrop-filter:\s*blur/);
+  });
+
   it('has the Dictionary page', () => {
     expect(files.some((file) => /dictionary-page-.*\.js$/.test(file.fileName))).toBe(true);
   });

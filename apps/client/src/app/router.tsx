@@ -1,3 +1,4 @@
+import { MiloSplash } from '@/components/layout/milo-splash';
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { AppShell } from '@/components/layout/app-shell';
 import { DashboardPage } from '@/features/dashboard/dashboard-page';
@@ -7,9 +8,7 @@ import { MODULES } from './modules';
 
 function AppLoading() {
   return (
-    <p role="status" className="grid min-h-dvh place-items-center text-sm text-muted-foreground">
-      Loading…
-    </p>
+    <MiloSplash label="A abrir a página…" />
   );
 }
 

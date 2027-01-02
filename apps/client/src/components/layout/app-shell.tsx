@@ -1,74 +1,17 @@
+import { AccountMenu } from './account-menu';
 import { SessionBar } from '@/features/daily/daily-plan';
-import { useStudy } from '@/features/guided/study';
-import { LANGUAGES } from '@ldg/shared';
 import { BookA, Mic, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation, useNavigation } from 'react-router';
 import { titleForPath } from '@/app/modules';
 import { Button } from '@/components/ui/button';
-import { SignOutButton } from '@/features/auth/sign-out-button';
-import { ProfileAvatar } from '@/features/profile/profile-avatar';
-import { displayName, useProfile, type LocalProfile } from '@/features/profile/profile';
 import { useSidebarCollapsed } from '@/lib/sidebar';
-import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './brand-mark';
-import { SettingsNavItem, SidebarNav } from './sidebar-nav';
-import { ThemeSwitcher } from './theme-switcher';
+import { SidebarNav } from './sidebar-nav';
 import { UpdateBanner } from './update-banner';
 
 const APP_NAME = 'Linguas de Gato';
-const RAIL_TOOLTIP =
-  'pointer-events-none absolute top-1/2 left-full z-40 ml-3 -translate-y-1/2 rounded-md bg-foreground px-2.5 py-1 text-xs font-medium whitespace-nowrap text-background opacity-0 shadow-sm transition-opacity duration-100 group-hover/rail:opacity-100 group-focus-visible/rail:opacity-100';
-
-/** Local profile link and Settings & data pinned at the bottom, with the quick theme switch. */
-function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
-  const { course, language } = useStudy();
-  const theme = useTheme();
-  const { profile } = useProfile();
-  const name = displayName(profile);
-  return (
-    <div className="mt-3 flex flex-col gap-2 border-t pt-3">
-      <div className="flex flex-col gap-0.5">
-        <SettingsNavItem onNavigate={onNavigate} />
-        <SignOutButton />
-      </div>
-      <Link
-        to="/settings/profile"
-        onClick={onNavigate}
-        className="flex items-center gap-3 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-accent/60"
-      >
-        <ProfileAvatar profile={profile} size="md" />
-        <span className="flex min-w-0 flex-col text-xs leading-snug text-muted-foreground">
-          <span className="truncate text-sm font-medium text-foreground">{name || 'Your profile'}</span>
-          <span className="truncate">{LANGUAGES[language].name} · {course ? [course.level, course.goal].join(' → ') : 'Set your level'}</span>
-        </span>
-      </Link>
-      <div className="flex items-center justify-between gap-3 px-3">
-        <span className="text-xs text-muted-foreground">Theme</span>
-        <ThemeSwitcher {...theme} />
-      </div>
-    </div>
-  );
-}
-
-/** Compact avatar link for the icon rail, with a tooltip on hover and keyboard focus. */
-function RailProfileLink({ profile }: { profile: LocalProfile }) {
-  const name = displayName(profile);
-  return (
-    <Link
-      to="/settings/profile"
-      aria-label={name ? `Profile: ${name}` : 'Profile'}
-      className="group/rail relative inline-flex size-11 items-center justify-center rounded-md transition-colors duration-150 hover:bg-accent/60"
-    >
-      <ProfileAvatar profile={profile} size="md" />
-      <span aria-hidden="true" className={RAIL_TOOLTIP}>
-        {name || 'Profile'}
-      </span>
-    </Link>
-  );
-}
-
 /**
  * Layout by width:
  * - ≥ 1024 px: full sidebar with group labels, collapsible to the icon rail;
@@ -78,8 +21,8 @@ function RailProfileLink({ profile }: { profile: LocalProfile }) {
  */
 export function AppShell() {
   const { pathname } = useLocation();
+  const navigation = useNavigation();
   const [collapsed, setCollapsed] = useSidebarCollapsed();
-  const { profile } = useProfile();
   const mainRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -114,6 +57,19 @@ export function AppShell() {
     setCollapsed(next);
   };
 
+  // Never leave an invisible modal blocking the page after rotating a tablet.
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const closeOnResize = () => {
+      const drawer = drawerRef.current;
+      if (!desktop.matches || !drawer?.open) return;
+      drawer.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(dialog => dialog.close());
+      drawer.close();
+    };
+    desktop.addEventListener('change', closeOnResize);
+    return () => desktop.removeEventListener('change', closeOnResize);
+  }, []);
+
   const openDrawer = () => drawerRef.current?.showModal();
   const closeDrawer = () => drawerRef.current?.close();
 
@@ -124,6 +80,7 @@ export function AppShell() {
         collapsed ? 'lg:grid-cols-[4.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[17rem_minmax(0,1fr)]',
       )}
     >
+      {navigation.state === 'loading' && <div role="status" className="route-wait milo-track fixed inset-x-0 top-0 z-50 h-1"><span className="sr-only">Loading page</span></div>}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-background"
@@ -152,7 +109,7 @@ export function AppShell() {
           <div className="min-h-0 flex-1 overflow-y-auto pr-1">
             <SidebarNav idPrefix="sidebar" />
           </div>
-          <SidebarFooter />
+          <AccountMenu />
         </aside>
       )}
 
@@ -182,11 +139,7 @@ export function AppShell() {
         <div className="min-h-0 flex-1 [@media(max-height:840px)]:overflow-y-auto">
           <SidebarNav density="rail" idPrefix="rail" />
         </div>
-        <div className="mt-4 flex flex-col items-center gap-1 border-t pt-4">
-          <RailProfileLink profile={profile} />
-          <SettingsNavItem density="rail" />
-          <SignOutButton density="rail" />
-        </div>
+        <AccountMenu rail />
       </aside>
 
       {/* Mobile header */}
@@ -210,10 +163,10 @@ export function AppShell() {
           if (event.target === event.currentTarget) closeDrawer();
         }}
         onClose={() => menuButtonRef.current?.focus()}
-        className="m-0 h-dvh max-h-none w-[min(20rem,85vw)] max-w-none bg-background p-0 text-foreground backdrop:bg-black/50 md:hidden"
+        className="m-0 h-dvh max-h-none w-[min(20rem,85vw)] max-w-none bg-background p-0 text-foreground md:hidden"
       >
         <div className="flex h-full flex-col px-4 py-4">
-          <div className="mb-6 flex items-center justify-between pl-3">
+          <div className="mb-4 flex items-center justify-between pl-3">
             <BrandMark />
             <Button variant="ghost" size="icon" aria-label="Close navigation" onClick={closeDrawer}>
               <X aria-hidden="true" />
@@ -222,7 +175,7 @@ export function AppShell() {
           <div className="flex-1 overflow-y-auto">
             <SidebarNav onNavigate={closeDrawer} idPrefix="drawer" />
           </div>
-          <SidebarFooter onNavigate={closeDrawer} />
+          <AccountMenu onNavigate={closeDrawer} />
         </div>
       </dialog>
 

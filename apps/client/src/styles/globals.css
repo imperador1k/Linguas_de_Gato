@@ -311,3 +311,29 @@
   0%, 100% { transform: translateY(0); }
   45% { transform: translateY(2px) rotate(2deg); }
 }
+
+/* Never derive a scrim from foreground: foreground is near-white in dark mode. */
+dialog::backdrop {
+  background: rgb(26 21 17 / 34%);
+  -webkit-backdrop-filter: blur(7px) saturate(.8);
+  backdrop-filter: blur(7px) saturate(.8);
+}
+.dark dialog::backdrop { background: rgb(6 5 4 / 56%); }
+.milo-track { position: relative; overflow: hidden; background: color-mix(in srgb, var(--brand) 19%, transparent); }
+.milo-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  border-radius: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .milo-track::after { width: 40%; animation: milo-wait 1.45s ease-in-out infinite alternate; }
+  .milo-float { animation: milo-float 2.6s ease-in-out infinite; }
+  .route-wait { animation: show-route 160ms step-end; }
+  .account-panel[open] { animation: account-open 150ms ease-out; }
+}
+@keyframes show-route { from { opacity: 0; } to { opacity: 1; } }
+@keyframes milo-wait { from { transform: translateX(0); } to { transform: translateX(150%); } }
+@keyframes milo-float { 50% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes account-open { from { opacity: 0; transform: translateY(6px); } }

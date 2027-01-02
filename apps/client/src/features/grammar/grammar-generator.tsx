@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
@@ -11,7 +12,7 @@ import {
   type GrammarTopic,
   type TargetedPractice,
 } from '@ldg/shared';
-import { LoaderCircle, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CheckGroup, ChoiceGroup, SELECT_CLASS } from '@/components/ui/choice-group';
@@ -130,18 +131,7 @@ export function GrammarGenerator({
       <p className="text-xs text-muted-foreground">Questions with more than one plausible answer are removed unless every correct answer is accepted.</p>
       <div className="flex flex-wrap items-center gap-2">
         {running ? (
-          <>
-            <Button disabled>
-              <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-              Generating…
-            </Button>
-            <Button variant="ghost" onClick={job.cancel}>
-              Cancel
-            </Button>
-            <span role="status" className="text-sm text-muted-foreground tabular-nums">
-              Writing and checking questions · {elapsed}s
-            </span>
-          </>
+          <GenerationStatus label="Writing and checking questions" elapsed={elapsed} cancel={job.cancel} />
         ) : (
           <Button onClick={() => void generate()} disabled={types.length === 0}>
             <Sparkles aria-hidden="true" />

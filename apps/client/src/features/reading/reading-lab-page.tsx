@@ -1,3 +1,4 @@
+import { GenerationStatus } from '@/components/ui/generation-status';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
@@ -13,7 +14,7 @@ import {
   type ReadingTextType,
   type WritingCategory,
 } from '@ldg/shared';
-import { ArrowRight, BookOpenText, CircleCheck, ClipboardPaste, LoaderCircle, Plus, ShieldCheck, Sparkles, Trash } from 'lucide-react';
+import { ArrowRight, BookOpenText, CircleCheck, ClipboardPaste, Plus, ShieldCheck, Sparkles, Trash } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
@@ -140,18 +141,7 @@ function GenerateText({ repository, onCreated, onDirtyChange }: CreateProps) {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {running ? (
-          <>
-            <Button disabled>
-              <LoaderCircle aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-              Writing…
-            </Button>
-            <Button variant="ghost" onClick={job.cancel}>
-              Cancel
-            </Button>
-            <span role="status" className="text-sm text-muted-foreground tabular-nums">
-              Writing your passage · {elapsed}s
-            </span>
-          </>
+          <GenerationStatus label="Writing your passage" elapsed={elapsed} cancel={job.cancel} />
         ) : (
           <Button onClick={() => void generate()}>
             <Sparkles aria-hidden="true" />
