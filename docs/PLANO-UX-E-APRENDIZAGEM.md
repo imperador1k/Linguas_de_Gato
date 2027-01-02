@@ -18,6 +18,19 @@ Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.m
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
 
+### Prioridade revista · aprender desde o zero e reter o que se pratica
+
+O tempo perdido na preparação de blocos curtos motivou a alteração de prioridade. Já foi implementado o arranque por ação de estudo, a reposição do relógio e a extensão até três horas. O Milo pisca os olhos, inclina a cabeça quando escuta e mexe a boca ao falar, respeitando a redução de movimento. A animação representa o estado da conversa e não avalia a pronúncia.
+
+**Verificação.** Testar os sete níveis e os orçamentos de 1 a 180 minutos. Em Chromium a 375 e 1280 px, abrir um plano de duas horas, praticar, pausar, reiniciar, abrir um ditado e uma conversa, escrever num bloco de cinco minutos e recuperar o tempo após expirar sem perder o texto. Manter a validação de uma semana com material real.
+
+**Próximas entregas, por ordem.** Manter a aplicação pessoal e os dados locais. O objetivo é conseguir resolver situações novas sem ler respostas prontas. As entregas abaixo complementam a tabela anterior. O trabalho de Writing e Speaking mantém-se previsto.
+
+1. **Primeira semana Pré-A1.** Criar uma sequência autónoma com áudio, significado em português, uma pergunta simples e exemplos que desaparecem aos poucos. Começar por cumprimentar, apresentar-se, pedir para repetir e agradecer. Variar interlocutor e situação. No sétimo dia, tentar uma apresentação diferente sem consultar o modelo. Se houver dificuldade, voltar apenas ao passo necessário.
+2. **Retenção e transferência.** Levar uma dificuldade de Writing à segunda versão e depois a uma conversa com o Milo. Voltar à mesma estrutura após uma semana com palavras diferentes. Distinguir tentativa autónoma, ajuda, erro e ausência de evidência. Evitar XP e recompensas por mera presença.
+3. **Pronúncia e ritmo.** Comparar um modelo de voz consistente com uma gravação local, escolher uma dificuldade de cada vez (vogais, sílaba tónica, redução ou ligação entre palavras) e experimentar numa frase inédita. Começar pela inteligibilidade e oferecer uma referência de sotaque a escolher. A transcrição por si só não mede sotaque. O diagnóstico do microfone em conversa contínua continua adiado.
+4. **Percurso por língua.** Separar os objetivos, as explicações na língua de apoio, as vozes, os exemplos e as revisões. Validar o primeiro percurso completo em inglês antes de adaptar os conteúdos para espanhol ou francês. Não exigir uma infraestrutura multiutilizador.
+
 ### Auditoria dos percursos de Pré-A1 a C2
 
 **Percurso inicial.** Selecionar Pré-A1 e, em Prática guiada → Ponto de partida, repetir, esconder e escrever três frases para cumprimentar, apresentar-se e agradecer. No Progress, voltar ao tema e tentar dizer as três frases seguidas sem ler. Em Pré-A1, A1 e A2, os geradores que começam em B1 oferecem uma ligação para praticar frases do nível escolhido noutro separador. A prática guiada é partilhada entre competências. Ainda não existe um curso completo de gramática ou escrita para principiantes.
@@ -68,9 +81,13 @@ Até confirmar, as escolhas ficam neste navegador, fora do backup. O rascunho de
 
 ## Começar pelo tempo disponível
 
-No **Today**, experimentar o plano sugerido de 15 minutos ou escolher entre 1 e 60 minutos. Nos dias difíceis, começar com cinco. Sem tarefas pendentes, uma sessão de quinze minutos combina cinco de prática guiada com dez de conversa. Com revisões, o plano dá prioridade às frases e palavras em atraso e aos objetivos do Milo. A partir de B1 pode retomar trabalho guardado e alternar escuta, leitura e escrita consoante o dia da semana. O plano é calculado no navegador sem pedidos de IA.
+No **Today**, experimentar o plano sugerido de 15 minutos ou escolher entre 1 e 180 minutos. Nos dias difíceis, começar com cinco. Sem tarefas pendentes, uma sessão de quinze minutos combina cinco de prática guiada com dez de conversa. Com revisões, o plano dá prioridade às frases e palavras em atraso e aos objetivos do Milo. A partir de B1 pode retomar trabalho guardado e alternar escuta, leitura e escrita consoante o dia da semana. O plano é calculado no navegador sem pedidos de IA.
 
-Cada bloco tem um temporizador que continua em segundo plano até ser pausado. **Concluir bloco** regista a tua confirmação. O fim do tempo e **Saltar bloco** não contam como conclusão. Volta ao Today para ajustar os minutos restantes. O plano diário fica neste navegador, fora do backup, e é renovado com a mudança de dia local. Os exercícios continuam a guardar os seus próprios resultados.
+**Começar agora** abre o destino do primeiro bloco com o tempo intacto. A primeira ação de prática inicia a contagem. Exemplos incluem escrever no rascunho, responder em Grammar, iniciar uma conversa, ouvir uma frase ou interagir com o texto de leitura. Para ler em silêncio ou começar por uma atividade fora da app, usar **Iniciar tempo**. A contagem pausa ao mudar de página ou ocultar o separador. Depois de uma pausa, tocar em **Retomar tempo**. **Reiniciar tempo** repõe a duração original e deixa o bloco pronto para começar. Mantém o trabalho, os resultados e os blocos anteriores. O cronómetro opcional do editor de Writing continua a medir separadamente o tempo do rascunho.
+
+Acima de uma hora, os principiantes alternam frases por tema, ditado e conversa. Os planos avançados intercalam também gramática e vocabulário com compreensão e produção. As durações são minutos de prática previstos, sem intervalos obrigatórios. O relógio não consegue identificar todas as interrupções dentro da mesma página. Pausar manualmente antes de voltar a escolher material sem sair da página.
+
+**Concluir bloco** regista a tua confirmação. O fim do tempo e **Saltar bloco** não contam como conclusão. Volta ao Today para ajustar os minutos restantes. O plano diário fica neste navegador, fora do backup, e é renovado com a mudança de dia local. Os exercícios continuam a guardar os seus próprios resultados.
 
 ### Como o Today escolhe um treino
 

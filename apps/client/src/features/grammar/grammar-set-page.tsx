@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import {
   canRequestReview,
   checkGrammarSet,
@@ -185,7 +186,7 @@ export function GrammarSetPage() {
                 topic={record.set.topic}
                 review={reviews.get(question.id)}
                 canReview={canRequestReview(record, question)}
-                onAnswer={(answer) => apply((current) => withGrammarAnswer(current, answer, Date.now()))}
+                onAnswer={(answer) => { beginPractice(); apply((current) => withGrammarAnswer(current, answer, Date.now())); }}
                 onReview={(response, answer) =>
                   apply(
                     (current) =>

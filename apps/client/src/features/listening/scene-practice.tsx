@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import { CALL_MESSAGE_LENGTH, formatTimestamp, personalSenseInputSchema, vocabularyKey, type SubtitleCue } from '@ldg/shared';
 import { ArrowRight, BookOpen, Play, Repeat, Square } from 'lucide-react';
 import { useState } from 'react';
@@ -41,6 +42,7 @@ export function ScenePractice({ audio, title, task, level }: {
   const draft = (prefix + summary.trim()).trim();
 
   function go(next: number) {
+    beginPractice();
     audio?.stop();
     setStep(next);
   }
@@ -81,7 +83,7 @@ export function ScenePractice({ audio, title, task, level }: {
             <span className="text-sm tabular-nums">Line {audio.start + 1} of {audio.total}</span>
             <Button size="sm" variant="secondary" disabled={audio.start + 1 >= audio.total} onClick={() => audio.select(audio.start + 1)}>Next</Button>
           </div>
-          {cue ? <Button variant="brand" className="justify-self-start" disabled={!audio.ready} onClick={() => audio.playing ? audio.stop() : audio.play()}>
+          {cue ? <Button variant="brand" className="justify-self-start" disabled={!audio.ready} onClick={() => { beginPractice(); audio.playing ? audio.stop() : audio.play(); }}>
             {audio.playing ? <><Square aria-hidden />Stop</> : <><Play aria-hidden />Play scene · {formatTimestamp(cue.startMs / 1000)}</>}
           </Button> : <Notice>This line starts outside the recording. Choose an earlier line.</Notice>}
         </>}

@@ -1,10 +1,25 @@
+import { topics, type Topic } from '../guided/topics';
 import { CATEGORY_INFO, type Course } from '@ldg/shared';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useMemo, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { ArrowRight, Check, Clock3, Pause, Play, SkipForward } from 'lucide-react';
+import { ArrowRight, Check, Clock3, RotateCcw, Pause, Play, SkipForward } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { queue, useStudy } from '../guided/study';
-import { buildSteps, dayKey, finish, planSchema, remaining, type Context, type Plan, type Step } from './planner';
+import { activityEvent } from './activity';
+import {
+  MAX_MINUTES,
+  prepare,
+  toggleTimer,
+  matchesBlock,
+  buildSteps,
+  dayKey,
+  finish,
+  planSchema,
+  remaining,
+  type Context,
+  type Plan,
+  type Step,
+} from './planner';
 
 const prompts: Record<Step['kind'], [string, string]> = {
   targeted: ['Treino personalizado', 'Pratica a dificuldade que apareceu em vários trabalhos.'],
@@ -75,42 +90,92 @@ export function useDaily() {
   }, [raw, day, study.language]);
   return { ...study, day, plan };
 }
-function start(plan: Plan, step: Step) {
-  save({ ...plan, timer: { running: true, end: Date.now() + step.minutes * 60000 } });
-}
-function Timer({ plan }: { plan: Plan }) {
-  const [now, setNow] = useState(Date.now);
+function Timer({ plan, controls = true }: { plan: Plan; controls?: boolean }) {
+  const [, tick] = useState(0);
   useEffect(() => {
     if (!plan.timer?.running) return;
-    const id = window.setInterval(() => setNow(Date.now()), 500);
+    const id = window.setInterval(() => {
+      tick((n) => n + 1);
+      if (!remaining(plan, Date.now())) clearInterval(id);
+    }, 500);
     return () => window.clearInterval(id);
-  }, [plan.timer]);
-  const seconds = Math.ceil(remaining(plan, now) / 1000);
+  }, [plan]);
+  const seconds = Math.ceil(remaining(plan, Date.now()) / 1000);
   const running = plan.timer?.running;
-  if (!seconds) return <span className="text-sm font-semibold">Tempo terminado</span>;
-  return (
-    <Button
-      variant="secondary"
-      size="sm"
-      onClick={() => {
-        const time = Date.now();
-        const left = remaining(plan, time);
-        setNow(time);
-        save({ ...plan, timer: running ? { running: false, left } : { running: true, end: time + left } });
-      }}
-    >
-      {running ? <Pause aria-hidden /> : <Play aria-hidden />}
-      <span className="sr-only">{running ? 'Pausar' : 'Retomar tempo'}</span>
-      <span className="tabular-nums">
-        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
-      </span>
-    </Button>
+  const ready = plan.timer && !plan.timer.running && plan.timer.ready;
+  const clock = (
+    <span className="tabular-nums">
+      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
+    </span>
   );
+  return (
+    <>
+      {!seconds ? (
+        <span className="text-sm font-semibold">Tempo terminado</span>
+      ) : !controls ? (
+        clock
+      ) : (
+        <Button
+          variant={ready ? 'brand' : 'secondary'}
+          size="sm"
+          onClick={() => save(toggleTimer(plan, Date.now()))}
+        >
+          {running ? <Pause aria-hidden /> : <Play aria-hidden />}
+          {running ? 'Pausar' : ready ? 'Iniciar tempo' : 'Retomar tempo'} {clock}
+        </Button>
+      )}
+      {controls && !ready && (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => save(prepare(plan))}
+          title="Repor a duração deste bloco sem apagar o trabalho"
+        >
+          <RotateCcw aria-hidden /> Reiniciar tempo
+        </Button>
+      )}
+    </>
+  );
+}
+
+// Navigation opens the material first. Only the first study action can start a ready timer.
+// An explicit pause always needs an explicit resume.
+function useActivityClock(plan: Plan | undefined, pathname: string) {
+  const previous = useRef(pathname);
+  useEffect(() => {
+    const changed = previous.current !== pathname;
+    previous.current = pathname;
+    if (!plan?.timer) return;
+    const active = matchesBlock(plan, pathname);
+    function pause() {
+      if (plan?.timer?.running && remaining(plan, Date.now()) > 0) save(toggleTimer(plan, Date.now()));
+    }
+    function begin() {
+      if (active && !document.hidden && plan?.timer && !plan.timer.running && plan.timer.ready)
+        save(toggleTimer(plan, Date.now()));
+    }
+    function visibility() {
+      if (document.hidden) pause();
+    }
+    if (changed && !document.hidden) pause();
+    window.addEventListener(activityEvent, begin);
+    window.addEventListener('ldg:study-stop', pause);
+    window.addEventListener('pagehide', pause);
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      window.removeEventListener(activityEvent, begin);
+      window.removeEventListener('ldg:study-stop', pause);
+      window.removeEventListener('pagehide', pause);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [plan, pathname]);
 }
 function title(step: Step) {
   return step.evidence ? 'Treino · ' + CATEGORY_INFO[step.evidence.category].label : prompts[step.kind][0];
 }
 function reason(step: Step) {
+  const topic = new URLSearchParams(step.path.split('?')[1]).get('topic');
+  if (topic && Object.hasOwn(topics, topic)) return topics[topic as Topic];
   if (step.prioritySkill) return 'Prioridade do teu perfil · ' + step.prioritySkill;
   if (step.evidence) {
     const { errors, sources, focus } = step.evidence;
@@ -123,12 +188,15 @@ function reason(step: Step) {
   return null;
 }
 function instruction(step: Step, course?: Course) {
-  const level = course?.assessment?.enabled ? course.assessment.levels.Speaking ?? course.level : course?.level;
+  const level = course?.assessment?.enabled
+    ? (course.assessment.levels.Speaking ?? course.level)
+    : course?.level;
   if (step.evidence) {
     if (step.path.includes('?practise=') && !step.path.startsWith('/vocabulary'))
       return 'Gera um exercício sobre este tema e tenta responder sem pistas.';
     if (step.path.startsWith('/listening')) return 'Ouve novamente a passagem e verifica o que te escapou.';
-    if (step.path.startsWith('/reading')) return 'Relê o texto e procura a frase que justifica cada resposta.';
+    if (step.path.startsWith('/reading'))
+      return 'Relê o texto e procura a frase que justifica cada resposta.';
     return 'Escolhe as expressões mais difíceis e pratica-as em contexto.';
   }
   if (step.kind === 'chat') {
@@ -143,6 +211,7 @@ function instruction(step: Step, course?: Course) {
 export function SessionBar() {
   const { plan, course } = useDaily();
   const { pathname } = useLocation();
+  useActivityClock(plan, pathname);
   const [finishedHere, setFinishedHere] = useState(false);
   if (!plan || pathname === '/') return null;
   const step = plan.steps.find((s) => !s.result);
@@ -168,18 +237,27 @@ export function SessionBar() {
   }
   if (!plan.timer)
     return (
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3" lang="pt-PT">
+      <div
+        className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3"
+        lang="pt-PT"
+      >
         <Link to="/" className="text-sm underline">
           Plano de hoje
         </Link>
         <Link
           to={step.path}
           className={buttonVariants({ size: 'sm', className: 'h-auto max-w-full whitespace-normal py-2' })}
-          onClick={() => start(plan, step)}
+          onClick={() => save(prepare(plan))}
         >
           Seguinte · {title(step)} <ArrowRight />
         </Link>
       </div>
+    );
+  if (!matchesBlock(plan, pathname))
+    return (
+      <Link className="mb-5 block text-sm underline" to={step.path}>
+        Voltar ao bloco · {title(step)}
+      </Link>
     );
   return (
     <section
@@ -194,6 +272,11 @@ export function SessionBar() {
           {title(step)} · {step.minutes} min
         </h2>
         <p className="text-sm">{instruction(step, course)}</p>
+        {!plan.timer.running && plan.timer.ready && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            O tempo está parado. Começa ao praticar ou ao tocar em “Iniciar tempo”.
+          </p>
+        )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Timer plan={plan} />
@@ -219,7 +302,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
     setBudget('15');
   }, [day]);
   const minutes = Number(budget);
-  const valid = Number.isInteger(minutes) && minutes > 0 && minutes <= 60;
+  const valid = Number.isInteger(minutes) && minutes > 0 && minutes <= MAX_MINUTES;
   const previous = plan?.steps.filter((s) => s.result) ?? [];
   const proposal = valid
     ? buildSteps(minutes, {
@@ -277,7 +360,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
       {choosing && (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            {[5, 15, 30, 45].map((n) => (
+            {[5, 15, 30, 45, 60, 90, 120].map((n) => (
               <Button
                 key={n}
                 size="sm"
@@ -293,19 +376,19 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
               <input
                 type="number"
                 min={1}
-                max={60}
+                max={MAX_MINUTES}
                 value={budget}
-                className="h-9 w-16 rounded-lg border bg-card px-2"
+                className="h-9 w-20 rounded-lg border bg-card px-2"
                 onChange={(e) => setBudget(e.target.value)}
               />{' '}
               min
             </label>
           </div>
-          {!valid && <p role="alert">Escolhe entre 1 e 60 minutos inteiros.</p>}
+          {!valid && <p role="alert">Escolhe entre 1 e {MAX_MINUTES} minutos inteiros.</p>}
           {plan && (
             <p className="text-sm">
-              Ao começar, o novo plano substitui os blocos em aberto e o temporizador. Os blocos concluídos ficam
-              guardados.
+              Ao começar, o novo plano substitui os blocos em aberto e o temporizador. Os blocos concluídos
+              ficam guardados.
             </p>
           )}
         </>
@@ -342,8 +425,15 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
         <div className="flex flex-wrap items-center gap-3">
           <Button
             onClick={() => {
-              if (choosing) start({ date: day, language, steps: [...previous.slice(-88), ...proposal] }, current);
-              else if (!plan.timer) start(plan, current);
+              if (choosing)
+                save(
+                  prepare({
+                    date: day,
+                    language,
+                    steps: [...previous.slice(proposal.length - 100), ...proposal],
+                  }),
+                );
+              else if (!plan.timer) save(prepare(plan));
               setEditing(false);
               void navigate(current.path);
             }}
@@ -351,7 +441,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
             {choosing ? 'Começar agora' : plan.timer ? 'Voltar ao bloco' : 'Começar próximo bloco'}{' '}
             <ArrowRight aria-hidden />
           </Button>
-          {!choosing && plan.timer && <Timer plan={plan} />}
+          {!choosing && plan.timer && <Timer plan={plan} controls={false} />}
           {!choosing && (
             <Button variant="ghost" size="sm" onClick={() => save(finish(plan, 'skip'))}>
               Saltar bloco

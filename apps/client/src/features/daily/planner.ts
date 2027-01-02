@@ -1,3 +1,4 @@
+import { topics } from '../guided/topics';
 import { foundationPath, needsFoundation } from '../guided/path';
 import { practisePath } from '../personalized-training/practise-links';
 import {
@@ -13,6 +14,8 @@ import {
   languageCodeSchema,
 } from '@ldg/shared';
 import { z } from 'zod';
+
+export const MAX_MINUTES = 180;
 
 const activity = z.enum([
   'targeted',
@@ -45,7 +48,9 @@ const step = z.object({
   path: z
     .string()
     .max(512)
-    .regex(/^\/(?:practice|vocabulary|speaking|listening|reading|grammar|writing)(?:[/?][a-zA-Z0-9_?&=/-]*)?$/),
+    .regex(
+      /^\/(?:practice|vocabulary|speaking|listening|reading|grammar|writing)(?:[/?][a-zA-Z0-9_?&=/-]*)?$/,
+    ),
   result: z.enum(['done', 'skip']).optional(),
 });
 export const planSchema = z.object({
@@ -55,7 +60,11 @@ export const planSchema = z.object({
   timer: z
     .discriminatedUnion('running', [
       z.object({ running: z.literal(true), end: z.number() }),
-      z.object({ running: z.literal(false), left: z.number().nonnegative() }),
+      z.object({
+        running: z.literal(false),
+        left: z.number().nonnegative(),
+        ready: z.literal(true).optional(),
+      }),
     ])
     .optional(),
 });
@@ -99,7 +108,12 @@ export function dailyTargets(
       continue;
     targets.push({
       path,
-      evidence: { category, errors: insight.errors, sources: insight.sources, focus: focus.includes(category) },
+      evidence: {
+        category,
+        errors: insight.errors,
+        sources: insight.sources,
+        focus: focus.includes(category),
+      },
     });
   }
   return targets.sort((a, b) => Number(b.evidence.focus) - Number(a.evidence.focus));
@@ -110,7 +124,8 @@ export function dayKey(date: Date) {
 }
 
 export function buildSteps(minutes: number, context: Context): Step[] {
-  if (!Number.isInteger(minutes) || minutes < 1 || minutes > 60) throw new RangeError('Choose 1–60 minutes');
+  if (!Number.isInteger(minutes) || minutes < 1 || minutes > MAX_MINUTES)
+    throw new RangeError(`Choose 1–${MAX_MINUTES} minutes`);
   const steps: Step[] = [];
   let left = minutes;
   const add = (kind: Step['kind'], path: string, amount: number) => {
@@ -121,12 +136,16 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     left -= size;
   };
   const novice = !context.level || needsFoundation(context.level);
-  const resume = context.work.find((w) => w.media !== 'needs-file' && step.shape.path.safeParse(w.path).success);
+  const resume = context.work.find(
+    (w) => w.media !== 'needs-file' && step.shape.path.safeParse(w.path).success,
+  );
   if (!context.level || context.recall) add(context.recall ? 'recall' : 'learn', '/practice', 5);
   if (context.review) add('review', '/vocabulary/review', Math.min(5, Math.max(2, context.review)));
   if (context.train) add('train', '/vocabulary?train=due', 5);
-  const blocked = (path: string) => STUDY_SKILLS.some(skill =>
-    needsFoundation(context.levels?.[skill]) && path.split(/[/?]/)[1] === skill.toLowerCase());
+  const blocked = (path: string) =>
+    STUDY_SKILLS.some(
+      (skill) => needsFoundation(context.levels?.[skill]) && path.split(/[/?]/)[1] === skill.toLowerCase(),
+    );
   const target = context.targets?.find(
     (t) => !blocked(t.path) && !context.covered?.some((s) => s.evidence?.category === t.evidence.category),
   );
@@ -135,7 +154,8 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     steps[steps.length - 1]!.evidence = target.evidence;
   }
   if (context.goals) add('goal', '/speaking/conversation', 10);
-  if (resume && !novice && left >= 5 && !steps.some((s) => s.kind === 'targeted')) add('resume', resume.path, 10);
+  if (resume && !novice && left >= 5 && !steps.some((s) => s.kind === 'targeted'))
+    add('resume', resume.path, 10);
   // Preserve due work and active recommendations. Add at most one placement priority.
   const priorities = STUDY_SKILLS.filter((skill) => {
     const value = context.levels?.[skill];
@@ -163,7 +183,8 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     } else add(kind, path, priority === 'Speaking' ? 15 : 5);
     steps[0]!.prioritySkill = priority;
   }
-  if (!steps.length || (novice && !steps.some((s) => s.path.startsWith('/practice')))) add('learn', '/practice', 5);
+  if (!steps.length || (novice && !steps.some((s) => s.path.startsWith('/practice'))))
+    add('learn', '/practice', 5);
   if (novice && left > 12) add('repeat', '/practice?mode=dictation', Math.min(10, left - 10));
   if (!context.goals && steps[0]?.kind !== 'chat')
     add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
@@ -185,6 +206,36 @@ export function buildSteps(minutes: number, context: Context): Step[] {
       if (skills.some((s) => s.count > skill.count)) steps[steps.length - 1]!.weeklyCount = skill.count;
     }
   }
+  // Practise one situation three ways before switching to a new one.
+  if (minutes > 60 && novice) {
+    const situations = Object.keys(topics);
+    for (let i = 0; left; i++) {
+      const topic = situations[(context.weekday + i) % situations.length];
+      add('learn', '/practice?topic=' + topic, 5);
+      add('repeat', '/practice?mode=dictation&topic=' + topic, 5);
+      add('chat', '/speaking/conversation', 10);
+    }
+  }
+  // Longer plans alternate input, production and retrieval instead of looping two activities.
+  if (minutes > 60 && !novice) {
+    const cycle = [
+      ['repeat', '/practice?mode=dictation', 10],
+      ['grammar', '/grammar', 10],
+      ['chat', '/speaking/conversation', 15],
+      ['words', '/vocabulary', 5],
+      ['read', '/reading', 15],
+      ['write', '/writing', 15],
+      ['listen', '/listening/watch', 15],
+    ] as const;
+    while (left) {
+      for (const [kind, path, duration] of cycle) {
+        if (!left) break;
+        if (!blocked(path) && steps.at(-1)?.path !== path) add(kind, path, duration);
+      }
+      // Even if all assessed modules are below B1, keep making progress.
+      if (left && steps.at(-1)?.kind === 'repeat') add('learn', '/practice', 5);
+    }
+  }
   while (left) {
     const chat = steps.at(-1)?.path !== '/speaking/conversation';
     if (chat) add('chat', '/speaking/conversation', 10);
@@ -200,4 +251,21 @@ export function remaining(plan: Plan, now: number) {
 export function finish(plan: Plan, result: 'done' | 'skip'): Plan {
   const index = plan.steps.findIndex((s) => !s.result);
   return { ...plan, timer: undefined, steps: plan.steps.map((s, i) => (i === index ? { ...s, result } : s)) };
+}
+
+export function prepare(plan: Plan): Plan {
+  const step = plan.steps.find((s) => !s.result);
+  return step ? { ...plan, timer: { running: false, ready: true, left: step.minutes * 60000 } } : plan;
+}
+export function toggleTimer(plan: Plan, now: number): Plan {
+  const left = remaining(plan, now);
+  if (!left) return plan;
+  return {
+    ...plan,
+    timer: plan.timer?.running ? { running: false, left } : { running: true, end: now + left },
+  };
+}
+export function matchesBlock(plan: Plan, pathname: string) {
+  const path = plan.steps.find((s) => !s.result)?.path;
+  return !!path && path.split(/[/?]/)[1] === pathname.split('/')[1];
 }

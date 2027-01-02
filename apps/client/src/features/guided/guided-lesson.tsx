@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import { practiceCourse } from './path';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
 import { Volume2 } from 'lucide-react';
@@ -79,6 +80,7 @@ export function Lesson({
       if (run?.voice) voice.voice = run.voice;
       voice.rate = rate;
       voice.onstart = () => {
+        beginPractice();
         help();
         if (rate < 1) clean.current = false;
         setPlayed(true);
@@ -148,6 +150,7 @@ export function Lesson({
               setAnswer('');
               setHint(false);
               setPlayed(true);
+              beginPractice();
               setPhase('recall');
             }}
           >
@@ -200,7 +203,7 @@ export function Lesson({
               autoComplete="off"
               spellCheck={false}
               value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
+              onChange={(e) => { beginPractice(); setAnswer(e.target.value); }}
             />
           </label>
           <p role="status" className="text-sm">

@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import type { GrammarSetRecord } from '@ldg/shared';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -120,7 +121,7 @@ export function WeeklyReview({
             <legend className="mb-3 text-lg font-medium">{trial.question.prompt}</legend>
             {trial.question.options.map((option, index) => (
               <label key={index} className="flex items-center gap-3 rounded-lg border p-3 has-[:checked]:bg-accent">
-                <input type="radio" name="review" checked={(trial.answer?.index ?? selected) === index} onChange={() => select(index)} />
+                <input type="radio" name="review" checked={(trial.answer?.index ?? selected) === index} onChange={() => { beginPractice(); select(index); }} />
                 {option}
               </label>
             ))}

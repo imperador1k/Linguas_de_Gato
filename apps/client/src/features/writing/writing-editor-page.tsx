@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import {
   WRITING_LIMITS,
   WRITING_RECORD_VERSION,
@@ -274,6 +275,7 @@ export function WritingEditorPage() {
               aria-describedby={statusId}
               placeholder="Start writing here. Your draft is saved in this browser as you type."
               onChange={(event) => {
+                beginPractice();
                 setText(event.target.value);
                 queueSave(event.target.value, timer.current());
               }}
@@ -316,7 +318,7 @@ export function WritingEditorPage() {
                 size="sm"
                 onClick={() => {
                   if (timer.running) queueSave(text, timer.pause());
-                  else timer.start();
+                  else { beginPractice(); timer.start(); }
                 }}
               >
                 {timer.running ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}

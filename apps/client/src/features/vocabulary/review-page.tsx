@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import { dueEntries, scheduleReview, type ReviewRating, type VocabularyEntry } from '@ldg/shared';
 import { CircleCheck, Eye } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -114,7 +115,7 @@ export function VocabularyReviewPage() {
               {!revealed ? (
                 <div className="flex flex-col items-start gap-2">
                   <p className="text-sm text-muted-foreground">What does it mean here? Say it to yourself, then check.</p>
-                  <Button onClick={() => setRevealed(true)}>
+                  <Button onClick={() => { beginPractice(); setRevealed(true); }}>
                     <Eye aria-hidden="true" />
                     Show meaning
                   </Button>

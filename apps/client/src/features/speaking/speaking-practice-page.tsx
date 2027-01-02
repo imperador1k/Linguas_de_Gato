@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import {
   DEFAULT_TRANSCRIPTION_MAX_BYTES,
   SPEAKING_LIMITS,
@@ -307,6 +308,9 @@ export function SpeakingPracticePage() {
     maxBytes: DEFAULT_TRANSCRIPTION_MAX_BYTES,
   });
   const job = useTranscriptionJob();
+  useEffect(() => {
+    if (recorderState.status === 'recording') beginPractice();
+  }, [recorderState.status]);
   const recording = recorderState.status === 'recorded' ? recorderState.recording : null;
   const recordingUrl = useObjectUrl(recording?.blob ?? null);
   const keepChoice = useKeepChoice(recording?.blob.size ?? null, storage?.repository.persistent ?? true, MAX_STORED_RECORDING_BYTES);

@@ -1,10 +1,11 @@
+import { beginPractice, leavePractice } from '@/features/daily/activity';
 import { useEffect, useState, type RefObject } from 'react';
 import { Link } from 'react-router';
 import { SELECT_CLASS } from '@/components/ui/choice-group';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useDaily } from '../daily/daily-plan';
-import { remaining } from '../daily/planner';
+import { matchesBlock, remaining } from '../daily/planner';
 import { Lesson } from './guided-lesson';
 import { practicePool } from './study';
 import { choose, classify, type Turn } from './session';
@@ -27,8 +28,8 @@ export function SessionStart({ start }: { start: (timing: Timing) => void }) {
     return () => synth.removeEventListener('voiceschanged', refresh);
   }, [language]);
   const [minutes, setMinutes] = useState(10);
-  const daily = !!plan?.timer;
-  const ready = !daily || (plan.timer?.running && remaining(plan, Date.now()) > 0);
+  const daily = !!plan?.timer && matchesBlock(plan, '/practice');
+  const ready = !daily || (plan?.timer && (plan.timer.running || plan.timer.ready) && remaining(plan, Date.now()) > 0);
   return (
     <details className="rounded-xl border bg-card p-4">
       <summary className="cursor-pointer font-semibold">Ditado contínuo</summary>
@@ -70,9 +71,10 @@ export function SessionStart({ start }: { start: (timing: Timing) => void }) {
         )}
         <Button
           disabled={!ready}
-          onClick={() =>
-            start({ started: Date.now(), minutes, daily, voice: voices.find((v) => v.voiceURI === choice) })
-          }
+          onClick={() => {
+            beginPractice();
+            start({ started: Date.now(), minutes, daily, voice: voices.find((v) => v.voiceURI === choice) });
+          }}
         >
           Começar sessão
         </Button>
@@ -119,6 +121,9 @@ export function DictationSession({
     const id = window.setInterval(() => setNow(Date.now()), 500);
     return () => window.clearInterval(id);
   }, [ended, paused, seconds > 0]);
+  useEffect(() => {
+    if (timing.daily && ended) leavePractice();
+  }, [timing.daily, ended]);
   const original = turns.filter((t) => t.result === 'first' || t.result === 'assisted');
   const first = original.filter((t) => t.result === 'first').length;
   const hard = original.filter((t) => t.result === 'assisted');

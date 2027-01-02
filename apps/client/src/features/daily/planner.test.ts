@@ -6,6 +6,10 @@ import {
   dayKey,
   finish,
   remaining,
+  MAX_MINUTES,
+  prepare,
+  toggleTimer,
+  matchesBlock,
   planSchema,
   type Context,
   type Plan,
@@ -15,7 +19,7 @@ const context: Context = { level: 'C1', review: 0, train: 0, goals: 0, recall: f
 describe('daily plan', () => {
   it('allocates exactly the available minutes for every level and budget', () => {
     for (const level of [undefined, ...STUDY_LEVELS]) {
-      for (let budget = 1; budget <= 60; budget++) {
+      for (let budget = 1; budget <= MAX_MINUTES; budget++) {
         const steps = buildSteps(budget, { ...context, level });
         expect(steps.reduce((n, s) => n + s.minutes, 0)).toBe(budget);
         expect(steps.every((s) => s.minutes >= Math.min(2, budget))).toBe(true);
@@ -29,9 +33,9 @@ describe('daily plan', () => {
   it('balances retrieval, practice and open conversation', () => {
     expect(buildSteps(15, { ...context, level: 'Pre-A1' }).map((s) => s.minutes)).toEqual([5, 10]);
     expect(buildSteps(15, context).map((s) => s.minutes)).toEqual([5, 10]);
-    expect(buildSteps(30, { ...context, recall: true, review: 6, train: 2, goals: 1 }).map((s) => s.kind)).toEqual(
-      ['recall', 'review', 'train', 'goal', 'listen'],
-    );
+    expect(
+      buildSteps(30, { ...context, recall: true, review: 6, train: 2, goals: 1 }).map((s) => s.kind),
+    ).toEqual(['recall', 'review', 'train', 'goal', 'listen']);
     expect(
       buildSteps(15, {
         ...context,
@@ -62,9 +66,9 @@ describe('daily plan', () => {
     const next = finish(plan, 'skip');
     expect(next.timer).toBeUndefined();
     expect(finish(next, 'done').steps.map((s) => s.result)).toEqual(['skip', 'done']);
-    expect(planSchema.safeParse({ ...plan, steps: [{ ...plan.steps[0], path: '//example.com' }] }).success).toBe(
-      false,
-    );
+    expect(
+      planSchema.safeParse({ ...plan, steps: [{ ...plan.steps[0], path: '//example.com' }] }).success,
+    ).toBe(false);
     expect(dayKey(new Date(2027, 0, 1, 23, 59))).not.toEqual(dayKey(new Date(2027, 0, 2)));
   });
 });
@@ -104,7 +108,7 @@ describe('adaptive blocks', () => {
   it('fills remaining time from less practised skills and keeps the selected budget', () => {
     const week = { listening: 4, reading: 3, writing: 0 };
     expect(buildSteps(30, { ...context, week }).at(-1)).toMatchObject({ kind: 'write', weeklyCount: 0 });
-    for (let n = 1; n <= 60; n++) {
+    for (let n = 1; n <= MAX_MINUTES; n++) {
       const steps = buildSteps(n, { ...context, week, targets, goals: 1, review: 3 });
       expect(steps.reduce((a, s) => a + s.minutes, 0)).toBe(n);
       expect(steps.filter((s) => s.evidence).length).toBeLessThanOrEqual(1);
@@ -115,11 +119,42 @@ describe('adaptive blocks', () => {
 
 describe('mixed level profiles', () => {
   it('offers practice at foundation level instead of sending a beginner to advanced generators', () => {
-    const levels = {Listening:'A1', Reading:'A2', Writing:'A2'} as const;
-    const steps=buildSteps(60,{...context,levels});
-    expect(steps[0]).toMatchObject({kind:'repeat',prioritySkill:'Listening',path:'/practice?skill=Listening&mode=dictation'});
-    expect(steps.some(s=>['listen','read','write'].includes(s.kind))).toBe(false);
-    expect(steps.reduce((n,s)=>n+s.minutes,0)).toBe(60);
+    const levels = { Listening: 'A1', Reading: 'A2', Writing: 'A2' } as const;
+    const steps = buildSteps(60, { ...context, levels });
+    expect(steps[0]).toMatchObject({
+      kind: 'repeat',
+      prioritySkill: 'Listening',
+      path: '/practice?skill=Listening&mode=dictation',
+    });
+    expect(steps.some((s) => ['listen', 'read', 'write'].includes(s.kind))).toBe(false);
+    expect(steps.reduce((n, s) => n + s.minutes, 0)).toBe(60);
     expect(planSchema.shape.steps.safeParse(steps).success).toBe(true);
+  });
+});
+
+describe('study time', () => {
+  const plan: Plan = { date: '2027-1-1', language: 'en', steps: buildSteps(120, context) };
+  it('preserves the full budget while preparing and resets only the current clock', () => {
+    const prepared = prepare(finish(plan, 'done'));
+    const full = prepared.steps[1]!.minutes * 60000;
+    expect(remaining(prepared, 99999999)).toBe(full);
+    expect(matchesBlock(prepared, '/writing')).toBe(false);
+    expect(matchesBlock(prepared, '/speaking/conversation')).toBe(true);
+    const started = toggleTimer(prepared, 2000);
+    const paused = toggleTimer(started, 62000);
+    expect(remaining(paused, 500000)).toBe(full - 60000);
+    expect(prepare(paused)).toEqual(prepared);
+    expect(prepare(started)).toEqual(prepared);
+    const expired = toggleTimer(paused, 500000);
+    expect(remaining(expired, 500000 + full)).toBe(0);
+    expect(prepare(expired)).toEqual(prepared);
+  });
+  it('uses a varied two-hour plan and rejects longer than the configured maximum', () => {
+    expect(plan.steps.map((s) => s.kind)).toEqual(
+      expect.arrayContaining(['grammar', 'write', 'read', 'listen', 'chat', 'repeat']),
+    );
+    const novice = buildSteps(120, { ...context, level: 'Pre-A1' });
+    expect(novice.some(s => s.path === '/practice?mode=dictation&topic=travel')).toBe(true);
+    expect(() => buildSteps(MAX_MINUTES + 1, context)).toThrow();
   });
 });

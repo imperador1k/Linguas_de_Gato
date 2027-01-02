@@ -1,3 +1,4 @@
+import { beginPractice, leavePractice } from '@/features/daily/activity';
 import { CoachingSuggestion } from './coaching';
 import type { MiloTarget } from '@ldg/shared';
 import { speakingLevel } from '@/features/guided/study';
@@ -67,12 +68,12 @@ export function VoiceChatPage() {
           <PersonalSettings memory={memory} />
           {practicePhrase && <p className="text-sm">From guided practice · {practicePhrase}</p>}
           {scene === 'friends' && !practicePhrase && level !== 'A1' && level !== 'A2' &&
-            <CoachingSuggestion level={level} start={selected => { setCoaching(selected); setActive(true); }} />}
-          <GoalPicker start={selected => { setGoal(selected); setActive(true); }} />
-          <Button variant="brand" onClick={() => setActive(true)}>Start conversation</Button>
+            <CoachingSuggestion level={level} start={selected => { setCoaching(selected); beginPractice(); setActive(true); }} />}
+          <GoalPicker start={selected => { setGoal(selected); beginPractice(); setActive(true); }} />
+          <Button variant="brand" onClick={() => { beginPractice(); setActive(true); }}>Start conversation</Button>
           <p className="text-xs leading-relaxed text-muted-foreground">Your browser may process voice online. Groq receives the situation, level, your message and up to six previous exchanges as text. Saved memories are included only when both memory switches are on. The app keeps this chat only while the conversation is open. It does not score pronunciation.</p>
         </div>
-      ) : <Chat coaching={coaching} practicePhrase={goal ? '' : practicePhrase} initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setCoaching(null); setPracticePhrase(''); setCinemaDraft(''); setActive(false); setGoal(null); }} />}
+      ) : <Chat coaching={coaching} practicePhrase={goal ? '' : practicePhrase} initialDraft={scene === 'cinema' ? cinemaDraft : ''} memory={memory} scene={scene} level={level} goal={goal} end={() => { memory.reset(); setCoaching(null); setPracticePhrase(''); setCinemaDraft(''); leavePractice(); setActive(false); setGoal(null); }} />}
     </div>
   );
 }

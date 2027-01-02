@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import {
   GAP_MARKER,
   describeMatch,
@@ -168,7 +169,7 @@ function QuestionView({ setId, question, onSubmit }: { setId: string; question: 
           lang={answerLang}
           maxLength={120}
           disabled={busy}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => { beginPractice(); setText(event.target.value); }}
           className="h-12 font-serif text-[1.25rem]"
         />
         <p className="text-xs text-muted-foreground">Press Enter to check.</p>

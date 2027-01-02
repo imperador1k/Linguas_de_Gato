@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
@@ -186,7 +187,7 @@ function QuestionCard({
                   submitted && selected && !isKey && 'border-destructive bg-destructive-subtle',
                 )}
               >
-                <input type="radio" name={`${id}-o`} checked={selected} onChange={() => onAnswer({ format: 'multiple_choice', questionId: question.id, selectedIndex: index })} className="mt-1 size-4 accent-[var(--brand)]" />
+                <input type="radio" name={`${id}-o`} checked={selected} onChange={() => { beginPractice(); onAnswer({ format: 'multiple_choice', questionId: question.id, selectedIndex: index }); }} className="mt-1 size-4 accent-[var(--brand)]" />
                 <span className="min-w-0 flex-1">
                   {option}
                   {isKey ? <span className="mt-0.5 block text-xs font-medium text-success">Correct answer</span> : null}
@@ -206,7 +207,7 @@ function QuestionCard({
             disabled={submitted}
             maxLength={1000}
             placeholder="Answer in your own words"
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => { beginPractice(); setDraft(event.target.value); }}
             onBlur={() => draft !== shortText && onAnswer({ format: 'short_answer', questionId: question.id, text: draft, selfAssessment: null })}
             className={FIELD_CLASS}
           />

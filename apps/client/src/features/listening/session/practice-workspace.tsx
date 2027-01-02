@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import { ScenePractice } from '../scene-practice';
 import { sceneLines } from '../scene-range';
 import {
@@ -291,6 +292,7 @@ export function PracticeWorkspace({
 
   useEffect(() => {
     if (!state.playing) savePlayback();
+    else beginPractice();
   }, [state.playing, state.playbackRate, savePlayback]);
 
   useEffect(() => {

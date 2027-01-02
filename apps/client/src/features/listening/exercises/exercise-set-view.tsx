@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import {
   formatTimestamp,
   questionOutcome,
@@ -248,6 +249,7 @@ export function ExerciseSetView({
   }, [submitted]);
 
   function answer(value: ListeningAnswer) {
+    beginPractice();
     onChange((current) => withListeningAnswer(current, value, Date.now()));
   }
 

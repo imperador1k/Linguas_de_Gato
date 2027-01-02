@@ -1,3 +1,4 @@
+import { beginPractice } from '@/features/daily/activity';
 import type { ReadingTextRecord } from '@ldg/shared';
 import { CircleCheck, ListChecks, Search, SlidersHorizontal } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
@@ -184,6 +185,8 @@ export function ReaderPage() {
           <article className="rounded-xl border bg-card px-5 py-7 shadow-xs sm:px-10 sm:py-10">
             <div
               ref={articleRef}
+              onPointerDown={beginPractice}
+              onWheel={beginPractice}
               lang="en"
               className={cn('mx-auto text-foreground selection:bg-brand-subtle', WIDTH_CLASSES[preferences.width], SIZE_CLASSES[preferences.size], SPACING_CLASSES[preferences.spacing], preferences.font === 'serif' ? 'font-serif' : 'font-sans')}
             >
