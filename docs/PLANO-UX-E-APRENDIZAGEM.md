@@ -18,17 +18,27 @@ Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.m
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
 
+### Primeira semana Pré-A1
+
+Em **Guided practice → Primeira semana** ou `/practice?mode=week`, praticar um diálogo por dia ao ritmo do aluno. Um perfil Pré-A1 recebe este bloco no início de um plano novo enquanto houver falas por concluir. O acesso direto preserva o nível atual. Não há bloqueio pelo calendário.
+
+Cada dia inclui três falas, tradução, áudio do navegador e uma resposta a dizer em voz alta e depois escrever. O modelo completo dá lugar a pistas parciais e, a partir do quinto dia, a tentativas sem exemplo visível. No sétimo dia, apresentar uma nova personagem e depois tentar uma apresentação verdadeira em voz alta. O resumo permite repetir uma fala sem substituir o primeiro resultado.
+
+O perfil local e a cópia de segurança guardam a sequência de resultados e se houve ajuda ou tentativa falhada na fala pendente. Não guardam as respostas desta atividade. A verificação escrita aceita um conjunto limitado de variantes. A fala e a pronúncia não são avaliadas.
+
+**Verificação.** Testes de seleção do bloco, variantes de resposta, retoma, limites e contrato do perfil. Percurso de 21 falas em Chromium a 375 e 1280 px com voz simulada, incluindo recarregamento, repetição e ajuda. Falta experimentar com voz real e confirmar se, após sete dias, um principiante consegue apresentar-se sem apoio numa situação diferente.
+
 ### Ajustes de navegação e tempo de prática
 
 A barra de transição fica fixa sobre a página. Em Chromium, ao atrasar a abertura de Grammar, a posição e a largura do conteúdo mantiveram-se a 375, 820 e 1280 px. O arranque e a geração de exercícios mantêm as animações anteriores.
 
 Na prática guiada, **Tempo de prática** permite iniciar um relógio opcional de 1 a 180 minutos. **Ajustar tempo** altera a duração total e conserva o tempo estudado e o estado de pausa. No plano diário, altera apenas o bloco ativo e o total do dia. Verificar com um bloco de cinco minutos em pausa após dois minutos de estudo. Ao escolher doze minutos devem restar dez, ainda em pausa. Os testes do planeador cobrem também a preparação, os limites e a extensão após terminar o tempo.
 
-O relógio livre termina ao sair da página ou concluir o ditado contínuo. O do plano diário fica guardado no navegador. A próxima prioridade continua a ser a primeira semana Pré-A1.
+O relógio livre termina ao sair da página ou concluir o ditado contínuo. O do plano diário fica guardado no navegador.
 
 ### Entrega visual · navegação e esperas
 
-Esta entrega antecipou uma revisão visual a pedido do utilizador. A próxima prioridade continua a ser a primeira semana Pré-A1, seguida da retenção em Writing e Speaking e do treino de pronúncia.
+Esta entrega antecipou uma revisão visual a pedido do utilizador.
 
 - O ecrã inicial mostra o Milo desde a chegada do HTML e durante a verificação de sessão. A navegação entre páginas usa uma barra discreta nas transições mais lentas. Nenhuma espera artificial foi introduzida.
 - A geração mostra a atividade em curso com uma barra indeterminada, o tempo decorrido onde disponível e a opção de cancelar. As animações respeitam a redução de movimento.
@@ -43,7 +53,7 @@ O tempo perdido na preparação de blocos curtos motivou a alteração de priori
 
 **Próximas entregas, por ordem.** Manter a aplicação pessoal e os dados locais. O objetivo é conseguir resolver situações novas sem ler respostas prontas. As entregas abaixo complementam a tabela anterior. O trabalho de Writing e Speaking mantém-se previsto.
 
-1. **Primeira semana Pré-A1.** Criar uma sequência autónoma com áudio, significado em português, uma pergunta simples e exemplos que desaparecem aos poucos. Começar por cumprimentar, apresentar-se, pedir para repetir e agradecer. Variar interlocutor e situação. No sétimo dia, tentar uma apresentação diferente sem consultar o modelo. Se houver dificuldade, voltar apenas ao passo necessário.
+1. **Primeira semana Pré-A1 · implementada, a validar com principiantes.** A próxima implementação é a transferência de Writing para Speaking.
 2. **Retenção e transferência.** Levar uma dificuldade de Writing à segunda versão e depois a uma conversa com o Milo. Voltar à mesma estrutura após uma semana com palavras diferentes. Distinguir tentativa autónoma, ajuda, erro e ausência de evidência. Evitar XP e recompensas por mera presença.
 3. **Pronúncia e ritmo.** Comparar um modelo de voz consistente com uma gravação local, escolher uma dificuldade de cada vez (vogais, sílaba tónica, redução ou ligação entre palavras) e experimentar numa frase inédita. Começar pela inteligibilidade e oferecer uma referência de sotaque a escolher. A transcrição por si só não mede sotaque. O diagnóstico do microfone em conversa contínua continua adiado.
 4. **Percurso por língua.** Separar os objetivos, as explicações na língua de apoio, as vozes, os exemplos e as revisões. Validar o primeiro percurso completo em inglês antes de adaptar os conteúdos para espanhol ou francês. Não exigir uma infraestrutura multiutilizador.

@@ -1,5 +1,5 @@
 import { topics } from '../guided/topics';
-import { foundationPath, needsFoundation } from '../guided/path';
+import { foundationPath, needsFoundation, weekPath } from '../guided/path';
 import { practisePath } from '../personalized-training/practise-links';
 import {
   STUDY_SKILLS,
@@ -71,6 +71,7 @@ export const planSchema = z.object({
 export type Plan = z.infer<typeof planSchema>;
 export type Step = z.infer<typeof step>;
 export interface Context {
+  firstWeek?: boolean;
   levels?: Partial<Record<StudySkill, StudyLevel>>;
   level?: StudyLevel;
   recall: boolean;
@@ -139,6 +140,8 @@ export function buildSteps(minutes: number, context: Context): Step[] {
   const resume = context.work.find(
     (w) => w.media !== 'needs-file' && step.shape.path.safeParse(w.path).success,
   );
+  if (context.firstWeek && context.level === 'Pre-A1' && !context.covered?.some((s) => s.path === weekPath))
+    add('learn', weekPath, 5);
   if (!context.level || context.recall) add(context.recall ? 'recall' : 'learn', '/practice', 5);
   if (context.review) add('review', '/vocabulary/review', Math.min(5, Math.max(2, context.review)));
   if (context.train) add('train', '/vocabulary?train=due', 5);
