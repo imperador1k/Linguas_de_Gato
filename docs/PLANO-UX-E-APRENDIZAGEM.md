@@ -26,6 +26,19 @@ Na prática guiada, **Tempo de prática** permite iniciar um relógio opcional d
 
 O relógio livre termina ao sair da página ou concluir o ditado contínuo. O do plano diário fica guardado no navegador. A próxima prioridade continua a ser a primeira semana Pré-A1.
 
+### Recomeçar ou recriar a prática guiada
+
+A prática guiada permite começar outra vez sem apagar o que já foi aprendido, exceto quando o objetivo é reiniciar o curso.
+
+- Numa frase, **Recomeçar frase** limpa a resposta, pistas e feedback e repõe o passo inicial (mostrar a frase ou ouvir o ditado). As revisões guardadas mantêm-se e a ajuda já usada nesta frase continua a contar para não a apresentar como recordação autónoma.
+- Em **Opções de estudo**, **Recomeçar prática** limpa a ronda atual e as ajudas desta ronda; as datas de revisão mantêm-se. **Recomeçar estudo** pede confirmação e apaga as datas de revisão de todas as frases e as contagens do ditado contínuo deste curso. O nível, o objetivo, a avaliação por competência e os ditados de IA mantêm-se. Não existe anulação; um backup anterior pode restaurar o estado.
+- No **ditado contínuo**, **Recomeçar** durante a sessão e **Recomeçar sessão** no resumo limpam as respostas e o resumo em memória e voltam a começar com o mesmo tema e voz. O relógio livre recomeça com a última duração ajustada; no plano diário, o bloco ativo regressa à duração total e fica a contar. As frases já corrigidas mantêm as suas revisões e contagens guardadas. **Novo ditado** no resumo volta à configuração para escolher outro tema, voz ou tempo.
+- Ao ajustar o tempo antes de recomeçar, aplica-se a duração nova. O relógio livre continua a terminar ao sair da página ou ao concluir o ditado contínuo; o do plano diário fica guardado.
+
+**Verificação.** Testes de lógica para `restartStudy` (revisões e contagens apagadas, plano e ditados de IA preservados) e para a fila reiniciada. Em Chromium a 1440 e 375 px: errar e recomeçar uma frase, responder e avançar, recomeçar a prática sem apagar revisões, cancelar e confirmar o recomeço do estudo, ajustar o tempo de 5 para 20 minutos e recomeçar uma sessão contínua (incluindo o relógio livre e o bloco diário), voltar a configurar outro ditado e verificar ausência de erros de consola e de overflow horizontal. A gravação de voz, a qualidade do áudio e a retenção numa semana com material real continuam por validar.
+
+**Limitações.** O resumo do ditado contínuo não é guardado como histórico próprio; recomeçar limpa apenas os resultados dessa sessão em memória, mantendo as revisões e os totais diários já gravados. No plano diário, reiniciar o bloco repõe o tempo do bloco ativo, mas conserva os blocos concluídos. A próxima prioridade continua a ser a primeira semana Pré-A1.
+
 ### Entrega visual · navegação e esperas
 
 Esta entrega antecipou uma revisão visual a pedido do utilizador. A próxima prioridade continua a ser a primeira semana Pré-A1, seguida da retenção em Writing e Speaking e do treino de pronúncia.

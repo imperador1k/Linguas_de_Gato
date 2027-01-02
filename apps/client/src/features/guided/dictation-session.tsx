@@ -1,5 +1,6 @@
 import { beginPractice, leavePractice } from '@/features/daily/activity';
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { RotateCcw } from 'lucide-react';
 import { Link } from 'react-router';
 import { SELECT_CLASS } from '@/components/ui/choice-group';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
@@ -13,7 +14,7 @@ import { practicePool } from './study';
 import { choose, classify, type Turn } from './session';
 import type { Selection } from './topics';
 
-export type Timing = { started: number; daily: boolean; voice?: SpeechSynthesisVoice };
+export type Timing = { started: number; minutes: number; daily: boolean; voice?: SpeechSynthesisVoice };
 export function SessionStart({ clock, start }: { clock: PracticeClock; start: (timing: Timing) => void }) {
   const [expanded, setExpanded] = useState(false);
   const { plan, daily, language } = clock;
@@ -77,10 +78,12 @@ export function SessionStart({ clock, start }: { clock: PracticeClock; start: (t
             onClick={() => {
               const started = Date.now();
               if (plan && remaining(plan, started) <= 0) return;
+              const minutes = plan?.steps.find((step) => !step.result)?.minutes ?? Number(clock.draft);
+              if (!Number.isInteger(minutes) || minutes < 1 || minutes > MAX_MINUTES) return;
               beginPractice();
               if (plan?.timer && !plan.timer.running && !daily) clock.setLocal(toggleTimer(plan, started));
               else clock.start(started);
-              start({ started, daily, voice: voices.find((v) => v.voiceURI === choice) });
+              start({ started, minutes, daily, voice: voices.find((v) => v.voiceURI === choice) });
             }}
           >
             Começar sessão
@@ -115,15 +118,32 @@ export function DictationSession({
   const plan = timing.daily === clock.daily ? clock.plan : undefined;
   const pool = practicePool(language, course, topic);
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [started, setStarted] = useState(timing.started);
   const [current, setCurrent] = useState(() => choose(pool, course, [], timing.started));
   const [index, setIndex] = useState(0);
+  const [round, setRound] = useState(0);
   const [finished, setFinished] = useState(false);
   const [now, setNow] = useState(timing.started);
+  const minutesRef = useRef(timing.minutes);
+  const planMinutes = clock.plan?.steps.find((step) => !step.result)?.minutes;
+  if (planMinutes && planMinutes >= 1 && planMinutes <= MAX_MINUTES) minutesRef.current = planMinutes;
   const paused = !!plan?.timer && !plan.timer.running;
   const left = plan ? remaining(plan, Date.now()) : 0;
   const seconds = Math.ceil(left / 1000);
   const next = choose(pool, course, turns, now);
   const ended = finished || !current || !pool.some((item) => item.id === current.id);
+  function restart() {
+    const restartAt = Date.now();
+    if (!timing.daily || clock.daily) clock.restartClock(restartAt, minutesRef.current);
+    const first = choose(pool, course, [], restartAt);
+    setTurns([]);
+    setStarted(restartAt);
+    setCurrent(first);
+    setIndex(0);
+    setFinished(false);
+    setNow(restartAt);
+    setRound((value) => value + 1);
+  }
   useEffect(() => {
     if (ended || paused || !seconds) return;
     const id = window.setInterval(() => setNow(Date.now()), 500);
@@ -179,7 +199,14 @@ export function DictationSession({
         ) : (
           <p>Não concluíste nenhuma frase nesta sessão.</p>
         )}
-        <Button onClick={close}>Voltar aos ditados</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={restart}>
+            <RotateCcw aria-hidden /> Recomeçar sessão
+          </Button>
+          <Button variant="secondary" onClick={close}>
+            Novo ditado
+          </Button>
+        </div>
         <Link className={buttonVariants({ variant: 'ghost' })} to="/progress">
           Ver progresso
         </Link>
@@ -191,10 +218,15 @@ export function DictationSession({
         <span className="text-sm">
           {original.length}/{pool.length} frases · {first} à primeira
         </span>
-        {!timing.daily && plan && <Timer plan={plan} commit={clock.setLocal} />}
-        <Button variant="ghost" size="sm" onClick={() => setFinished(true)}>
-          Terminar ditado
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {!timing.daily && plan && <Timer plan={plan} commit={clock.setLocal} />}
+          <Button variant="ghost" size="sm" onClick={restart}>
+            <RotateCcw aria-hidden /> Recomeçar
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => setFinished(true)}>
+            Terminar ditado
+          </Button>
+        </div>
       </div>
       {!seconds && (
         <p role="status">O tempo terminou. Podes acabar esta frase ou ver o resumo ao terminar a sessão.</p>
@@ -202,7 +234,7 @@ export function DictationSession({
       {paused && <p role="status">Sessão em pausa.</p>}
       <div hidden={paused}>
         <Lesson
-          key={index}
+          key={round + '-' + index}
           language={language}
           course={course}
           topic={topic}
@@ -220,7 +252,7 @@ export function DictationSession({
           run={{
             task: current,
             voice: timing.voice,
-            started: timing.started,
+            started,
             paused,
             last: !seconds || !next,
             score: (clean) => classify(turns, current, clean),

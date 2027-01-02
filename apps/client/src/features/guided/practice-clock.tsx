@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { type LanguageCode } from '@ldg/shared';
 import { Button } from '@/components/ui/button';
-import { Timer, useDaily } from '../daily/daily-plan';
+import { Timer, saveDailyPlan, useDaily } from '../daily/daily-plan';
 import { Minutes } from '../daily/duration';
-import { MAX_MINUTES, dayKey, matchesBlock, toggleTimer, type Plan } from '../daily/planner';
+import { MAX_MINUTES, dayKey, matchesBlock, prepare, toggleTimer, type Plan } from '../daily/planner';
 
 export function startClock(minutes: number, language: LanguageCode, now: number): Plan {
   return {
@@ -40,6 +40,13 @@ export function usePracticeClock() {
     setLocal,
     start(now: number) {
       if (valid && !daily && !local) setLocal(startClock(minutes, language, now));
+    },
+    restartClock(now: number, chosenMinutes: number) {
+      if (daily) {
+        if (plan?.timer) saveDailyPlan(toggleTimer(prepare(plan), now));
+      } else {
+        setLocal(startClock(chosenMinutes, language, now));
+      }
     },
   };
 }

@@ -56,6 +56,15 @@ export function Lesson({
   function help() {
     assisted.current.add(task.id);
   }
+  function restartPhrase() {
+    window.speechSynthesis?.cancel();
+    clean.current = true;
+    setAnswer('');
+    setHint(false);
+    setPlayed(false);
+    setFeedback('');
+    setPhase(dictation ? 'recall' : 'study');
+  }
   const [hint, setHint] = useState(false);
   const [played, setPlayed] = useState(false);
   const [answer, setAnswer] = useState('');
@@ -244,6 +253,11 @@ export function Lesson({
           >
             Ver exemplo
           </Button>
+          {!run && (
+            <Button variant="ghost" type="button" onClick={restartPhrase}>
+              Recomeçar frase
+            </Button>
+          )}
         </form>
       )}
       {phase === 'done' && (
@@ -287,6 +301,9 @@ export function Lesson({
                   </Button>
                 </>
               )}
+              <Button variant="ghost" onClick={restartPhrase}>
+                Recomeçar frase
+              </Button>
               <Link className="text-center text-sm underline" to="/">
                 Voltar ao início
               </Link>

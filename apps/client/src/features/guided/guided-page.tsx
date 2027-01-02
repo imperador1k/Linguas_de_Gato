@@ -10,7 +10,8 @@ import { useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button } from '@/components/ui/button';
 import { SELECT_CLASS } from '@/components/ui/choice-group';
-import { batchKey, queue, useStudy } from './study';
+import { batchKey, queue, restartStudy, updateCourse, useStudy } from './study';
+import { ConfirmDialog } from '@/components/ui/dialog';
 import { StudySettings } from './study-settings';
 
 export function GuidedPage() {
@@ -19,6 +20,8 @@ export function GuidedPage() {
   const [timing, setTiming] = useState<Timing>();
   const assisted = useRef(new Set<string>());
   const [round, setRound] = useState(0);
+  const [confirmRestart, setConfirmRestart] = useState(false);
+  const [notice, setNotice] = useState('');
   const [params, setParams] = useSearchParams();
   const skill = params.get('skill');
   const course = practiceCourse(profile, skill);
@@ -45,6 +48,30 @@ export function GuidedPage() {
     else search.delete('topic');
     setParams(search, { replace: true });
     setExtraIndex(0);
+    setNotice('');
+  }
+  function restartRound() {
+    assisted.current.clear();
+    setExtraIndex(0);
+    setRound((value) => value + 1);
+    setTiming(undefined);
+    setNotice('Prática recomeçada.');
+  }
+  function restartCourse() {
+    const saved = updateCourse(language, (old) => {
+      if (!old) throw new Error('Missing course');
+      return restartStudy(old);
+    });
+    setConfirmRestart(false);
+    if (!saved) {
+      setNotice('Não foi possível recomeçar o estudo. Verifica o armazenamento do navegador.');
+      return;
+    }
+    assisted.current.clear();
+    setExtraIndex(0);
+    setRound((value) => value + 1);
+    setTiming(undefined);
+    setNotice('Estudo recomeçado. As frases voltam a estar disponíveis como novas.');
   }
   return (
     <div className="mx-auto max-w-xl">
@@ -152,11 +179,45 @@ export function GuidedPage() {
                 setExtraIndex(extra ? extraIndex + 1 : 0);
               }}
             />
+            <details className="rounded-xl border bg-card p-4 text-sm">
+              <summary className="cursor-pointer font-medium">Opções de estudo</summary>
+              <div className="mt-3 grid gap-3">
+                <p>
+                  Recomeça a ronda atual e limpa as ajudas desta prática. As revisões guardadas mantêm-se.
+                </p>
+                <Button variant="secondary" size="sm" className="justify-self-start" onClick={restartRound}>
+                  Recomeçar prática
+                </Button>
+                <p className="border-t pt-3">
+                  Recomeçar o estudo apaga as datas de revisão de todas as frases e as contagens do ditado
+                  contínuo deste curso. O nível, o objetivo e os ditados de IA mantêm-se.
+                </p>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="justify-self-start"
+                  onClick={() => setConfirmRestart(true)}
+                >
+                  Recomeçar estudo
+                </Button>
+                <span role="status">{notice}</span>
+              </div>
+            </details>
           </div>
         ) : (
           <StudySettings start />
         )}
       </div>
+      <ConfirmDialog
+        open={confirmRestart}
+        title="Recomeçar o estudo?"
+        description="Todas as datas de revisão e as contagens do ditado contínuo deste curso serão apagadas. O nível, o objetivo e os ditados de IA mantêm-se. Esta ação não pode ser anulada."
+        confirmLabel="Recomeçar estudo"
+        cancelLabel="Cancelar"
+        destructive
+        onConfirm={restartCourse}
+        onCancel={() => setConfirmRestart(false)}
+      />
     </div>
   );
 }

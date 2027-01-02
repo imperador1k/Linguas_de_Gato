@@ -103,6 +103,12 @@ export function withoutBatch(course: Course, id: string): Course {
   for (const item of batchLessons(removed)) delete reviews[item.id];
   return { ...course, reviews, batches: course.batches?.filter((b) => b.id !== id) };
 }
+// Start the guided course from scratch without losing the plan or generated sentences.
+export function restartStudy(course: Course): Course {
+  const restarted: Course = { ...course, reviews: {} };
+  delete restarted.dictationDays;
+  return restarted;
+}
 export function practicePool(language: LanguageCode, course: Course, topic?: Selection) {
   const generated = (course.batches ?? []).filter((b) => b.level === course.level).flatMap(batchLessons);
   const all = [...packs[language][course.level], ...generated];

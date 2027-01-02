@@ -60,6 +60,9 @@ function save(plan: Plan) {
   }
   window.dispatchEvent(new Event(key));
 }
+export function saveDailyPlan(plan: Plan) {
+  save(plan);
+}
 function subscribe(fn: () => void) {
   window.addEventListener(key, fn);
   window.addEventListener('storage', fn);
