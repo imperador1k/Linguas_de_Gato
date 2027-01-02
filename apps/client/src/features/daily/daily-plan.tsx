@@ -20,7 +20,7 @@ const prompts: Record<Step['kind'], [string, string]> = {
   listen: ['Escuta e pronúncia', 'Escolhe uma cena, ouve uma fala e imita o ritmo.'],
   read: ['Leitura', 'Lê um parágrafo e resume a ideia em voz alta.'],
   write: ['Escrita', 'Escreve um parágrafo a defender uma opinião.'],
-  repeat: ['Ouvir e repetir', 'Ouve devagar e depois repete ao ritmo normal.'],
+  repeat: ['Ditado e pronúncia', 'Ouve, escreve a frase e repete-a em voz alta.'],
 };
 const key = 'ldg.daily.v1';
 let volatile: string | null = null;

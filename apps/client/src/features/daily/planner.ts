@@ -158,7 +158,7 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     steps[0]!.prioritySkill = priority;
   }
   if (!steps.length || (novice && !steps.some((s) => s.path === '/practice'))) add('learn', '/practice', 5);
-  if (novice && left > 12) add('repeat', '/practice', Math.min(10, left - 10));
+  if (novice && left > 12) add('repeat', '/practice?mode=dictation', Math.min(10, left - 10));
   if (!context.goals && steps[0]?.kind !== 'chat')
     add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
   if (!novice) {
@@ -181,7 +181,7 @@ export function buildSteps(minutes: number, context: Context): Step[] {
   while (left) {
     const chat = steps.at(-1)?.path !== '/speaking/conversation';
     if (chat) add('chat', '/speaking/conversation', 10);
-    else add('repeat', '/practice', 8);
+    else add('repeat', '/practice?mode=dictation', 8);
   }
   return steps;
 }

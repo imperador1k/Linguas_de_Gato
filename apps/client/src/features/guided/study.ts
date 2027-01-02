@@ -1,3 +1,4 @@
+import type { Lesson, Topic } from './topics';
 import {
   DEFAULT_TARGET_LANGUAGE,
   STUDY_KEY,
@@ -10,7 +11,7 @@ import {
 import { useMemo, useSyncExternalStore } from 'react';
 import { english } from './english';
 
-type Pack = Record<Course['level'], readonly { id: string; phrase: string; cue: string; transfer: string }[]>;
+type Pack = Record<Course['level'], readonly Lesson[]>;
 const packs: Record<LanguageCode, Pack> = { en: english };
 const event = 'study-changed';
 function subscribe(listener: () => void) {
@@ -69,12 +70,13 @@ export function generationLevel(skill: StudySkill) {
   const level = skillLevel(skill);
   return level === 'Pre-A1' || level === 'A1' || level === 'A2' ? 'B1' : level;
 }
-export function queue(language: LanguageCode, course: Course, now: number) {
-  const tasks = packs[language][course.level];
+export function queue(language: LanguageCode, course: Course, now: number, topic?: Topic, extraIndex = 0) {
+  const all = packs[language][course.level];
+  const tasks = topic ? all.filter((t) => t.topic === topic) : all;
   const due = (id: string) => course.reviews[id]?.due ?? Infinity;
   const seen = tasks.filter((t) => course.reviews[t.id]).sort((a, b) => due(a.id) - due(b.id));
   const ready = seen.filter((t) => due(t.id) <= now);
-  const next = ready[0] ?? tasks.find((t) => !course.reviews[t.id]) ?? seen[0]!;
+  const next = ready[0] ?? tasks.find((t) => !course.reviews[t.id]) ?? seen[extraIndex % seen.length]!;
   const recalled = seen.filter((t) => (course.reviews[t.id]?.streak ?? 0) > 0).length;
   return {
     next,

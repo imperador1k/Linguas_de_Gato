@@ -1,10 +1,11 @@
+import { additionalLessons, type Lesson } from './topics';
 import type { StudyLevel } from '@ldg/shared';
 
 // IDs are permanent review keys. The cue stays visible during recall.
-function task(id: string, cue: string, phrase: string, transfer: string) {
-  return { id, cue, phrase, transfer };
+function task(id: string, cue: string, phrase: string, transfer: string): Lesson {
+  return { id, cue, phrase, transfer, topic: 'core' };
 }
-export const english = {
+const core = {
   'Pre-A1': [
     task('hello', 'Olá!', 'Hello!', 'Cumprimenta o Milo. Podes dizer “Hello, Milo!”'),
     task('name', 'Chamo-me Ana.', 'My name is Ana.', 'Apresenta-te com o teu nome. Troca Ana pelo teu nome.'),
@@ -111,3 +112,6 @@ export const english = {
     ),
   ],
 } satisfies Record<StudyLevel, ReturnType<typeof task>[]>;
+
+export const english: Record<StudyLevel, Lesson[]> = core;
+for (const level of Object.keys(english) as StudyLevel[]) english[level].push(...additionalLessons(level));
