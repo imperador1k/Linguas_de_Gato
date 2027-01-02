@@ -19,11 +19,68 @@ const assessment = z
     enabled: z.boolean(),
   })
   .strict();
+// Bound the collection so reviews and generated practice fit the backup preference limit.
+export const MAX_GUIDED_BATCHES = 30;
+const line = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .regex(/^[^\p{Cc}<>]+$/u);
+export const dictationRequestSchema = z
+  .object({
+    level: z.enum(STUDY_LEVELS),
+    situation: line(100),
+  })
+  .strict();
+const dictationItem = z
+  .object({
+    phrase: line(100)
+      .regex(/^[a-zA-Z ,.!?'’–-]+$/)
+      .regex(/[a-zA-Z]/),
+    cue: line(150),
+    transfer: line(160),
+  })
+  .strict()
+  .refine((item) => item.phrase.toLowerCase() !== item.cue.toLowerCase());
+
+export function phraseKey(value: string) {
+  return value
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[.!?,]/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+export const dictationResponseSchema = z
+  .object({
+    items: z
+      .array(dictationItem)
+      .length(3)
+      .refine((items) => new Set(items.map((item) => phraseKey(item.phrase))).size === items.length),
+  })
+  .strict();
+export const dictationBatchSchema = dictationRequestSchema
+  .extend({
+    id: z.uuid(),
+    items: dictationResponseSchema.shape.items,
+  })
+  .strict();
+export type DictationRequest = z.infer<typeof dictationRequestSchema>;
+export type DictationResponse = z.infer<typeof dictationResponseSchema>;
+export type DictationBatch = z.infer<typeof dictationBatchSchema>;
 const course = z
   .object({
     level: z.enum(STUDY_LEVELS),
     goal: z.enum(CEFR_LEVELS),
     assessment: assessment.optional(),
+    batches: z
+      .array(dictationBatchSchema)
+      .max(MAX_GUIDED_BATCHES)
+      .refine((rows) => new Set(rows.map((r) => r.id)).size === rows.length)
+      .optional(),
     reviews: z.record(z.string().regex(/^[a-z][a-z0-9-]{0,60}$/), review),
   })
   .strict()

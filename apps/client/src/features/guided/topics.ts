@@ -9,7 +9,8 @@ export const topics = {
   reactions: 'Reações e opiniões',
 } as const;
 export type Topic = keyof typeof topics;
-export type Lesson = { id: string; topic: Topic; cue: string; phrase: string; transfer: string };
+export type Selection = Topic | `ai-${string}`;
+export type Lesson = { id: string; topic: Selection; label?:string; cue: string; phrase: string; transfer: string };
 type Line = [key: string, cue: string, phrase: string, transfer: string];
 type Collection = Record<Exclude<Topic, 'core'>, [Line, Line, Line]>;
 

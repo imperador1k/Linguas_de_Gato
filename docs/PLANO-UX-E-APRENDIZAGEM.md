@@ -46,6 +46,16 @@ Em **Today → Escolher nível**, selecionar o ponto de partida e o objetivo. Pa
 - O plano e as datas ficam nas preferências locais incluídas no backup. O exercício não guarda o que escreves. A frase-modelo pode seguir como objetivo da conversa quando envias uma mensagem. Com memórias ativas, “Talk about my interests” prepara um pedido editável.
 - Próximo passo pedagógico — validar transferência para situações novas com áudio de locutores diferentes e comparar a necessidade de pistas por competência.
 
+### Criar ditados sem atualizar a aplicação
+
+Em **Prática guiada → Novo ditado com IA**, descreve uma situação ou usa **Sugerir tema**. **Gerar ditado** envia o nível geral do curso e a situação ao Groq. Não incluas dados pessoais. A geração requer ligação e usa a quota do fornecedor. As 126 frases de base continuam disponíveis sem geração.
+
+Cada conjunto traz três frases em inglês, uma tradução em português europeu e uma tarefa de aplicação por frase. A aplicação valida a estrutura, os limites de comprimento e as repetições, mas a tradução e a adequação ao nível podem falhar. Se o resultado for inválido ou repetir uma frase já disponível nesse nível, escolhe outra situação. A aplicação não repete o pedido automaticamente.
+
+Ouve antes de escrever. Se falhares, a pista indica onde começa a diferença. Depois de acertares, repete a frase ao ritmo da voz e tenta usar a expressão numa conversa com o Milo. A voz depende do navegador. A correção avalia a transcrição escrita, sem avaliar a pronúncia.
+
+O seletor **Tema** inclui os conjuntos guardados para o nível atual. O backup inclui as frases, a situação e as revisões. Podes guardar até 30 conjuntos por língua. Em **Gerir ditados**, remover um conjunto elimina também as datas de revisão dessas três frases.
+
 ### Antes de ativar outra língua
 
 Manter planos e revisões separados por língua-alvo. Cada pacote precisa de identificadores permanentes, tarefas, áudio e validação de respostas. A língua de apoio (hoje português) e a da interface (hoje maioritariamente inglês) devem ter catálogos independentes. Permitir acompanhar a língua-alvo na interface por opção, mantendo instruções acessíveis a iniciantes. Antes de ativar o seletor, migrar os registos antigos para inglês, separar memórias e histórico por contexto, parametrizar prompts, validar fontes de dicionário e testar a troca de língua e o restauro de backups.

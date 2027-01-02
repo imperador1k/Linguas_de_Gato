@@ -1,3 +1,4 @@
+import type { DictationRequest, DictationResponse } from '@ldg/shared';
 import type {
   AiProviderId,
   FollowUp, FollowUpRequest, CallRequest, CallReply, CallHintRequest, CallHint, CallReviewRequest, CallReview,
@@ -53,6 +54,7 @@ export interface TranscriptionProvider {
 }
 
 export interface SpeakingAssessmentProvider {
+  generateDictation(request: DictationRequest, signal: AbortSignal): Promise<DictationResponse>;
   readonly id: AiProviderId;
   readonly model: string;
   hint(request: CallHintRequest, signal: AbortSignal): Promise<CallHint>;

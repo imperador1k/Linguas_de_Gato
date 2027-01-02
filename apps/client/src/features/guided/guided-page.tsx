@@ -1,4 +1,5 @@
-import { topics, type Topic } from './topics';
+import { DictationGenerator } from './dictation-generator';
+import { topics, type Selection, type Topic } from './topics';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
 import { Volume2 } from 'lucide-react';
 import { useEffect, useState, useRef, type RefObject } from 'react';
@@ -6,7 +7,7 @@ import { Link, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { FIELD_CLASS, SELECT_CLASS } from '@/components/ui/choice-group';
-import { matches, queue, record, updateCourse, useStudy } from './study';
+import { dictationHint, batchKey, matches, queue, record, updateCourse, useStudy } from './study';
 import { StudySettings } from './study-settings';
 
 export function GuidedPage() {
@@ -15,7 +16,11 @@ export function GuidedPage() {
   const [round, setRound] = useState(0);
   const [params, setParams] = useSearchParams();
   const rawTopic = params.get('topic');
-  const topic = rawTopic && Object.hasOwn(topics, rawTopic) ? (rawTopic as Topic) : undefined;
+  const batches = course?.batches?.filter((b) => b.level === course.level) ?? [];
+  const topic =
+    rawTopic && (Object.hasOwn(topics, rawTopic) || batches.some((b) => batchKey(b) === rawTopic))
+      ? (rawTopic as Selection)
+      : undefined;
   const dictation = params.get('mode') === 'dictation';
   function setDictation(active: boolean) {
     const search = new URLSearchParams(params);
@@ -25,8 +30,9 @@ export function GuidedPage() {
   }
   const [extraIndex, setExtraIndex] = useState(0);
   const all = course && queue(language, course, Date.now());
-  function selectTopic(value?: Topic) {
+  function selectTopic(value?: Selection, listen = false) {
     const search = new URLSearchParams(params);
+    if (listen) search.set('mode', 'dictation');
     if (value) search.set('topic', value);
     else search.delete('topic');
     setParams(search, { replace: true });
@@ -43,7 +49,7 @@ export function GuidedPage() {
               <select
                 className={SELECT_CLASS}
                 value={topic ?? ''}
-                onChange={(e) => selectTopic((e.target.value || undefined) as Topic | undefined)}
+                onChange={(e) => selectTopic((e.target.value || undefined) as Selection | undefined)}
               >
                 <option value="">
                   Todos · {all?.seen}/{all?.total}
@@ -57,6 +63,20 @@ export function GuidedPage() {
                     </option>
                   );
                 })}
+                {batches.length > 0 && (
+                  <optgroup label="Os meus ditados">
+                    {batches.map((batch, i) => {
+                      const id = batchKey(batch);
+                      const summary = queue(language, course, Date.now(), id);
+                      return (
+                        <option key={id} value={id}>
+                          IA {batches.length - i} · {batch.situation} · {summary.seen}/{summary.total}
+                          {summary.ready ? ' · ' + summary.ready + ' para rever' : ''}
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                )}
               </select>
             </label>
             <div className="grid grid-cols-2 gap-2" role="group" aria-label="Modo">
@@ -75,13 +95,27 @@ export function GuidedPage() {
                 Ditado
               </Button>
             </div>
+            <DictationGenerator
+              key={language + course.level}
+              language={language}
+              course={course}
+              topic={topic}
+              selectTopic={selectTopic}
+            />
             {topic && all && all.ready > queue(language, course, Date.now(), topic).ready && (
               <button className="text-sm underline" onClick={() => selectTopic()}>
                 Há revisões noutros temas · Ver todos
               </button>
             )}
             <Lesson
-              key={[language, course.level, topic, dictation, round].join('-')}
+              key={[
+                language,
+                course.level,
+                topic,
+                dictation,
+                round,
+                course.batches?.map((b) => b.id).join(','),
+              ].join('-')}
               assisted={assisted}
               topic={topic}
               dictation={dictation}
@@ -117,7 +151,7 @@ function Lesson({
   language: LanguageCode;
   course: Course;
   advance: (extra: boolean) => void;
-  topic?: Topic;
+  topic?: Selection;
   dictation: boolean;
   extraIndex: number;
   showAll: () => void;
@@ -166,8 +200,8 @@ function Lesson({
         {phase === 'done' ? '3 · Usar' : phase === 'study' ? '1 · Repetir' : '2 · Recordar'}
       </div>
       <div>
-        <p className="mb-1 text-xs font-medium text-brand">
-          {topics[task.topic]} · {next.seen}/{next.total} {topic ? 'no tema' : 'no nível'}
+        <p className="mb-1 break-words text-xs font-medium text-brand">
+          {task.label ?? topics[task.topic as Topic]} · {next.seen}/{next.total} {topic ? 'no tema' : 'no nível'}
         </p>
         <h2 className="font-serif text-2xl">
           {dictation && phase === 'recall' ? 'Ouve e escreve o que ouves' : task.cue}
@@ -229,7 +263,7 @@ function Lesson({
               help();
               setFeedback(
                 dictation
-                  ? 'Ouve outra vez ou consulta a frase em “Ver exemplo”.'
+                  ? dictationHint(answer, task.phrase)
                   : 'Pode haver outras traduções. Tenta recordar a frase do exemplo ou volta a vê-la.',
               );
               return;

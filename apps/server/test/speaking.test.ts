@@ -593,3 +593,44 @@ describe('Milo coaching', () => {
     expect(mock).not.toHaveBeenCalled();
   });
 });
+
+describe('POST /api/practice/dictation', () => {
+  const request = { level: 'Pre-A1', situation: 'Pedir um café' };
+  const items = ['Tea, please.', 'Two coffees.', 'How much?'].map(phrase => ({
+    phrase, cue: 'Tradução de teste.', transfer: 'Experimenta outra bebida.',
+  }));
+  const send = (server: FastifyInstance, payload: object = request) => server.inject({
+    method: 'POST', url: '/api/practice/dictation', payload,
+    headers: { [CLIENT_HEADER]: CLIENT_HEADER_VALUE },
+  });
+
+  it('passes the situation separately from instructions and returns three items', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValue(chatResponse(JSON.stringify({ items })));
+    const server = await build(mock);
+    expect((await send(server)).json()).toEqual({ items });
+    const messages = sentBody(mock).messages as { content: string }[];
+    expect(messages[0]!.content).toContain(request.level);
+    expect(messages[0]!.content).not.toContain(request.situation);
+    expect(JSON.parse(messages.at(-1)!.content)).toEqual({ situation: request.situation });
+  });
+
+  it('rejects personal fields, unsupported levels and blank situations before calling Groq', async () => {
+    const mock = vi.fn<typeof fetch>();
+    const server = await build(mock);
+    for (const extra of [{ memories: [] }, { level: 'C3' }, { situation: '  ' }]) {
+      expect((await send(server, { ...request, ...extra })).statusCode).toBe(400);
+    }
+    expect(mock).not.toHaveBeenCalled();
+  });
+
+  it('rejects repeated lines and overly long sentences for beginners', async () => {
+    const mock = vi.fn<typeof fetch>().mockResolvedValueOnce(chatResponse(JSON.stringify({
+      items: [items[0], items[1], { ...items[0], phrase: 'tea please!' }],
+    }))).mockResolvedValueOnce(chatResponse(JSON.stringify({
+      items: [items[0], items[1], { ...items[2], phrase: 'I would like to order a sandwich.' }],
+    })));
+    const server = await build(mock);
+    expect((await send(server)).statusCode).toBe(502);
+    expect((await send(server)).statusCode).toBe(502);
+  });
+});

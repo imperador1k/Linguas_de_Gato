@@ -1,3 +1,4 @@
+import { dictationRequestSchema } from '@ldg/shared';
 import { callHintRequestSchema, callReviewRequestSchema, callRequestSchema, followUpRequestSchema, assessmentRequestSchema, transcriptFromSegments, type AssessmentResponse } from '@ldg/shared';
 import type { FastifyPluginAsync } from 'fastify';
 import { AppError, parseInput } from '../errors.js';
@@ -17,6 +18,17 @@ export interface SpeakingRoutesOptions {
  */
 export const speakingRoutes: FastifyPluginAsync<SpeakingRoutesOptions> = async (app, options) => {
   const limiter = createAiJobLimiter(options.maxConcurrent ?? 2);
+
+  app.post('/practice/dictation', async (request, reply) => {
+    const provider = options.ai.assessment;
+    if (!provider) throw AppError.providerUnavailable('A geração de ditados está indisponível.');
+    const body = parseInput(dictationRequestSchema, request.body, 'Guided dictation');
+    return limiter.run(request, reply, signal => provider.generateDictation(body, signal), {
+      timeoutMs: options.timeoutMs,
+      busyMessage: 'Já existe um pedido em curso. Tenta novamente daqui a pouco.',
+      label: 'guided dictation',
+    });
+  });
 
   app.post('/speaking/conversation', async (request, reply) => {
     const provider = options.ai.assessment;
