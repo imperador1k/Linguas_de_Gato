@@ -9,7 +9,9 @@ import {
 } from '@ldg/shared';
 import { CircleAlert, RotateCcw, Trash } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { WeeklyReview } from './weekly-review';
+import { dueAt, reviewPath } from './retention';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -26,6 +28,7 @@ const BACK = { to: '/grammar', label: 'Grammar' } as const;
 
 export function GrammarSetPage() {
   const { setId = '' } = useParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const storage = grammarStorage.use();
   const [record, setRecordState] = useState<GrammarSetRecord | null | 'missing'>(null);
@@ -88,6 +91,10 @@ export function GrammarSetPage() {
     return <PageHeader eyebrow="Grammar" title="Exercise not found" description={saveError ?? 'It may have been deleted, or it was saved in another browser.'} back={BACK} />;
   }
 
+  if (params.get('review') === 'week') return <>
+    {saveError && <p role="alert">{saveError} Your changes may not be saved.</p>}
+    <WeeklyReview key={record.id} row={record} apply={apply} />
+  </>;
   const checked = record.checkedAt !== null;
   const score = scoreGrammarSet(record);
   const byQuestion = new Map(record.answers.map((answer) => [answer.questionId, answer]));
@@ -142,6 +149,9 @@ export function GrammarSetPage() {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-4">
+          {record.retention && <Link className="rounded-lg border bg-card p-4 text-sm underline" to={reviewPath(record)}>
+            Mistake Trainer · {record.retention.trial?.answer ? 'See review result' : dueAt(record.retention) <= Date.now() ? 'Review now' : 'New question available ' + new Date(dueAt(record.retention)).toLocaleString()}
+          </Link>}
           {checked ? (
             <Card>
               <CardHeader>

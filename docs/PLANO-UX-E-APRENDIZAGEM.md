@@ -10,25 +10,26 @@ Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.m
 
 | Ordem | Estado | Resultado esperado | Como fechar |
 | --- | --- | --- | --- |
-| 1 | Próxima entrega | Voltar a testar uma dificuldade de gramática sete dias depois | Cumprir a lista de aceitação abaixo. |
-| 2 | A validar | Fazer uma semana de prática de inglês | Seguir a rotina de seis dias e repetir no sétimo dia com outro tema. Registar o que saiu sem pistas e onde houve bloqueios, incluindo áudio real. |
+| 1 | Implementado | Voltar a testar uma dificuldade de gramática sete dias depois | Validar a transferência para outro contexto com material real. |
+| 2 | Próxima validação | Fazer uma semana de prática de inglês | Seguir a rotina de seis dias e repetir no sétimo dia com outro tema. Registar o que saiu sem pistas e onde houve bloqueios, incluindo áudio real. |
 | 3 | A validar | Confirmar os percursos Pré-A1 e C2 | Com perfil novo, conseguir apresentar-se com apoio progressivamente menor. Em C2, terminar tarefas de Reading, Listening, Speaking, Writing e Grammar e verificar cada resultado no Progress uma única vez. |
 | 4 | Planeado | Aplicar o treino ao uso espontâneo | Reescrever um trecho de Writing e usar a mesma estrutura numa conversa nova com o Milo. Distinguir uso correto, tentativa com erro e ausência de tentativa. |
 | 5 | Planeado | Melhorar compreensão e vocabulário | Fechar as tarefas de Listening e Reading em “Próximas melhorias”. Rever as 10 000 entradas por amostragem antes dos marcos de 15 000 e 20 000 da secção 3. |
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
 
-### Próxima entrega · verificar a aprendizagem após sete dias
+### Mistake Trainer · revisão de Grammar após sete dias
 
-O Today já seleciona dificuldades recorrentes. O treino personalizado já abre Grammar, Writing e Speaking e permite partilhar exemplos por opção. O Milo já agenda objetivos. A primeira versão do **Mistake Trainer** deve reutilizar estas peças. Começar por Grammar, onde é possível verificar uma resposta concreta.
+O Today e o treino personalizado mantêm as recomendações atuais. A revisão também funciona quando se abre um exercício diretamente em Grammar. O cartão opcional no Today apresenta a revisão mais antiga e estima dois minutos, fora do cronómetro. O plano em curso fica intacto.
 
-- [ ] Seguir um caso de teste desde a recomendação até ao resultado guardado. Identificar os dados já disponíveis em `daily/planner.ts`, `personalized-training` e `progress` antes de alterar contratos.
-- [ ] Depois de concluir o treino, oferecer uma revisão da mesma categoria a partir do sétimo dia. Evitar duplicados ao reabrir a app. Respeitar o tempo escolhido e o plano em curso.
-- [ ] Usar uma pergunta diferente. Se não houver material disponível, permitir adiar ou gerar com confirmação. Uma falha da IA deixa a revisão pendente. Manter a partilha de exemplos opcional.
-- [ ] Mostrar no Progress a primeira tentativa e o resultado posterior, distinguindo acerto autónomo, ajuda, erro e falta de dados. Uma tarefa saltada não é um erro.
-- [ ] Testar antes e depois do prazo, histórico vazio, várias revisões, recarregamento, restauro de backup antigo e ecrã pequeno. Registar o resultado e as limitações nesta secção.
+1. Em **Grammar**, verificar uma ronda com pelo menos uma resposta. A primeira ronda não vazia após a atualização agenda uma revisão por conjunto, mesmo que esteja tudo certo. Repetir o exercício preserva a data e a pontuação de referência. Os exercícios antigos precisam de nova ronda porque o histórico anterior não separava respostas em branco.
+2. Após 168 horas, abrir a revisão pelo **Today**, pelo exercício ou pelo **Progress**. **Generate review** pede ao Groq quatro perguntas de escolha múltipla, o mínimo do gerador. Seguem o tema e o nível. Por opção, pode seguir também um excerto da regra da primeira resposta marcada como errada pela chave original. As respostas pessoais ficam no dispositivo.
+3. Guardar a primeira pergunta válida com enunciado distinto dos originais. A comparação ignora pontuação, maiúsculas e espaços. Não deteta paráfrases nem garante que a IA testou exatamente a mesma dificuldade. Sem ligação ou sem pergunta válida, a revisão continua pendente. É possível adiar ou retomar sem perder a pergunta guardada.
+4. **Show rule** regista ajuda mesmo após recarregar. **Check answer** fixa a primeira escolha. **Progress → Mistake Trainer** mostra a pontuação inicial entre as perguntas respondidas e o resultado da revisão com ou sem ajuda. Não há segunda contagem nas rondas normais. Apagar o conjunto elimina também a revisão.
 
-**Exemplo de aceitação.** Depois de treinar o passado simples e o presente perfeito num contexto de viagens, resolver uma pergunta sobre experiência profissional uma semana depois, sem consultar o modelo. O Progress deve permitir distinguir os dois momentos.
+**Verificação técnica.** Os testes cobrem prazos, várias revisões, histórico vazio, compatibilidade do formato de backup, respostas em branco, pistas e bloqueio da escolha. No Chromium a 375 e 1280 px, o percurso foi testado com relógio adiantado, falha de rede e geração simulada desde Grammar ao Today e ao Progress.
+
+**Próxima validação real.** Treinar uma estrutura num contexto de viagens e voltar a usá-la noutro contexto sete dias depois. Confirmar a relevância da pergunta do Groq e tentar uma frase espontânea com o Milo. Um acerto isolado de escolha múltipla dá evidência limitada. Registar as dificuldades em privado e escolher uma para a próxima semana.
 
 ### Ideias em espera
 

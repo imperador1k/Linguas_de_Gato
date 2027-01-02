@@ -104,8 +104,7 @@ const base = {
   rule: line(400),
 };
 
-export const grammarQuestionSchema = z.discriminatedUnion('type', [
-  z
+const grammarChoiceSchema = z
     .object({
       ...base,
       type: z.literal('multiple_choice'),
@@ -113,7 +112,10 @@ export const grammarQuestionSchema = z.discriminatedUnion('type', [
       correctOptionIndex: z.number().int().min(0).max(3),
       distractorExplanations: z.array(z.string().max(300)).min(3).max(4),
     })
-    .strict(),
+    .strict();
+
+export const grammarQuestionSchema = z.discriminatedUnion('type', [
+  grammarChoiceSchema,
   z.object({ ...base, type: z.literal('gap_fill'), acceptedAnswers: z.array(line(300)).min(1).max(6) }).strict(),
   z.object({ ...base, type: z.literal('error_correction'), acceptedAnswers: z.array(line(300)).min(1).max(6) }).strict(),
   z
@@ -206,10 +208,24 @@ export type GrammarCheckResult = z.infer<typeof grammarCheckResultSchema>;
 
 export const GRAMMAR_RECORD_VERSION = 1;
 
+const reviewChoice = grammarChoiceSchema.refine(q => q.correctOptionIndex < q.options.length);
+const retentionSchema = z.object({
+  missedId: z.string().min(1).max(16).optional(),
+  startedAt: z.number().int().nonnegative(),
+  answered: z.number().int().positive().max(GRAMMAR_LIMITS.maxQuestions),
+  correct: z.number().int().nonnegative(),
+  trial: z.object({
+    question: reviewChoice,
+    helped: z.boolean(),
+    answer: z.object({ index: z.number().int().nonnegative(), at: z.number().int().nonnegative() }).strict().nullable(),
+  }).strict().nullable(),
+}).strict().refine(r => r.correct <= r.answered && (!r.trial?.answer || r.trial.answer.index < r.trial.question.options.length));
+
 export const grammarSetRecordSchema = z.object({
   id: z.string().min(1).max(128),
   version: z.literal(GRAMMAR_RECORD_VERSION),
   set: grammarSetSchema,
+  retention: retentionSchema.optional(),
   types: z.array(grammarQuestionTypeSchema).min(1),
   discarded: z.number().int().nonnegative(),
   model: z.string().min(1).max(100),

@@ -1,3 +1,5 @@
+import { dueReviews, reviewPath } from '../grammar/retention';
+import { GRAMMAR_TOPIC_LABELS } from '../grammar/grammar-labels';
 import { dailyTargets } from '@/features/daily/planner';
 import { useLearningFocus } from '@/features/progress/learning-focus';
 import { DailyPlan } from '@/features/daily/daily-plan';
@@ -420,6 +422,7 @@ export function DashboardPage() {
     ].filter((at) => at > now && Number.isFinite(at));
     return {
       now,
+      grammarDue: dueReviews(snapshot.grammarSets, now),
       targets: dailyTargets(derived.recommendations.active, derived.insights, focus.categories),
       work,
       week: computeMetrics(snapshot, rangeFor('7d', now)),
@@ -466,6 +469,12 @@ export function DashboardPage() {
           targets: today?.targets,
           week: today?.week.eventsByModule,
         }} />
+      )}
+      {today?.grammarDue[0] && (
+        <Link className="mb-5 grid gap-1 rounded-xl border bg-card p-4 hover:bg-accent" to={reviewPath(today.grammarDue[0].row)}>
+          <span className="text-sm text-muted-foreground">Mistake Trainer · {today.grammarDue.length} due · 2 min each</span>
+          <strong className="underline">Review {GRAMMAR_TOPIC_LABELS[today.grammarDue[0].row.set.topic]}</strong>
+        </Link>
       )}
       {today && today.miloDue > 0 && (
         <Link to="/speaking/conversation" className="mb-5 flex items-center justify-between gap-2 rounded-xl bg-brand-subtle p-4 font-medium">

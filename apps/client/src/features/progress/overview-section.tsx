@@ -1,3 +1,4 @@
+import { ReviewHistory } from '../grammar/weekly-review';
 import { dictationWeek } from '../guided/session';
 import { useStudy, queue } from '@/features/guided/study';
 import { savedGoals } from '../speaking/milo-memory';
@@ -142,6 +143,7 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
 
   return (
     <div className="flex flex-col gap-8">
+      <ReviewHistory rows={snapshot.grammarSets} now={now} />
       {guided && (
         <section className="grid gap-3 rounded-xl border bg-card p-5">
           <h2 className="font-serif text-2xl">Guided practice · {course.level}</h2>

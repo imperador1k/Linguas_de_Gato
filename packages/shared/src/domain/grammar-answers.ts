@@ -254,8 +254,16 @@ export function withGrammarAnswer(record: GrammarSetRecord, answer: GrammarAnswe
 /** Locks the round and appends its deterministic score to the history. */
 export function checkGrammarSet(record: GrammarSetRecord, now: number): GrammarSetRecord {
   if (record.checkedAt !== null) return record;
-  const { correct, total } = scoreGrammarSet(record);
-  return { ...record, checkedAt: now, history: [...record.history, { checkedAt: now, correct, total }].slice(-100), updatedAt: now };
+  const { correct, total, answered } = scoreGrammarSet(record);
+  // Preserve the first non-empty score across retries, even when the rolling history fills up.
+  const missed = record.set.questions.find(question => {
+    const answer = record.answers.find(item => item.questionId === question.id);
+    return isAnswered(answer) && !evaluateGrammarAnswer(question, answer).correct;
+  });
+  const baseline = !record.retention && answered
+    ? { retention: { startedAt: now, correct, answered, trial: null, ...(missed ? { missedId: missed.id } : {}) } }
+    : {};
+  return { ...record, ...baseline, checkedAt: now, history: [...record.history, { checkedAt: now, correct, total }].slice(-100), updatedAt: now };
 }
 
 /** Starts a new round: answers and second opinions are cleared, history is kept. */
