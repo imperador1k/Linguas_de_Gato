@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   READING_LEVELS,
@@ -93,6 +94,7 @@ function GenerateText({ repository, onCreated, onDirtyChange }: CreateProps) {
     <div className="flex flex-col gap-5">
       <div className="grid gap-5 md:grid-cols-2">
         <div className="flex flex-col gap-1">
+          <FoundationLink skill="Reading" />
           <ChoiceGroup legend="Target level" value={level} disabled={running} options={READING_LEVELS.map((value) => ({ value, label: value }))} onChange={setLevel} />
           <p className="text-xs text-muted-foreground">{LEVEL_DESCRIPTIONS[level]}</p>
         </div>

@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   GRAMMAR_LEVELS,
@@ -106,6 +107,7 @@ export function GrammarGenerator({
           </select>
         </div>
         <div className="flex flex-col gap-1">
+          <FoundationLink skill="Grammar" />
           <ChoiceGroup legend="Target level" value={level} disabled={running} options={GRAMMAR_LEVELS.map((value) => ({ value, label: value }))} onChange={setLevel} />
           <p className="text-xs text-muted-foreground">{LEVEL_DESCRIPTIONS[level]}</p>
         </div>

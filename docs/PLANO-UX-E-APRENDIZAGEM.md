@@ -6,17 +6,29 @@ O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velo
 
 Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.md) conserva os marcos anteriores e [Next phases](ROADMAP_NEXT_PHASES.md) reúne propostas de longo prazo. Os números das secções abaixo identificam áreas, não a ordem de execução.
 
-**Última entrega verificada · `93def71`** — ditado contínuo publicado. Testes de lógica e percursos a 375 e 1280 px com voz simulada. A qualidade da voz em equipamento real e a melhoria após uma semana continuam por verificar.
+**Entregas anteriores** — ditado contínuo (`93def71`) e revisão de Grammar (`f8d81f3`). Testes de lógica e percursos a 375 e 1280 px com voz simulada. A qualidade da voz em equipamento real e a melhoria após uma semana continuam por verificar.
 
 | Ordem | Estado | Resultado esperado | Como fechar |
 | --- | --- | --- | --- |
 | 1 | Implementado | Voltar a testar uma dificuldade de gramática sete dias depois | Validar a transferência para outro contexto com material real. |
 | 2 | Próxima validação | Fazer uma semana de prática de inglês | Seguir a rotina de seis dias e repetir no sétimo dia com outro tema. Registar o que saiu sem pistas e onde houve bloqueios, incluindo áudio real. |
-| 3 | A validar | Confirmar os percursos Pré-A1 e C2 | Com perfil novo, conseguir apresentar-se com apoio progressivamente menor. Em C2, terminar tarefas de Reading, Listening, Speaking, Writing e Grammar e verificar cada resultado no Progress uma única vez. |
+| 3 | Validação parcial | Confirmar os percursos Pré-A1 e C2 | Com perfil novo, conseguir apresentar-se com apoio progressivamente menor. Em C2, terminar tarefas de Reading, Listening, Speaking, Writing e Grammar e verificar cada resultado no Progress uma única vez. |
 | 4 | Planeado | Aplicar o treino ao uso espontâneo | Reescrever um trecho de Writing e usar a mesma estrutura numa conversa nova com o Milo. Distinguir uso correto, tentativa com erro e ausência de tentativa. |
 | 5 | Planeado | Melhorar compreensão e vocabulário | Fechar as tarefas de Listening e Reading em “Próximas melhorias”. Rever as 10 000 entradas por amostragem antes dos marcos de 15 000 e 20 000 da secção 3. |
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
+
+### Auditoria dos percursos de Pré-A1 a C2
+
+**Percurso inicial.** Selecionar Pré-A1 e, em Prática guiada → Ponto de partida, repetir, esconder e escrever três frases para cumprimentar, apresentar-se e agradecer. No Progress, voltar ao tema e tentar dizer as três frases seguidas sem ler. Em Pré-A1, A1 e A2, os geradores que começam em B1 oferecem uma ligação para praticar frases do nível escolhido noutro separador. A prática guiada é partilhada entre competências. Ainda não existe um curso completo de gramática ou escrita para principiantes.
+
+**Perfil misto.** Antes, o Today podia propor cinema a alguém de C2 com Listening A1. Com a personalização ativa, as prioridades abaixo de B1 abrem frases desse nível, em ditado para Listening e Writing. O Progress permite voltar a essas filas. As revisões usam os identificadores originais das frases. O nível geral, o objetivo e o plano em curso ficam inalterados. Retomar trabalhos já guardados continua disponível.
+
+**B1 a C2.** Em Progress → Practice by level, escolher o nível da tarefa e o período. Cada conjunto corrigido de Listening e Grammar, texto lido ou trabalhado em questionário, tentativa de Speaking guardada e tarefa de Writing submetida conta uma vez pelo respetivo identificador. O filtro não muda o perfil. Tarefas sem nível ficam fora desta contagem. Os totais gerais continuam a medir também tentativas repetidas. Estes números medem prática, sem atribuir um nível de proficiência.
+
+**Verificado.** Testes de seleção de tarefas, preservação do nível, 126 identificadores distintos, intervalos e contagens. Chromium a 375 e 1280 px com perfis de teste, três frases iniciais, mudança pelos sete níveis, cinco registos de módulos C2 com dados sintéticos e passagem de C2 para ditado A1 com síntese simulada. Uma segunda ronda de gramática e um questionário sobre o mesmo texto não duplicaram a contagem.
+
+**Ainda em aberto.** Completar o percurso de criação a submissão com material real nos cinco módulos a C2, avaliar a dificuldade e fazer a rotina semanal. Testar a pronúncia sem consultar o modelo. A seguir, aplicar a revisão diferida a uma segunda versão de Writing e a uma resposta espontânea ao Milo.
 
 ### Mistake Trainer · revisão de Grammar após sete dias
 

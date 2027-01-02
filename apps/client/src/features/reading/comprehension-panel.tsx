@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   READING_LEVELS,
@@ -80,6 +81,7 @@ function Generator({ text, repository, onCreated, onCancel }: { text: ReadingTex
 
   return (
     <div className="flex flex-col gap-5">
+      <FoundationLink skill="Reading" />
       <ChoiceGroup legend="Target level" value={level} disabled={running} options={READING_LEVELS.map((value) => ({ value, label: value }))} onChange={setLevel} />
       <CheckGroup
         legend="Question types"

@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   GENERATION_LEVELS,
@@ -199,6 +200,7 @@ export function TopicGenerator({ storage, onSaved, onClose, embedded = false, on
       )}
 
       <div className="flex flex-col gap-5">
+        <FoundationLink skill="Speaking" />
         <ChoiceGroup
           legend="Target level"
           value={settings.level}

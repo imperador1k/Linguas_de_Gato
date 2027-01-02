@@ -112,3 +112,14 @@ describe('adaptive blocks', () => {
     }
   });
 });
+
+describe('mixed level profiles', () => {
+  it('offers practice at foundation level instead of sending a beginner to advanced generators', () => {
+    const levels = {Listening:'A1', Reading:'A2', Writing:'A2'} as const;
+    const steps=buildSteps(60,{...context,levels});
+    expect(steps[0]).toMatchObject({kind:'repeat',prioritySkill:'Listening',path:'/practice?skill=Listening&mode=dictation'});
+    expect(steps.some(s=>['listen','read','write'].includes(s.kind))).toBe(false);
+    expect(steps.reduce((n,s)=>n+s.minutes,0)).toBe(60);
+    expect(planSchema.shape.steps.safeParse(steps).success).toBe(true);
+  });
+});

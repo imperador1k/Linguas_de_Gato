@@ -1,3 +1,5 @@
+import { LevelSection } from './level-section';
+import { needsFoundation, foundationPath } from '../guided/path';
 import { ReviewHistory } from '../grammar/weekly-review';
 import { dictationWeek } from '../guided/session';
 import { useStudy, queue } from '@/features/guided/study';
@@ -5,7 +7,7 @@ import { savedGoals } from '../speaking/milo-memory';
 import { Link } from 'react-router';
 import { buttonVariants } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { METRIC_DEFINITIONS, RANGE_PRESETS, activitySeries, computeMetrics, rangeFor, type LearningSnapshot, type RangePreset } from '@ldg/shared';
+import { METRIC_DEFINITIONS, RANGE_PRESETS, activitySeries, computeMetrics, rangeFor, STUDY_SKILLS, type LearningSnapshot, type RangePreset } from '@ldg/shared';
 import { useMemo, type ReactNode } from 'react';
 import { SectionHeading } from '@/components/layout/page-header';
 import { Badge } from '@/components/ui/badge';
@@ -42,6 +44,7 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
   const weekly = series.length > 1 && (series[1]?.start ?? 0) - (series[0]?.start ?? 0) > 2 * 86_400_000;
 
   const { course, language } = useStudy();
+  const beginner = course && needsFoundation(course.level);
   const dictation = course && dictationWeek(course, now);
   const guided = course && queue(language, course, now);
   const goals = savedGoals(snapshot.vocabularyEntries);
@@ -149,9 +152,20 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
           <h2 className="font-serif text-2xl">Guided practice · {course.level}</h2>
           <p className="text-sm">{guided.seen} of {guided.total} phrases practised · {guided.ready} due now</p>
           <p className="text-sm text-muted-foreground">{guided.recalled} recalled on the first try at their latest scheduled review. This includes all dates.</p>
-          <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/practice">Practise a phrase</Link>
+          {course.level === 'Pre-A1' && <p lang="pt-PT" className="text-sm">Primeiro desafio · Cumprimenta alguém, diz o teu nome e agradece. Tenta depois sem ler.</p>}
+          <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to={course.level === 'Pre-A1' ? '/practice?topic=core' : '/practice'}>Practise a phrase</Link>
+          {course.assessment?.enabled && STUDY_SKILLS.map(skill => {
+            const level = course.assessment?.levels[skill];
+            if (!level || !needsFoundation(level) || level === course.level) return null;
+            return (
+              <Link key={skill} className="text-sm underline" to={foundationPath(skill)}>
+                {skill} · {level} · {queue(language, { ...course, level }, now).ready} due
+              </Link>
+            );
+          })}
         </section>
       )}
+      {course && !beginner && <LevelSection key={course.level} snapshot={snapshot} range={range} initial={course.level} />}
       {dictation && dictation.attempted > 0 && (
         <section className="grid gap-3 rounded-xl border bg-card p-5">
           <h2 className="font-serif text-2xl">Continuous dictation · Last 7 days</h2>
@@ -185,7 +199,7 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
           <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/speaking/conversation">Practise a saved goal</Link>
         </section>
       )}
-      {metrics.events === 0 && !attempts.length ? (
+      {!beginner && metrics.events === 0 && !attempts.length ? (
         <EmptyState title={guided ? 'No other results for this period' : preset === 'all' ? 'Start tracking your practice' : `No activity in the last ${RANGE_LABELS[preset]}`}
           action={<div className="flex flex-wrap gap-2">
             <Link to="/reading" className={buttonVariants()}>Start reading</Link>

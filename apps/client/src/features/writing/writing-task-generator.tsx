@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   SPEAKING_CATEGORIES,
@@ -228,6 +229,7 @@ export function WritingTaskGenerator({ repository, onSaved, onClose, embedded = 
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="flex flex-col gap-1">
+            <FoundationLink skill="Writing" />
             <ChoiceGroup legend="Target level" value={settings.level} disabled={running} options={WRITING_LEVELS.map((level) => ({ value: level, label: level }))} onChange={(level) => update('level', level)} />
             <p className="text-xs text-muted-foreground">{LEVEL_DESCRIPTIONS[settings.level]}</p>
           </div>

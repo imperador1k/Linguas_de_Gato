@@ -1,4 +1,4 @@
-import { CATEGORY_INFO } from '@ldg/shared';
+import { CATEGORY_INFO, type Course } from '@ldg/shared';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { ArrowRight, Check, Clock3, Pause, Play, SkipForward } from 'lucide-react';
@@ -122,7 +122,8 @@ function reason(step: Step) {
       : 'Nos últimos 7 dias, praticaste menos esta competência.';
   return null;
 }
-function instruction(step: Step, level?: Context['level']) {
+function instruction(step: Step, course?: Course) {
+  const level = course?.assessment?.enabled ? course.assessment.levels.Speaking ?? course.level : course?.level;
   if (step.evidence) {
     if (step.path.includes('?practise=') && !step.path.startsWith('/vocabulary'))
       return 'Gera um exercício sobre este tema e tenta responder sem pistas.';
@@ -192,7 +193,7 @@ export function SessionBar() {
         <h2 className="font-semibold">
           {title(step)} · {step.minutes} min
         </h2>
-        <p className="text-sm">{instruction(step, course?.level)}</p>
+        <p className="text-sm">{instruction(step, course)}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Timer plan={plan} />
@@ -329,7 +330,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
                 </span>
                 {reason(s) && <p className="mt-1 text-sm text-muted-foreground">{reason(s)}</p>}
                 {s === current && (
-                  <p className="mt-1 text-sm text-muted-foreground">{instruction(s, course?.level)}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{instruction(s, course)}</p>
                 )}
               </div>
               <span className="text-sm tabular-nums">{s.minutes} min</span>

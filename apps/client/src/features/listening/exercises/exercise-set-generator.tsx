@@ -1,3 +1,4 @@
+import { FoundationLink } from '@/features/guided/foundation-link';
 import { generationLevel } from '@/features/guided/study';
 import {
   GENERATION_LEVELS,
@@ -118,6 +119,7 @@ export function ExerciseSetGenerator({
           </Notice>
         ) : (
           <>
+            <FoundationLink skill="Listening" />
             <fieldset disabled={running} className="min-w-0">
               <legend className="mb-2 text-sm font-medium">Target level</legend>
               <div className="grid grid-cols-3 gap-2 sm:flex">

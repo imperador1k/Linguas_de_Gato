@@ -1,3 +1,4 @@
+import { foundationPath, needsFoundation } from '../guided/path';
 import { practisePath } from '../personalized-training/practise-links';
 import {
   STUDY_SKILLS,
@@ -119,13 +120,15 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     steps.push({ kind, path, minutes: size });
     left -= size;
   };
-  const novice = !context.level || ['Pre-A1', 'A1', 'A2'].includes(context.level);
+  const novice = !context.level || needsFoundation(context.level);
   const resume = context.work.find((w) => w.media !== 'needs-file' && step.shape.path.safeParse(w.path).success);
   if (!context.level || context.recall) add(context.recall ? 'recall' : 'learn', '/practice', 5);
   if (context.review) add('review', '/vocabulary/review', Math.min(5, Math.max(2, context.review)));
   if (context.train) add('train', '/vocabulary?train=due', 5);
+  const blocked = (path: string) => STUDY_SKILLS.some(skill =>
+    needsFoundation(context.levels?.[skill]) && path.split(/[/?]/)[1] === skill.toLowerCase());
   const target = context.targets?.find(
-    (t) => !context.covered?.some((s) => s.evidence?.category === t.evidence.category),
+    (t) => !blocked(t.path) && !context.covered?.some((s) => s.evidence?.category === t.evidence.category),
   );
   if (!novice && target && left >= 5) {
     add('targeted', target.path, left >= 15 ? 10 : 5);
@@ -152,12 +155,15 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     Listening: ['listen', '/listening/watch'],
     Writing: ['write', '/writing'],
   };
-  if (!novice && !steps.length && priority && left >= 5) {
+  if (!steps.length && priority && left >= 5) {
     const [kind, path] = routes[priority];
-    add(kind, path, priority === 'Speaking' ? 15 : 5);
+    if (needsFoundation(context.levels?.[priority])) {
+      const guided = foundationPath(priority);
+      add(guided.includes('dictation') ? 'repeat' : 'learn', guided, 5);
+    } else add(kind, path, priority === 'Speaking' ? 15 : 5);
     steps[0]!.prioritySkill = priority;
   }
-  if (!steps.length || (novice && !steps.some((s) => s.path === '/practice'))) add('learn', '/practice', 5);
+  if (!steps.length || (novice && !steps.some((s) => s.path.startsWith('/practice')))) add('learn', '/practice', 5);
   if (novice && left > 12) add('repeat', '/practice?mode=dictation', Math.min(10, left - 10));
   if (!context.goals && steps[0]?.kind !== 'chat')
     add('chat', '/speaking/conversation', novice ? 10 : minutes >= 20 ? 15 : 10);
@@ -174,6 +180,7 @@ export function buildSteps(minutes: number, context: Context): Step[] {
     rotation.sort((a, b) => Number(used(a.path)) - Number(used(b.path)) || a.count - b.count);
     for (const skill of rotation) {
       if (!left) break;
+      if (blocked(skill.path)) continue;
       add(skill.kind, skill.path, 15);
       if (skills.some((s) => s.count > skill.count)) steps[steps.length - 1]!.weeklyCount = skill.count;
     }

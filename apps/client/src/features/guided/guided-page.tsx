@@ -1,3 +1,4 @@
+import { practiceCourse } from './path';
 import { DictationGenerator } from './dictation-generator';
 import { topics, type Selection, type Topic } from './topics';
 import { LANGUAGES } from '@ldg/shared';
@@ -12,11 +13,14 @@ import { batchKey, queue, useStudy } from './study';
 import { StudySettings } from './study-settings';
 
 export function GuidedPage() {
-  const { language, course } = useStudy();
+  const { language, course: profile } = useStudy();
   const [timing, setTiming] = useState<Timing>();
   const assisted = useRef(new Set<string>());
   const [round, setRound] = useState(0);
   const [params, setParams] = useSearchParams();
+  const skill = params.get('skill');
+  const course = practiceCourse(profile, skill);
+  const adapted = course !== profile;
   const rawTopic = params.get('topic');
   const batches = course?.batches?.filter((b) => b.level === course.level) ?? [];
   const topic =
@@ -44,6 +48,9 @@ export function GuidedPage() {
     <div className="mx-auto max-w-xl">
       <PageHeader eyebrow={LANGUAGES[language].name} title="Guided practice" back={{ to: '/', label: 'Today' }} />
       <div lang="pt-PT">
+        {adapted && course && <p className="mb-4 rounded-xl border bg-card p-4 text-sm">
+          {skill} · {course.level} · O teu nível geral continua em {profile?.level}.
+        </p>}
         {course && timing ? (
           <DictationSession
             key={language + course.level}
@@ -108,13 +115,13 @@ export function GuidedPage() {
               </Button>
             </div>
             {dictation && <SessionStart start={setTiming} />}
-            <DictationGenerator
+            {!adapted && <DictationGenerator
               key={language + course.level}
               language={language}
               course={course}
               topic={topic}
               selectTopic={selectTopic}
-            />
+            />}
             {topic && all && all.ready > queue(language, course, Date.now(), topic).ready && (
               <button className="text-sm underline" onClick={() => selectTopic()}>
                 Há revisões noutros temas · Ver todos

@@ -1,7 +1,8 @@
+import { practiceCourse } from './path';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
 import { Volume2 } from 'lucide-react';
 import { useEffect, useState, useRef, type RefObject } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { FIELD_CLASS } from '@/components/ui/choice-group';
 import { topics, type Selection, type Topic, type Lesson as Task } from './topics';
@@ -38,6 +39,7 @@ export function Lesson({
   extraIndex: number;
   showAll: () => void;
 }) {
+  const [params] = useSearchParams();
   const [session] = useState(() => queue(language, course, Date.now(), topic, extraIndex));
   const task = run?.task ?? session.next;
   const clean = useRef(true);
@@ -173,7 +175,7 @@ export function Lesson({
             }
             const result = run?.score(clean.current);
             const saved = updateCourse(language, (old) => {
-              if (!old || old.level !== course.level) throw new Error('Course changed');
+              if (!old || practiceCourse(old, params.get('skill'))?.level !== course.level) throw new Error('Course changed');
               const updated = record(old, task.id, !helped(), Date.now());
               return result && run ? countTurn(updated, result, run.started) : updated;
             });
