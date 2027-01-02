@@ -1,3 +1,4 @@
+import { FreeClock, usePracticeClock } from './practice-clock';
 import { practiceCourse } from './path';
 import { DictationGenerator } from './dictation-generator';
 import { topics, type Selection, type Topic } from './topics';
@@ -14,6 +15,7 @@ import { StudySettings } from './study-settings';
 
 export function GuidedPage() {
   const { language, course: profile } = useStudy();
+  const clock = usePracticeClock();
   const [timing, setTiming] = useState<Timing>();
   const assisted = useRef(new Set<string>());
   const [round, setRound] = useState(0);
@@ -57,6 +59,7 @@ export function GuidedPage() {
             language={language}
             course={course}
             topic={topic}
+            clock={clock}
             timing={timing}
             assisted={assisted}
             close={() => setTiming(undefined)}
@@ -114,7 +117,8 @@ export function GuidedPage() {
                 Ditado
               </Button>
             </div>
-            {dictation && <SessionStart start={setTiming} />}
+            <FreeClock clock={clock} />
+            {dictation && <SessionStart clock={clock} start={setTiming} />}
             {!adapted && <DictationGenerator
               key={language + course.level}
               language={language}

@@ -4,16 +4,19 @@ import { Link } from 'react-router';
 import { SELECT_CLASS } from '@/components/ui/choice-group';
 import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { useDaily } from '../daily/daily-plan';
-import { matchesBlock, remaining } from '../daily/planner';
+import { Minutes } from '../daily/duration';
+import type { PracticeClock } from './practice-clock';
+import { Timer } from '../daily/daily-plan';
+import { MAX_MINUTES, remaining, toggleTimer } from '../daily/planner';
 import { Lesson } from './guided-lesson';
 import { practicePool } from './study';
 import { choose, classify, type Turn } from './session';
 import type { Selection } from './topics';
 
-export type Timing = { started: number; minutes: number; daily: boolean; voice?: SpeechSynthesisVoice };
-export function SessionStart({ start }: { start: (timing: Timing) => void }) {
-  const { plan, language } = useDaily();
+export type Timing = { started: number; daily: boolean; voice?: SpeechSynthesisVoice };
+export function SessionStart({ clock, start }: { clock: PracticeClock; start: (timing: Timing) => void }) {
+  const [expanded, setExpanded] = useState(false);
+  const { plan, daily, language } = clock;
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [choice, select] = useState('');
   useEffect(() => {
@@ -27,67 +30,73 @@ export function SessionStart({ start }: { start: (timing: Timing) => void }) {
     synth.addEventListener('voiceschanged', refresh);
     return () => synth.removeEventListener('voiceschanged', refresh);
   }, [language]);
-  const [minutes, setMinutes] = useState(10);
-  const daily = !!plan?.timer && matchesBlock(plan, '/practice');
-  const ready = !daily || (plan?.timer && (plan.timer.running || plan.timer.ready) && remaining(plan, Date.now()) > 0);
+  const ready = !plan
+    ? clock.valid
+    : !!plan.timer && (plan.timer.running || !!plan.timer.ready) && remaining(plan, Date.now()) > 0;
   return (
-    <details className="rounded-xl border bg-card p-4">
+    <details
+      name="guided-time"
+      onToggle={(e) => setExpanded(e.currentTarget.open)}
+      className="rounded-xl border bg-card p-4"
+    >
       <summary className="cursor-pointer font-semibold">Ditado contínuo</summary>
-      <div className="mt-4 grid gap-3 text-sm">
-        <p>
-          As frases do tema tocam automaticamente. Escreve o que ouves e repete em voz alta. As mais difíceis
-          voltam uma vez.
-        </p>
-        {daily ? (
-          <p>Usa o tempo do bloco ativo. {ready ? '' : 'Retoma ou termina esse bloco antes de começar.'}</p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {[5, 10, 15, 20].map((n) => (
-              <Button
-                size="sm"
-                key={n}
-                aria-pressed={minutes === n}
-                variant={minutes === n ? 'primary' : 'secondary'}
-                onClick={() => setMinutes(n)}
+      {expanded && (
+        <div className="mt-4 grid gap-3 text-sm">
+          <p>
+            As frases do tema tocam automaticamente. Escreve o que ouves e repete em voz alta. As mais
+            difíceis voltam uma vez.
+          </p>
+          {plan ? (
+            <p>Usa o tempo do bloco ativo. {ready ? '' : 'Retoma ou ajusta o tempo antes de começar.'}</p>
+          ) : (
+            <>
+              <Minutes value={clock.draft} setValue={clock.setDraft} />
+              {!clock.valid && <p role="alert">Escolhe entre 1 e {MAX_MINUTES} minutos inteiros.</p>}
+            </>
+          )}
+          {voices.length > 0 && (
+            <label className="grid min-w-0 gap-2">
+              Voz do navegador
+              <select
+                className={SELECT_CLASS + ' min-w-0'}
+                value={choice}
+                onChange={(e) => select(e.target.value)}
               >
-                {n} min
-              </Button>
-            ))}
-          </div>
-        )}
-        {voices.length > 0 && (
-          <label className="grid min-w-0 gap-2">
-            Voz do navegador
-            <select className={SELECT_CLASS + ' min-w-0'} value={choice} onChange={(e) => select(e.target.value)}>
-              <option value="">Automática</option>
-              {voices.map((voice, i) => (
-                <option key={i} value={voice.voiceURI}>
-                  {voice.lang} · {voice.name}
-                  {voice.localService ? '' : ' · online'}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <Button
-          disabled={!ready}
-          onClick={() => {
-            beginPractice();
-            start({ started: Date.now(), minutes, daily, voice: voices.find((v) => v.voiceURI === choice) });
-          }}
-        >
-          Começar sessão
-        </Button>
-        <p className="text-xs text-muted-foreground">
-          Usa as frases já disponíveis, sem gerar novas nem gravar a tua voz. Algumas vozes podem processar o texto
-          online.
-        </p>
-      </div>
+                <option value="">Automática</option>
+                {voices.map((voice, i) => (
+                  <option key={i} value={voice.voiceURI}>
+                    {voice.lang} · {voice.name}
+                    {voice.localService ? '' : ' · online'}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <Button
+            disabled={!ready}
+            onClick={() => {
+              const started = Date.now();
+              if (plan && remaining(plan, started) <= 0) return;
+              beginPractice();
+              if (plan?.timer && !plan.timer.running && !daily) clock.setLocal(toggleTimer(plan, started));
+              else clock.start(started);
+              start({ started, daily, voice: voices.find((v) => v.voiceURI === choice) });
+            }}
+          >
+            Começar sessão
+          </Button>
+          <p className="text-xs text-muted-foreground">
+            Usa as frases já disponíveis, sem gerar novas nem gravar a tua voz. Algumas vozes podem processar
+            o texto online.
+          </p>
+        </div>
+      )}
     </details>
   );
 }
 
 export function DictationSession({
+  clock,
   language,
   course,
   topic,
@@ -98,21 +107,20 @@ export function DictationSession({
   language: LanguageCode;
   course: Course;
   topic?: Selection;
+  clock: PracticeClock;
   timing: Timing;
   assisted: RefObject<Set<string>>;
   close: () => void;
 }) {
-  const { plan } = useDaily();
+  const plan = timing.daily === clock.daily ? clock.plan : undefined;
   const pool = practicePool(language, course, topic);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [current, setCurrent] = useState(() => choose(pool, course, [], timing.started));
   const [index, setIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [now, setNow] = useState(timing.started);
-  const [end, setEnd] = useState(timing.started + timing.minutes * 60000);
-  const [pause, setPause] = useState<number>();
-  const paused = timing.daily ? !!plan?.timer && !plan.timer.running : pause !== undefined;
-  const left = timing.daily ? (plan?.timer ? remaining(plan, now) : 0) : Math.max(0, end - (pause ?? now));
+  const paused = !!plan?.timer && !plan.timer.running;
+  const left = plan ? remaining(plan, Date.now()) : 0;
   const seconds = Math.ceil(left / 1000);
   const next = choose(pool, course, turns, now);
   const ended = finished || !current || !pool.some((item) => item.id === current.id);
@@ -122,8 +130,10 @@ export function DictationSession({
     return () => window.clearInterval(id);
   }, [ended, paused, seconds > 0]);
   useEffect(() => {
-    if (timing.daily && ended) leavePractice();
-  }, [timing.daily, ended]);
+    if (!ended) return;
+    if (timing.daily) leavePractice();
+    else clock.setLocal(undefined);
+  }, [timing.daily, ended, clock.setLocal]);
   const original = turns.filter((t) => t.result === 'first' || t.result === 'assisted');
   const first = original.filter((t) => t.result === 'first').length;
   const hard = original.filter((t) => t.result === 'assisted');
@@ -139,8 +149,8 @@ export function DictationSession({
               {recovered.length === 1 ? 'recuperada' : 'recuperadas'}
             </p>
             <p className="text-sm">
-              A primeira resposta conta sem áudio lento, pistas ou exemplo. Podes ouvir novamente ao ritmo normal.
-              As repetições não aumentam o total.
+              A primeira resposta conta sem áudio lento, pistas ou exemplo. Podes ouvir novamente ao ritmo
+              normal. As repetições não aumentam o total.
             </p>
             {hard.length > 0 && (
               <div className="grid gap-3">
@@ -181,22 +191,7 @@ export function DictationSession({
         <span className="text-sm">
           {original.length}/{pool.length} frases · {first} à primeira
         </span>
-        {!timing.daily && seconds > 0 && (
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              const time = Date.now();
-              setNow(time);
-              if (pause !== undefined) {
-                setEnd(end + time - pause);
-                setPause(undefined);
-              } else setPause(time);
-            }}
-          >
-            {paused ? 'Retomar' : 'Pausar'} · {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
-          </Button>
-        )}
+        {!timing.daily && plan && <Timer plan={plan} commit={clock.setLocal} />}
         <Button variant="ghost" size="sm" onClick={() => setFinished(true)}>
           Terminar ditado
         </Button>

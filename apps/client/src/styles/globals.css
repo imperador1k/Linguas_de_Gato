@@ -319,7 +319,8 @@ dialog::backdrop {
   backdrop-filter: blur(7px) saturate(.8);
 }
 .dark dialog::backdrop { background: rgb(6 5 4 / 56%); }
-.milo-track { position: relative; overflow: hidden; background: color-mix(in srgb, var(--brand) 19%, transparent); }
+.milo-track:not(.route-wait) { position: relative; }
+.milo-track { overflow: hidden; background: color-mix(in srgb, var(--brand) 19%, transparent); }
 .milo-track::after {
   content: '';
   position: absolute;

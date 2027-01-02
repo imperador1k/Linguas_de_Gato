@@ -18,6 +18,14 @@ Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.m
 | 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
 | 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
 
+### Ajustes de navegação e tempo de prática
+
+A barra de transição fica fixa sobre a página. Em Chromium, ao atrasar a abertura de Grammar, a posição e a largura do conteúdo mantiveram-se a 375, 820 e 1280 px. O arranque e a geração de exercícios mantêm as animações anteriores.
+
+Na prática guiada, **Tempo de prática** permite iniciar um relógio opcional de 1 a 180 minutos. **Ajustar tempo** altera a duração total e conserva o tempo estudado e o estado de pausa. No plano diário, altera apenas o bloco ativo e o total do dia. Verificar com um bloco de cinco minutos em pausa após dois minutos de estudo. Ao escolher doze minutos devem restar dez, ainda em pausa. Os testes do planeador cobrem também a preparação, os limites e a extensão após terminar o tempo.
+
+O relógio livre termina ao sair da página ou concluir o ditado contínuo. O do plano diário fica guardado no navegador. A próxima prioridade continua a ser a primeira semana Pré-A1.
+
 ### Entrega visual · navegação e esperas
 
 Esta entrega antecipou uma revisão visual a pedido do utilizador. A próxima prioridade continua a ser a primeira semana Pré-A1, seguida da retenção em Writing e Speaking e do treino de pronúncia.
@@ -92,7 +100,7 @@ Até confirmar, as escolhas ficam neste navegador, fora do backup. O rascunho de
 
 No **Today**, experimentar o plano sugerido de 15 minutos ou escolher entre 1 e 180 minutos. Nos dias difíceis, começar com cinco. Sem tarefas pendentes, uma sessão de quinze minutos combina cinco de prática guiada com dez de conversa. Com revisões, o plano dá prioridade às frases e palavras em atraso e aos objetivos do Milo. A partir de B1 pode retomar trabalho guardado e alternar escuta, leitura e escrita consoante o dia da semana. O plano é calculado no navegador sem pedidos de IA.
 
-**Começar agora** abre o destino do primeiro bloco com o tempo intacto. A primeira ação de prática inicia a contagem. Exemplos incluem escrever no rascunho, responder em Grammar, iniciar uma conversa, ouvir uma frase ou interagir com o texto de leitura. Para ler em silêncio ou começar por uma atividade fora da app, usar **Iniciar tempo**. A contagem pausa ao mudar de página ou ocultar o separador. Depois de uma pausa, tocar em **Retomar tempo**. **Reiniciar tempo** repõe a duração original e deixa o bloco pronto para começar. Mantém o trabalho, os resultados e os blocos anteriores. O cronómetro opcional do editor de Writing continua a medir separadamente o tempo do rascunho.
+**Começar agora** abre o destino do primeiro bloco com o tempo intacto. A primeira ação de prática inicia a contagem. Exemplos incluem escrever no rascunho, responder em Grammar, iniciar uma conversa, ouvir uma frase ou interagir com o texto de leitura. Para ler em silêncio ou começar por uma atividade fora da app, usar **Iniciar tempo**. A contagem pausa ao mudar de página ou ocultar o separador. Depois de uma pausa, tocar em **Retomar tempo**. **Reiniciar tempo** repõe a última duração escolhida e deixa o bloco pronto para começar. Mantém o trabalho, os resultados e os blocos anteriores. O cronómetro opcional do editor de Writing continua a medir separadamente o tempo do rascunho.
 
 Acima de uma hora, os principiantes alternam frases por tema, ditado e conversa. Os planos avançados intercalam também gramática e vocabulário com compreensão e produção. As durações são minutos de prática previstos, sem intervalos obrigatórios. O relógio não consegue identificar todas as interrupções dentro da mesma página. Pausar manualmente antes de voltar a escolher material sem sair da página.
 
@@ -140,7 +148,7 @@ O seletor **Tema** inclui os conjuntos guardados para o nível atual. O backup i
 
 ### Ditado contínuo
 
-Em **Prática guiada → Ditado → Ditado contínuo**, escolhe um tema ou mantém todos. Podes usar os exercícios base e os conjuntos de IA já guardados, sem novas gerações. Escolhe 5, 10, 15 ou 20 minutos. Se houver um bloco diário ativo, o ditado acompanha esse relógio, incluindo a pausa. O fim do tempo permite terminar a frase atual. O fim do conjunto pode ocorrer antes do tempo escolhido. O bloco diário continua a exigir confirmação.
+Em **Prática guiada → Ditado → Ditado contínuo**, escolhe um tema ou mantém todos. Podes usar os exercícios base e os conjuntos de IA já guardados, sem novas gerações. Escolhe uma duração de 1 a 180 minutos. Se houver um bloco diário ativo, o ditado acompanha esse relógio, incluindo a pausa. O fim do tempo permite terminar a frase atual. O fim do conjunto pode ocorrer antes do tempo escolhido. O bloco diário continua a exigir confirmação.
 
 A voz depende do dispositivo. Quando há vozes compatíveis, podes escolher uma antes de começar. A primeira reprodução é automática. Se o navegador a bloquear, usa **Ouvir** ou **Ver exemplo**. Depois de confirmar o texto, ouve outra vez e repete em voz alta. Não há captura de áudio nem avaliação de pronúncia.
 

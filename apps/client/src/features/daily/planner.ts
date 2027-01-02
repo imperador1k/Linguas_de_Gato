@@ -44,7 +44,7 @@ const step = z.object({
   evidence: evidence.optional(),
   weeklyCount: z.number().int().nonnegative().optional(),
   kind: activity,
-  minutes: z.number().int().min(1).max(60),
+  minutes: z.number().int().min(1).max(MAX_MINUTES),
   path: z
     .string()
     .max(512)
@@ -268,4 +268,18 @@ export function toggleTimer(plan: Plan, now: number): Plan {
 export function matchesBlock(plan: Plan, pathname: string) {
   const path = plan.steps.find((s) => !s.result)?.path;
   return !!path && path.split(/[/?]/)[1] === pathname.split('/')[1];
+}
+
+// Changing the total preserves time already spent, including when extending an expired block.
+export function changeDuration(plan: Plan, minutes: number, now: number): Plan {
+  const step = plan.steps.find((s) => !s.result);
+  if (!step || !plan.timer || !Number.isInteger(minutes) || minutes < 1 || minutes > MAX_MINUTES) return plan;
+  const elapsed = Math.max(0, step.minutes * 60000 - remaining(plan, now));
+  const left = minutes * 60000 - elapsed;
+  if (left <= 0) return plan;
+  return {
+    ...plan,
+    steps: plan.steps.map((s) => (s === step ? { ...s, minutes } : s)),
+    timer: plan.timer.running ? { running: true, end: now + left } : { ...plan.timer, left },
+  };
 }

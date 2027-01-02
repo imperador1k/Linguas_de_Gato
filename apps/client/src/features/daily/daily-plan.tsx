@@ -1,3 +1,4 @@
+import { DurationEditor } from './duration';
 import { topics, type Topic } from '../guided/topics';
 import { CATEGORY_INFO, type Course } from '@ldg/shared';
 import { useEffect, useRef, useMemo, useState, useSyncExternalStore } from 'react';
@@ -90,7 +91,15 @@ export function useDaily() {
   }, [raw, day, study.language]);
   return { ...study, day, plan };
 }
-function Timer({ plan, controls = true }: { plan: Plan; controls?: boolean }) {
+export function Timer({
+  plan,
+  controls = true,
+  commit = save,
+}: {
+  plan: Plan;
+  controls?: boolean;
+  commit?: (plan: Plan) => void;
+}) {
   const [, tick] = useState(0);
   useEffect(() => {
     if (!plan.timer?.running) return;
@@ -118,17 +127,18 @@ function Timer({ plan, controls = true }: { plan: Plan; controls?: boolean }) {
         <Button
           variant={ready ? 'brand' : 'secondary'}
           size="sm"
-          onClick={() => save(toggleTimer(plan, Date.now()))}
+          onClick={() => commit(toggleTimer(plan, Date.now()))}
         >
           {running ? <Pause aria-hidden /> : <Play aria-hidden />}
           {running ? 'Pausar' : ready ? 'Iniciar tempo' : 'Retomar tempo'} {clock}
         </Button>
       )}
+      {controls && matchesBlock(plan, '/practice') && <DurationEditor plan={plan} commit={commit} />}
       {controls && !ready && (
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => save(prepare(plan))}
+          onClick={() => commit(prepare(plan))}
           title="Repor a duração deste bloco sem apagar o trabalho"
         >
           <RotateCcw aria-hidden /> Reiniciar tempo

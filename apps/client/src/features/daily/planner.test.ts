@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { STUDY_LEVELS } from '@ldg/shared';
 import {
+  changeDuration,
   dailyTargets,
   buildSteps,
   dayKey,
@@ -149,12 +150,29 @@ describe('study time', () => {
     expect(remaining(expired, 500000 + full)).toBe(0);
     expect(prepare(expired)).toEqual(prepared);
   });
+  it('edits the current duration without starting a ready clock or changing later blocks', () => {
+    const ready = changeDuration(prepare(plan), 90, 1000);
+    expect(ready.timer).toEqual({ running: false, ready: true, left: 5400000 });
+    expect(ready.steps.slice(1)).toEqual(plan.steps.slice(1));
+    expect(planSchema.parse(ready)).toEqual(ready);
+  });
+  it('preserves elapsed study time when running, paused or extended after expiry', () => {
+    const started = toggleTimer(prepare(plan), 1000);
+    expect(changeDuration(started, 12, 121000).timer).toEqual({ running: true, end: 721000 });
+    const paused = toggleTimer(started, 121000);
+    expect(changeDuration(paused, 12, 900000).timer).toEqual({ running: false, left: 600000 });
+    for (const n of [0, 1, 2, 2.5, NaN, MAX_MINUTES + 1])
+      expect(changeDuration(paused, n, 900000)).toBe(paused);
+    const expiredAt = 1000 + plan.steps[0]!.minutes * 60000;
+    const extended = changeDuration(started, plan.steps[0]!.minutes + 3, expiredAt + 5000);
+    expect(remaining(extended, expiredAt + 5000)).toBe(180000);
+  });
   it('uses a varied two-hour plan and rejects longer than the configured maximum', () => {
     expect(plan.steps.map((s) => s.kind)).toEqual(
       expect.arrayContaining(['grammar', 'write', 'read', 'listen', 'chat', 'repeat']),
     );
     const novice = buildSteps(120, { ...context, level: 'Pre-A1' });
-    expect(novice.some(s => s.path === '/practice?mode=dictation&topic=travel')).toBe(true);
+    expect(novice.some((s) => s.path === '/practice?mode=dictation&topic=travel')).toBe(true);
     expect(() => buildSteps(MAX_MINUTES + 1, context)).toThrow();
   });
 });
