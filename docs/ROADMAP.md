@@ -1,5 +1,7 @@
 # Roadmap — Linguas de Gato
 
+[Current priorities and acceptance criteria (PT)](PLANO-UX-E-APRENDIZAGEM.md)
+
 Milestones are ordered by learning value and technical dependency. Each one ends with type checks, tests, a build and a browser verification.
 
 ## M0 — Foundation ✅

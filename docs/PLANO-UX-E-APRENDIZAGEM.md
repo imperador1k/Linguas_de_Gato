@@ -2,6 +2,49 @@
 
 O objetivo é conseguir manter uma conversa espontânea, perceber inglês a velocidade natural e defender ideias complexas oralmente e por escrito. A app é pessoal. O indicador mais útil será conseguir repetir uma tarefa uma semana depois, com material novo e menos ajuda.
 
+## Prioridades de desenvolvimento
+
+Este é o ponto de partida para decidir o próximo trabalho. [Roadmap](ROADMAP.md) conserva os marcos anteriores e [Next phases](ROADMAP_NEXT_PHASES.md) reúne propostas de longo prazo. Os números das secções abaixo identificam áreas, não a ordem de execução.
+
+**Última entrega verificada · `93def71`** — ditado contínuo publicado. Testes de lógica e percursos a 375 e 1280 px com voz simulada. A qualidade da voz em equipamento real e a melhoria após uma semana continuam por verificar.
+
+| Ordem | Estado | Resultado esperado | Como fechar |
+| --- | --- | --- | --- |
+| 1 | Próxima entrega | Voltar a testar uma dificuldade de gramática sete dias depois | Cumprir a lista de aceitação abaixo. |
+| 2 | A validar | Fazer uma semana de prática de inglês | Seguir a rotina de seis dias e repetir no sétimo dia com outro tema. Registar o que saiu sem pistas e onde houve bloqueios, incluindo áudio real. |
+| 3 | A validar | Confirmar os percursos Pré-A1 e C2 | Com perfil novo, conseguir apresentar-se com apoio progressivamente menor. Em C2, terminar tarefas de Reading, Listening, Speaking, Writing e Grammar e verificar cada resultado no Progress uma única vez. |
+| 4 | Planeado | Aplicar o treino ao uso espontâneo | Reescrever um trecho de Writing e usar a mesma estrutura numa conversa nova com o Milo. Distinguir uso correto, tentativa com erro e ausência de tentativa. |
+| 5 | Planeado | Melhorar compreensão e vocabulário | Fechar as tarefas de Listening e Reading em “Próximas melhorias”. Rever as 10 000 entradas por amostragem antes dos marcos de 15 000 e 20 000 da secção 3. |
+| 6 | Adiado | Conversa contínua e microfone | Manter a gravação e transcrição disponíveis. Deixar o diagnóstico de Speak para o fim do trabalho de inglês e aplicar o teste de dez trocas da secção 5. |
+| 7 | Futuro | Ativar outra língua | Preparar os novos dados por idioma desde já. Só ativar o seletor depois de testar isolamento e recuperação de dados da secção 4. |
+
+### Próxima entrega · verificar a aprendizagem após sete dias
+
+O Today já seleciona dificuldades recorrentes. O treino personalizado já abre Grammar, Writing e Speaking e permite partilhar exemplos por opção. O Milo já agenda objetivos. A primeira versão do **Mistake Trainer** deve reutilizar estas peças. Começar por Grammar, onde é possível verificar uma resposta concreta.
+
+- [ ] Seguir um caso de teste desde a recomendação até ao resultado guardado. Identificar os dados já disponíveis em `daily/planner.ts`, `personalized-training` e `progress` antes de alterar contratos.
+- [ ] Depois de concluir o treino, oferecer uma revisão da mesma categoria a partir do sétimo dia. Evitar duplicados ao reabrir a app. Respeitar o tempo escolhido e o plano em curso.
+- [ ] Usar uma pergunta diferente. Se não houver material disponível, permitir adiar ou gerar com confirmação. Uma falha da IA deixa a revisão pendente. Manter a partilha de exemplos opcional.
+- [ ] Mostrar no Progress a primeira tentativa e o resultado posterior, distinguindo acerto autónomo, ajuda, erro e falta de dados. Uma tarefa saltada não é um erro.
+- [ ] Testar antes e depois do prazo, histórico vazio, várias revisões, recarregamento, restauro de backup antigo e ecrã pequeno. Registar o resultado e as limitações nesta secção.
+
+**Exemplo de aceitação.** Depois de treinar o passado simples e o presente perfeito num contexto de viagens, resolver uma pergunta sobre experiência profissional uma semana depois, sem consultar o modelo. O Progress deve permitir distinguir os dois momentos.
+
+### Ideias em espera
+
+| Ideia | Quando vale a pena avançar |
+| --- | --- |
+| Ditado com lacunas e fala encadeada (*Connected Speech*) | Quando for possível distinguir palavras mal ouvidas de lapsos de escrita. Os totais diários atuais não chegam para inferir essa diferença. |
+| Echo Mode | Depois de validar áudio real. Comparar a própria gravação local com o exemplo e permitir apagá-la. |
+| Think in English e simulações do quotidiano | Experimentar perguntas espontâneas nas cenas existentes do Milo e observar se diminui a necessidade de ler respostas. |
+| Weekly Coach | Quando houver comparações ao longo do tempo, sugerir uma prioridade semanal com evidência suficiente e assinalar semanas sem dados. |
+
+### Como manter o plano
+
+Antes de programar, escolher uma entrega e explicitar o teste que prova o seu valor. Uma ideia nova entra em espera. Se mudar a prioridade, registar o motivo e o destino da tarefa anterior. Falhas que impeçam estudar ou ponham dados em risco têm precedência.
+
+No fim de cada entrega, atualizar o estado, os testes executados, o que ficou por validar e o próximo passo. Distinguir código implementado, publicação e aprendizagem observada. Manter resultados pessoais, gravações e respostas fora deste repositório público.
+
 ## Encontrar um nível de partida
 
 **Today → Discover my level** abre uma avaliação opcional de inglês. A seleção de perguntas começa em B1 em cada área e pesquisa as bandas de A1 a C2. Duas respostas certas na mesma banda levam a uma banda superior quando disponível. Dois erros baixam o limite. Um empate pede uma terceira resposta. O resultado Pré-A1 significa que a amostra não confirmou A1.

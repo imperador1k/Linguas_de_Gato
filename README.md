@@ -90,6 +90,7 @@ Practice data stays in this browser. AI features send the relevant text or audio
 - [Architecture](docs/ARCHITECTURE.md)
 - [Deployment and owner sign-in](docs/DEPLOYMENT.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
+- [Current priorities and acceptance criteria (PT)](docs/PLANO-UX-E-APRENDIZAGEM.md)
 - [Roadmap](docs/ROADMAP.md)
 - [UX audit and redesign plan](docs/M7_UX_AUDIT.md)
 

@@ -1,5 +1,7 @@
 # Roadmap: next phases
 
+[Current priorities and acceptance criteria (PT)](PLANO-UX-E-APRENDIZAGEM.md)
+
 Status: **proposal** (M10, 22 November 2026). It follows from `docs/PRODUCT_AUDIT_PRE_A1_C2.md` (what exists and what is missing) and `docs/LEARNING_FRAMEWORK.md` (what to teach and how to judge progress). It complements `docs/ROADMAP.md` (M1–M9, the foundation phase) and replaces nothing there until approved.
 
 **Priority:** the complete beginner experience. Multi-user infrastructure and other target languages stay deferred until there is a product requirement for them. Security fundamentals are not deferred.
