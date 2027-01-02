@@ -1,3 +1,4 @@
+import { nextWeekDay, weekPath } from '../guided/path';
 import { DurationEditor } from './duration';
 import { topics, type Topic } from '../guided/topics';
 import { CATEGORY_INFO, type Course } from '@ldg/shared';
@@ -184,6 +185,7 @@ function useActivityClock(plan: Plan | undefined, pathname: string) {
   }, [plan, pathname]);
 }
 function title(step: Step) {
+  if (step.path === weekPath) return 'Primeira semana';
   return step.evidence ? 'Treino · ' + CATEGORY_INFO[step.evidence.category].label : prompts[step.kind][0];
 }
 function reason(step: Step) {
@@ -212,6 +214,7 @@ function instruction(step: Step, course?: Course) {
       return 'Relê o texto e procura a frase que justifica cada resposta.';
     return 'Escolhe as expressões mais difíceis e pratica-as em contexto.';
   }
+  if (step.path === weekPath) return 'Ouve o diálogo, responde em voz alta e escreve a tua resposta.';
   if (step.kind === 'chat') {
     if (!level || level === 'Pre-A1' || level === 'A1')
       return 'Diz “Hello!” ao Milo. Usa a lâmpada se precisares de ajuda.';
@@ -323,6 +326,7 @@ export function DailyPlan({ context }: { context: Omit<Context, 'weekday' | 'lev
         covered: previous,
         levels: course?.assessment?.enabled ? course.assessment.levels : undefined,
         level: course?.level,
+        firstWeek: !!nextWeekDay(course),
         weekday: new Date().getDay(),
         recall: !!course && queue(language, course, Date.now()).ready > 0,
       })

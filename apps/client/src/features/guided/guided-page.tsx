@@ -1,3 +1,5 @@
+import { WeekLink, WeekPractice } from './week-practice';
+import { scenesFor } from './first-week';
 import { FreeClock, usePracticeClock } from './practice-clock';
 import { practiceCourse } from './path';
 import { DictationGenerator } from './dictation-generator';
@@ -25,6 +27,7 @@ export function GuidedPage() {
   const [params, setParams] = useSearchParams();
   const skill = params.get('skill');
   const course = practiceCourse(profile, skill);
+  const beginner = profile?.level === 'Pre-A1' && !!scenesFor(language);
   const adapted = course !== profile;
   const rawTopic = params.get('topic');
   const batches = course?.batches?.filter((b) => b.level === course.level) ?? [];
@@ -80,7 +83,12 @@ export function GuidedPage() {
         {adapted && course && <p className="mb-4 rounded-xl border bg-card p-4 text-sm">
           {skill} · {course.level} · O teu nível geral continua em {profile?.level}.
         </p>}
-        {course && timing ? (
+        {profile && scenesFor(language) && params.get('mode') === 'week' ? (
+          <div className="grid gap-4">
+            <FreeClock clock={clock} />
+            <WeekPractice course={profile} language={language} />
+          </div>
+        ) : course && timing ? (
           <DictationSession
             key={language + course.level}
             language={language}
@@ -93,6 +101,7 @@ export function GuidedPage() {
           />
         ) : course ? (
           <div className="grid gap-4">
+            {beginner && profile && !topic && !dictation && !skill && <WeekLink course={profile} language={language} />}
             <label className="grid gap-2 text-sm font-medium">
               Tema
               <select

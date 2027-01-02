@@ -1,3 +1,4 @@
+import { nextWeekDay, weekPath } from '../guided/path';
 import { dueReviews, reviewPath } from '../grammar/retention';
 import { GRAMMAR_TOPIC_LABELS } from '../grammar/grammar-labels';
 import { dailyTargets } from '@/features/daily/planner';
@@ -128,6 +129,7 @@ function WorkRow({ item, now, emphasis = false }: { item: WorkItem; now: number;
 function ConversationStart() {
   const { course, language } = useStudy();
   const plan = course && queue(language, course, Date.now());
+  const week = nextWeekDay(course);
   return (
     <section className="flex flex-col items-center gap-4 rounded-2xl border border-brand/20 bg-brand-subtle p-5 text-center sm:flex-row sm:gap-6 sm:text-left">
       <ChatCat />
@@ -137,7 +139,7 @@ function ConversationStart() {
           ? [plan.seen + ' de ' + plan.total + ' frases praticadas', plan.ready ? plan.ready + ' para rever' : plan.due ? 'Revisão a ' + new Date(plan.due).toLocaleString('pt-PT') : 'Aprende uma frase nova'].join(' · ')
           : 'Escolhe o teu nível e pratica uma frase com apoio em português.'}</span></p>
         <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
-          <Link className={buttonVariants({ variant: 'brand' })} to="/practice">{!plan ? 'Escolher nível' : plan.ready ? 'Rever agora' : plan.due ? 'Treino extra' : 'Praticar'} <ArrowRight aria-hidden /></Link>
+          <Link className={buttonVariants({ variant: 'brand' })} to={week ? weekPath : '/practice'}>{week ? 'Primeira semana · Dia ' + week : !plan ? 'Escolher nível' : plan.ready ? 'Rever agora' : plan.due ? 'Treino extra' : 'Praticar'} <ArrowRight aria-hidden /></Link>
           <Link className={buttonVariants({variant:'ghost'})} to="/speaking/conversation">Start a conversation</Link>
         </div>
       </div>

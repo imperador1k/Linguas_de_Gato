@@ -85,6 +85,13 @@ const course = z
     level: z.enum(STUDY_LEVELS),
     goal: z.enum(CEFR_LEVELS),
     assessment: assessment.optional(),
+    firstWeek: z
+      .object({
+        results: z.array(z.enum(['guided', 'help', 'solo'])).max(21),
+        assisted: z.boolean().optional(),
+      })
+      .strict()
+      .optional(),
     dictationDays: z.array(dictationDay).max(28).optional(),
     batches: z
       .array(dictationBatchSchema)

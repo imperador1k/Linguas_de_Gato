@@ -16,3 +16,9 @@ export function practiceCourse(course: Course | undefined, requested: string | n
   if (!course || !level || !needsFoundation(level) || course.level === level) return course;
   return { ...course, level };
 }
+
+export const weekPath = '/practice?mode=week';
+export function nextWeekDay(course?: Course) {
+  const count = course?.firstWeek?.results.length ?? 0;
+  return course?.level === 'Pre-A1' && count < 21 ? Math.floor(count / 3) + 1 : undefined;
+}
