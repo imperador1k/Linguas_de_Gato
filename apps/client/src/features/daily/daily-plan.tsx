@@ -52,7 +52,7 @@ function subscribe(fn: () => void) {
     window.removeEventListener('storage', fn);
   };
 }
-function useDaily() {
+export function useDaily() {
   const raw = useSyncExternalStore(subscribe, snapshot);
   const study = useStudy();
   const [day, setDay] = useState(() => dayKey(new Date()));

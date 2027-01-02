@@ -71,11 +71,21 @@ export const dictationBatchSchema = dictationRequestSchema
 export type DictationRequest = z.infer<typeof dictationRequestSchema>;
 export type DictationResponse = z.infer<typeof dictationResponseSchema>;
 export type DictationBatch = z.infer<typeof dictationBatchSchema>;
+const dictationDay = z
+  .object({
+    day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    attempted: z.number().int().nonnegative(),
+    first: z.number().int().nonnegative(),
+    recovered: z.number().int().nonnegative(),
+  })
+  .strict()
+  .refine((row) => row.first + row.recovered <= row.attempted);
 const course = z
   .object({
     level: z.enum(STUDY_LEVELS),
     goal: z.enum(CEFR_LEVELS),
     assessment: assessment.optional(),
+    dictationDays: z.array(dictationDay).max(28).optional(),
     batches: z
       .array(dictationBatchSchema)
       .max(MAX_GUIDED_BATCHES)

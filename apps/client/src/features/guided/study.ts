@@ -103,11 +103,14 @@ export function withoutBatch(course: Course, id: string): Course {
   for (const item of batchLessons(removed)) delete reviews[item.id];
   return { ...course, reviews, batches: course.batches?.filter((b) => b.id !== id) };
 }
-export function queue(language: LanguageCode, course: Course, now: number, topic?: Selection, extraIndex = 0) {
+export function practicePool(language: LanguageCode, course: Course, topic?: Selection) {
   const generated = (course.batches ?? []).filter((b) => b.level === course.level).flatMap(batchLessons);
   const all = [...packs[language][course.level], ...generated];
   const filtered = topic ? all.filter((t) => t.topic === topic) : all;
-  const tasks = filtered.length ? filtered : all;
+  return filtered.length ? filtered : all;
+}
+export function queue(language: LanguageCode, course: Course, now: number, topic?: Selection, extraIndex = 0) {
+  const tasks = practicePool(language, course, topic);
   const due = (id: string) => course.reviews[id]?.due ?? Infinity;
   const seen = tasks.filter((t) => course.reviews[t.id]).sort((a, b) => due(a.id) - due(b.id));
   const ready = seen.filter((t) => due(t.id) <= now);

@@ -1,3 +1,4 @@
+import { dictationWeek } from '../guided/session';
 import { useStudy, queue } from '@/features/guided/study';
 import { savedGoals } from '../speaking/milo-memory';
 import { Link } from 'react-router';
@@ -40,6 +41,7 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
   const weekly = series.length > 1 && (series[1]?.start ?? 0) - (series[0]?.start ?? 0) > 2 * 86_400_000;
 
   const { course, language } = useStudy();
+  const dictation = course && dictationWeek(course, now);
   const guided = course && queue(language, course, now);
   const goals = savedGoals(snapshot.vocabularyEntries);
   const attempts = goals.flatMap(goal => goal.schedule.history)
@@ -146,6 +148,14 @@ export function OverviewSection({ snapshot, now, preset, onPreset }: { snapshot:
           <p className="text-sm">{guided.seen} of {guided.total} phrases practised · {guided.ready} due now</p>
           <p className="text-sm text-muted-foreground">{guided.recalled} recalled on the first try at their latest scheduled review. This includes all dates.</p>
           <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/practice">Practise a phrase</Link>
+        </section>
+      )}
+      {dictation && dictation.attempted > 0 && (
+        <section className="grid gap-3 rounded-xl border bg-card p-5">
+          <h2 className="font-serif text-2xl">Continuous dictation · Last 7 days</h2>
+          <p className="text-sm">{dictation.first} of {dictation.attempted} correct on the first try · {dictation.recovered} recovered on retry</p>
+          <p className="text-sm text-muted-foreground">{plural(dictation.days, 'active day')} across all levels. Replays at normal speed are allowed. Slow audio, hints and examples count as support.</p>
+          <Link className={buttonVariants({ variant: 'secondary', className: 'justify-self-start' })} to="/practice?mode=dictation">Start a dictation</Link>
         </section>
       )}
       <ChoiceGroup legend="Period" value={preset} options={RANGE_PRESETS.map((value) => ({ value, label: RANGE_LABELS[value] }))} onChange={onPreset} />

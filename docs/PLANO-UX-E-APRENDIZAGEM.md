@@ -56,6 +56,16 @@ Ouve antes de escrever. Se falhares, a pista indica onde começa a diferença. D
 
 O seletor **Tema** inclui os conjuntos guardados para o nível atual. O backup inclui as frases, a situação e as revisões. Podes guardar até 30 conjuntos por língua. Em **Gerir ditados**, remover um conjunto elimina também as datas de revisão dessas três frases.
 
+### Ditado contínuo
+
+Em **Prática guiada → Ditado → Ditado contínuo**, escolhe um tema ou mantém todos. Podes usar os exercícios base e os conjuntos de IA já guardados, sem novas gerações. Escolhe 5, 10, 15 ou 20 minutos. Se houver um bloco diário ativo, o ditado acompanha esse relógio, incluindo a pausa. O fim do tempo permite terminar a frase atual. O fim do conjunto pode ocorrer antes do tempo escolhido. O bloco diário continua a exigir confirmação.
+
+A voz depende do dispositivo. Quando há vozes compatíveis, podes escolher uma antes de começar. A primeira reprodução é automática. Se o navegador a bloquear, usa **Ouvir** ou **Ver exemplo**. Depois de confirmar o texto, ouve outra vez e repete em voz alta. Não há captura de áudio nem avaliação de pronúncia.
+
+O treino começa pelas revisões vencidas, depois pelas frases novas. Entre frases com prioridade equivalente, um acerto sem ajuda favorece uma frase mais longa e uma dificuldade favorece uma mais curta. O nível do perfil mantém-se. Cada frase que exigiu ajuda ou correção volta uma vez, idealmente após duas outras. O resumo permite levar as frases difíceis ao Milo.
+
+**Progress → Continuous dictation** mostra os últimos sete dias em todos os níveis. Cada frase concluída conta uma vez por sessão. É permitido ouvir de novo à velocidade normal. Uma resposta errada, reprodução lenta, iniciais ou consulta do exemplo impedem a contagem como acerto à primeira. Acertar sem apoio na segunda volta conta como recuperação. Estas contagens são separadas da recordação autónoma das revisões normais. Guardam-se os totais de até 28 dias de prática, atribuídos à data local de início, sem transcrições do aluno. Sair da página encerra a sessão e preserva as contagens já guardadas.
+
 ### Antes de ativar outra língua
 
 Manter planos e revisões separados por língua-alvo. Cada pacote precisa de identificadores permanentes, tarefas, áudio e validação de respostas. A língua de apoio (hoje português) e a da interface (hoje maioritariamente inglês) devem ter catálogos independentes. Permitir acompanhar a língua-alvo na interface por opção, mantendo instruções acessíveis a iniciantes. Antes de ativar o seletor, migrar os registos antigos para inglês, separar memórias e histórico por contexto, parametrizar prompts, validar fontes de dicionário e testar a troca de língua e o restauro de backups.

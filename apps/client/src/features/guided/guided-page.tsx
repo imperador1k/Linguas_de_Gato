@@ -1,17 +1,19 @@
 import { DictationGenerator } from './dictation-generator';
 import { topics, type Selection, type Topic } from './topics';
-import { LANGUAGES, type Course, type LanguageCode } from '@ldg/shared';
-import { Volume2 } from 'lucide-react';
-import { useEffect, useState, useRef, type RefObject } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { LANGUAGES } from '@ldg/shared';
+import { Lesson } from './guided-lesson';
+import { DictationSession, SessionStart, type Timing } from './dictation-session';
+import { useState, useRef } from 'react';
+import { useSearchParams } from 'react-router';
 import { PageHeader } from '@/components/layout/page-header';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { FIELD_CLASS, SELECT_CLASS } from '@/components/ui/choice-group';
-import { dictationHint, batchKey, matches, queue, record, updateCourse, useStudy } from './study';
+import { Button } from '@/components/ui/button';
+import { SELECT_CLASS } from '@/components/ui/choice-group';
+import { batchKey, queue, useStudy } from './study';
 import { StudySettings } from './study-settings';
 
 export function GuidedPage() {
   const { language, course } = useStudy();
+  const [timing, setTiming] = useState<Timing>();
   const assisted = useRef(new Set<string>());
   const [round, setRound] = useState(0);
   const [params, setParams] = useSearchParams();
@@ -42,7 +44,17 @@ export function GuidedPage() {
     <div className="mx-auto max-w-xl">
       <PageHeader eyebrow={LANGUAGES[language].name} title="Guided practice" back={{ to: '/', label: 'Today' }} />
       <div lang="pt-PT">
-        {course ? (
+        {course && timing ? (
+          <DictationSession
+            key={language + course.level}
+            language={language}
+            course={course}
+            topic={topic}
+            timing={timing}
+            assisted={assisted}
+            close={() => setTiming(undefined)}
+          />
+        ) : course ? (
           <div className="grid gap-4">
             <label className="grid gap-2 text-sm font-medium">
               Tema
@@ -95,6 +107,7 @@ export function GuidedPage() {
                 Ditado
               </Button>
             </div>
+            {dictation && <SessionStart start={setTiming} />}
             <DictationGenerator
               key={language + course.level}
               language={language}
@@ -134,245 +147,5 @@ export function GuidedPage() {
         )}
       </div>
     </div>
-  );
-}
-
-function Lesson({
-  language,
-  course,
-  advance,
-  topic,
-  dictation,
-  extraIndex,
-  showAll,
-  assisted,
-}: {
-  assisted: RefObject<Set<string>>;
-  language: LanguageCode;
-  course: Course;
-  advance: (extra: boolean) => void;
-  topic?: Selection;
-  dictation: boolean;
-  extraIndex: number;
-  showAll: () => void;
-}) {
-  const [session] = useState(() => queue(language, course, Date.now(), topic, extraIndex));
-  const { next: task } = session;
-  const [phase, setPhase] = useState<'study' | 'recall' | 'done'>(dictation || session.due ? 'recall' : 'study');
-  const helped = () => dictation || !session.due || assisted.current.has(task.id);
-  function help() {
-    assisted.current.add(task.id);
-  }
-  const [hint, setHint] = useState(false);
-  const [played, setPlayed] = useState(false);
-  const [answer, setAnswer] = useState('');
-  const [feedback, setFeedback] = useState('');
-  const [audioError, setAudioError] = useState(false);
-  const definition = LANGUAGES[language];
-  const next = queue(language, course, Date.now(), topic, extraIndex);
-  const early = session.due && !session.ready;
-  useEffect(() => () => window.speechSynthesis?.cancel(), [phase]);
-  function listen(rate: number) {
-    try {
-      speechSynthesis.cancel();
-      const voice = new SpeechSynthesisUtterance(task.phrase);
-      voice.lang = definition.speechLocale;
-      voice.rate = rate;
-      voice.onstart = () => {
-        help();
-        setPlayed(true);
-        setFeedback('');
-      };
-      voice.onerror = (e) => {
-        if (!['canceled', 'interrupted'].includes(e.error)) setAudioError(true);
-      };
-      speechSynthesis.speak(voice);
-    } catch {
-      setAudioError(true);
-    }
-  }
-  return (
-    <section className="grid gap-5 rounded-2xl border bg-card p-5 sm:p-7">
-      <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <Link to="/settings/profile" className="underline">
-          {course.level} · Alterar nível
-        </Link>
-        {phase === 'done' ? '3 · Usar' : phase === 'study' ? '1 · Repetir' : '2 · Recordar'}
-      </div>
-      <div>
-        <p className="mb-1 break-words text-xs font-medium text-brand">
-          {task.label ?? topics[task.topic as Topic]} · {next.seen}/{next.total} {topic ? 'no tema' : 'no nível'}
-        </p>
-        <h2 className="font-serif text-2xl">
-          {dictation && phase === 'recall' ? 'Ouve e escreve o que ouves' : task.cue}
-        </h2>
-      </div>
-      {phase !== 'recall' && (
-        <p className="rounded-xl bg-brand-subtle p-4 text-xl" lang={definition.bcp47}>
-          {task.phrase}
-        </p>
-      )}
-      {(dictation || phase !== 'recall') &&
-        ('speechSynthesis' in window && !audioError ? (
-          <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={() => listen(1)}>
-              <Volume2 aria-hidden />
-              Ouvir
-            </Button>
-            <Button variant="ghost" onClick={() => listen(0.7)}>
-              Mais devagar
-            </Button>
-          </div>
-        ) : (
-          <p role="status">
-            Áudio indisponível.{' '}
-            {phase === 'recall' ? 'Escolhe “Ver exemplo” para continuar a ler.' : 'Lê em voz alta.'}
-          </p>
-        ))}
-      {dictation && phase === 'recall' && (
-        <p className="text-xs text-muted-foreground">
-          O ditado é prática com apoio. Não conta como recordação autónoma.
-        </p>
-      )}
-      {phase === 'study' && (
-        <>
-          <p>Repete em voz alta. A seguir, tenta escrever a frase sem olhar.</p>
-          <Button
-            variant="brand"
-            onClick={() => {
-              setAnswer('');
-              setHint(false);
-              setPlayed(true);
-              setPhase('recall');
-            }}
-          >
-            Esconder frase
-          </Button>
-        </>
-      )}
-      {phase === 'recall' && (
-        <form
-          className="grid gap-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (dictation && !played) {
-              setFeedback('Ouve primeiro a frase ou escolhe “Ver exemplo”.');
-              return;
-            }
-            if (!matches(answer, task.phrase)) {
-              help();
-              setFeedback(
-                dictation
-                  ? dictationHint(answer, task.phrase)
-                  : 'Pode haver outras traduções. Tenta recordar a frase do exemplo ou volta a vê-la.',
-              );
-              return;
-            }
-            const saved = updateCourse(language, (old) => {
-              if (!old || old.level !== course.level) throw new Error('Course changed');
-              return record(old, task.id, !helped(), Date.now());
-            });
-            setFeedback(
-              saved
-                ? early
-                  ? 'Treino extra. Mantivemos a data da revisão.'
-                  : helped()
-                    ? 'Frase praticada.'
-                    : 'Recordaste a frase à primeira!'
-                : 'Frase correta. Não foi possível guardar a revisão.',
-            );
-            setPhase('done');
-          }}
-        >
-          <label className="grid gap-2">
-            {dictation ? 'Transcreve o áudio' : 'Escreve a frase em ' + definition.name}
-            <input
-              className={FIELD_CLASS}
-              autoComplete="off"
-              spellCheck={false}
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-            />
-          </label>
-          <p role="status" className="text-sm">
-            {feedback}
-          </p>
-          {hint && (
-            <p className="rounded-xl bg-brand-subtle p-3 text-sm break-words" role="status">
-              Pista ·{' '}
-              {task.phrase
-                .split(' ')
-                .map((word) => word[0] + '·'.repeat(Math.max(0, word.length - 1)))
-                .join(' ')}
-            </p>
-          )}
-          <Button variant="brand" type="submit" disabled={!answer.trim()}>
-            Verificar
-          </Button>
-          {!hint && (
-            <Button
-              variant="secondary"
-              type="button"
-              onClick={() => {
-                setHint(true);
-                help();
-              }}
-            >
-              Mostrar iniciais
-            </Button>
-          )}
-          <Button
-            variant="ghost"
-            type="button"
-            onClick={() => {
-              setFeedback('');
-              help();
-              setPhase('study');
-            }}
-          >
-            Ver exemplo
-          </Button>
-        </form>
-      )}
-      {phase === 'done' && (
-        <>
-          <p role="status" className="text-sm">
-            {feedback}{' '}
-            {course.reviews[task.id] &&
-              'Próxima revisão desta frase: ' + new Date(course.reviews[task.id]!.due).toLocaleString('pt-PT')}
-          </p>
-          <p className="font-medium">{task.transfer}</p>
-          <Link
-            className={buttonVariants({ variant: 'brand' })}
-            to="/speaking/conversation"
-            state={{ practicePhrase: task.phrase }}
-          >
-            Praticar com o Milo
-          </Link>
-          {next.ready || !next.due ? (
-            <Button variant="secondary" onClick={() => advance(false)}>
-              Próxima frase
-            </Button>
-          ) : (
-            <>
-              <p>
-                Em dia! {next.seen} de {next.total} frases praticadas {topic ? 'neste tema' : 'neste nível'}.
-              </p>
-              {topic && (
-                <Button variant="secondary" onClick={showAll}>
-                  Continuar com todos os temas
-                </Button>
-              )}
-              <Button variant="ghost" onClick={() => advance(true)}>
-                Treino extra
-              </Button>
-            </>
-          )}
-          <Link className="text-center text-sm underline" to="/">
-            Voltar ao início
-          </Link>
-        </>
-      )}
-    </section>
   );
 }
